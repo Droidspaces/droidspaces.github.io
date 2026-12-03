@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=b310d7c992">
   <link rel="stylesheet" href="/assets/css/main.css?v=13356a4605">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Community-supported devices", "description": "Android devices that community members have run Droidspaces on, with kernel sources and downloads.", "url": "https://www.droidspaces.org/docs/community-supported-devices.html", "inLanguage": "en", "dateModified": "2026-11-24", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Community-supported devices", "item": "https://www.droidspaces.org/docs/community-supported-devices.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Community-supported devices", "description": "Android devices that community members have run Droidspaces on, with kernel sources and downloads.", "url": "https://www.droidspaces.org/docs/community-supported-devices.html", "inLanguage": "en", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Community-supported devices", "item": "https://www.droidspaces.org/docs/community-supported-devices.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -251,6 +251,21 @@
 <td>Working</td>
 <td><a href="https://github.com/tingao" rel="noopener noreferrer">@tingao</a></td>
 <td>Replaces BOOT partition only, flash via dd from a rooted shell. Magisk needs Daemon Mode enabled in Droidspaces settings plus a reboot. Tested against lineage-18.1-20250628-UNOFFICIAL-dream2lte specifically. GPU acceleration not tested.</td>
+</tr>
+<tr>
+<td><strong>Xiaomi Mi Max 3 (nitrogen)</strong></td>
+<td>M1804E4A / M1804E4T / M1804E4C</td>
+<td>LineageOS 18.1 - Android 11</td>
+<td><code>AT31c7-00087-0917_1716_23a2dce</code></td>
+<td><code>4.4.205</code></td>
+<td>Magisk 23.0</td>
+<td><a href="https://github.com/Pigman02/android_kernel_xiaomi_sdm660/commit/39f429d1a348870fe10b196b18413b3f01221f2e" rel="noopener noreferrer">Source</a></td>
+<td><a href="https://github.com/Pigman02/android_kernel_xiaomi_sdm660/releases/download/v4.4.205-nitrogen-a11/Droidspaces-MiMax3-nitrogen-4.4.205-a11-stageb.zip" rel="noopener noreferrer">Download</a></td>
+<td>Daemon</td>
+<td>Untested</td>
+<td>Working</td>
+<td><a href="https://github.com/Pigman02" rel="noopener noreferrer">@Pigman02</a></td>
+<td>SDM636 / 4 GB. Tested against <code>lineage-18.1-20211217-UNOFFICIAL-nitrogen</code> (LosFork PRGroup; build <code>RD2A.211001.002</code>). Replaces BOOT only; flash with <code>fastboot flash boot</code> or TWRP, then Magisk 23.0. Droidspaces app/backend v7.2.0 + Magisk module; Daemon Mode enabled. Debian 12 systemd, NAT, SSH/port forwarding and headless stop/restore tested; MUST HAVE/OPTIONAL pass, RECOMMENDED except cgroup namespace and new mount API. Memory/CPU limits disabled; <code>pids_limit=256</code>. Android 11 only: this 4.4 kernel supports SELinux policy up to 30, so Android 13 policy 33 will not boot. After a headless restore, restart <code>netd</code> if the IPv4 default route is missing. No KSM. GPU/Docker untested. If enabling hardware access (<code>enable_hw_access=1</code>), mask udev in the container first (<code>systemd-udevd.service</code>, <code>systemd-udevd-control.socket</code>, <code>systemd-udevd-kernel.socket</code>, <code>systemd-udev-trigger.service</code>, <code>systemd-udev-settle.service</code>, <code>udev.service</code>); otherwise udev writes uevents into the host <code>/sys</code> and crashes Android <code>system_server</code>.</td>
 </tr>
 <tr>
 <td><strong>moto g(50) 5G</strong></td>
@@ -501,6 +516,20 @@
 <td>-</td>
 </tr>
 <tr>
+<td><strong>OnePlus ACE 2V (LineageOS)</strong></td>
+<td>PHP110</td>
+<td>LineageOS 22.2 / RisingOS 7.1 - Android 15</td>
+<td><code>5.10.209-android12-9-o-gb0bb096ffb03</code></td>
+<td>KernelSU-Next (no SuSFS) / none (Clean)</td>
+<td><a href="https://github.com/fengyuanluo/ONEPLUS-lineageos-Droidspaces/tree/v1.0.0" rel="noopener noreferrer">Source</a></td>
+<td><a href="https://github.com/fengyuanluo/ONEPLUS-lineageos-Droidspaces/releases/tag/v1.0.0" rel="noopener noreferrer">Download</a></td>
+<td>Both</td>
+<td>Untested</td>
+<td>Working</td>
+<td><a href="https://github.com/fengyuanluo" rel="noopener noreferrer">@fengyuanluo</a></td>
+<td>For <code>WuXing90</code> <code>ace2v/lineage-22.2</code> A15 ROMs (tested RisingOS 7.1). 403 modules loaded with 0 CRC mismatch (SELinux Enforcing); MUST 10/10 &amp; RECOMMENDED 10/10. <code>systemd</code> PID 1, NAT/DNS and Docker (<code>overlay2</code>) tested. No <code>--cpus</code> / <code>--pids-limit</code> (kABI). Replaces <code>boot</code> <code>Image.gz</code> only. GPU untested (Mali-G710, no Turnip); UDFPS unverified on test unit.</td>
+</tr>
+<tr>
 <td><strong>Xiaomi 12 Pro (zeus)</strong></td>
 <td>2201122G</td>
 <td>PixelOS 16.2 - Android 16</td>
@@ -513,6 +542,20 @@
 <td>Working</td>
 <td><a href="https://github.com/nataphon-ktsystems" rel="noopener noreferrer">@nataphon-ktsystems</a></td>
 <td>Exact ROM: <code>PixelOS_zeus-16.2-20260619-1345</code> only. Debian 13/systemd PID 1, graceful stop/start, NAT/DNS and Docker hello-world (fuse-overlayfs, cgroup v2) tested. No CPU bandwidth or PID-count limits. GPU, overlay2 and OTA untested. Boot image only; see source documentation for build and module migration notes.</td>
+</tr>
+<tr>
+<td><strong>Xiaomi 12S Ultra (thor)</strong></td>
+<td>2203121C</td>
+<td>LineageOS 24.0 - Android 17</td>
+<td><code>5.10.269</code></td>
+<td>KernelSU v3.3.1 (LKM)</td>
+<td><a href="https://github.com/nataphon-ktsystems/android_kernel_xiaomi_sm8450/releases/download/thor-lineage24-droidspaces-v1/thor-lineage24-droidspaces-source.tar" rel="noopener noreferrer">Source</a></td>
+<td><a href="https://github.com/nataphon-ktsystems/android_kernel_xiaomi_sm8450/releases/download/thor-lineage24-droidspaces-v1/thor-lineage24-droidspaces-kernelsu-lkm-boot.img.gz" rel="noopener noreferrer">Download</a></td>
+<td>Daemon</td>
+<td>Untested</td>
+<td>Working</td>
+<td><a href="https://github.com/nataphon-ktsystems" rel="noopener noreferrer">@nataphon-ktsystems</a></td>
+<td>Exact ROM: <code>lineage-24.0-20261128-NIGHTLY-thor</code>. Debian 13 with systemd, NAT/DNS and PID limits tested. Docker hello-world passed with bridge networking disabled. CPU bandwidth quotas and the Docker bridge are unavailable. GPU and OTA untested.</td>
 </tr>
 <tr>
 <td><strong>OnePlus Ace 竞速版 (Chinese variant)</strong></td>
@@ -3303,7 +3346,8 @@
 </tbody>
 </table></div>
 <h2 id="contribution-guidelines">Contribution guidelines <a class="header-anchor" href="#contribution-guidelines">#</a></h2>
-<p>When you add or update an entry, follow these rules so the list stays usable:</p>
+<p>| <strong>Motorola razr fold 2026 (blanc_g)</strong> | motorola razr fold | Stock Motorola - Android 16 (<code>W3WBS36.36-123-2-1</code>) | <code>6.12.38</code> | APatch | <a href="https://github.com/sikkatu/razr-fold-droidspaces-kernel" rel="noopener noreferrer">Source</a> | <a href="https://github.com/sikkatu/razr-fold-droidspaces-kernel/releases/latest" rel="noopener noreferrer">Download</a> | Daemon | Untested | Working | <a href="https://github.com/sikkatu" rel="noopener noreferrer">@sikkatu</a> | Snapdragon SM8845. Built from Motorola's source tag with the stock vendor modules unchanged (431/431 CRCs match, only boot.img is replaced). The download is an unpatched kernel-only boot.img: patch it with APatch yourself, flash it permanently to the active slot and reboot before the first container start. Unlocked bootloader required. Verified in a Debian 13 container: systemd running, SysV IPC, Docker 26.1.5 with overlay2. Docker memory/CPU limits do not work (cgroup controllers are not delegated). Full build and install guide in the source repo. |
+When you add or update an entry, follow these rules so the list stays usable:</p>
 <ul>
 <li>Add one device per row.</li>
 <li>Fill every column completely.</li>
