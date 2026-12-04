@@ -575,6 +575,16 @@ The comparison table is `surface-container` with a `surface-container-high` head
 `primary-container` at 20%, which is the only fill of `primary` on the page and is why the
 comparison section has no filled button.
 
+The community devices tables are the docs' one exception to the 760px measure: a lookup, not
+prose, so they take the page column, and the prose on that page keeps the measure but starts at
+their left edge instead of centring above them. The build gives each device a row of what a reader
+scans by (device, model, kernel, root method, status, download) and a row under it with the rest
+as a `dl`, one field a line with the labels in their own column, which `docs.js` folds behind a
+48px icon button with a rotating `expand_more`. Without the
+script every row stays open. Where the column fits the table it clips instead of scrolling, so the
+header row sticks under the filter; where it does not, the table scrolls sideways and the device
+name holds.
+
 ### Footer
 
 `surface-container-low`, three columns on desktop (project, community, legal), the logo mark and

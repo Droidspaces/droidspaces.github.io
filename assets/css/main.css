@@ -314,6 +314,96 @@ pre .gi { color: var(--md-sys-color-primary); }
 }
 .filter-empty { color: var(--md-sys-color-on-surface-variant); }
 
+/* community devices: build-docs.py turns each device into a row of what a reader scans by and a
+   row of the rest. Deviation from the 760px measure in DESIGN.md: the list is a lookup, not prose,
+   and six columns in 760px was the sideways scroll this replaces, so it takes the page column.
+   The prose keeps the measure but starts at the table's left edge, not centred above it. The
+   filter's background spans the column too, so rows never show beside it. */
+.docs-content > article:has(.device-wrap) { max-width: none; }
+.docs-content > article:has(.device-wrap) > * { max-width: 760px; margin-inline: 0; }
+.docs-content > article > .device-wrap, .docs-content > article > .device-filter { max-width: none; }
+/* 720 is the narrowest the six columns hold "Working" and a 5.15.148 kernel on one line, with 12
+   rather than 16 at the cell sides, so the page column at 1200 fits it without a sideways scroll */
+.device-table { min-width: 720px; table-layout: fixed; }
+.device-table th, .device-table td { padding-inline: 12px; }
+.device-table thead th:nth-child(1) { width: 26%; }
+.device-table thead th:nth-child(2) { width: 17%; }
+.device-table thead th:nth-child(3) { width: 15%; }
+.device-table thead th:nth-child(4) { width: 16%; }
+.device-table thead th:nth-child(5) { width: 12%; }
+.device-table thead th:nth-child(6) { width: 14%; }
+/* the device name stays in view while the row scrolls sideways, as a cell, not a header */
+.device-table thead th:first-child { position: sticky; left: 0; z-index: 3; }
+.device-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding: 12px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  white-space: normal;
+}
+.device-table tbody th:has(.device-toggle) { padding: 4px 12px 4px 4px; }
+.device-table .device > tr:first-child > * { vertical-align: middle; }
+.device-cell { display: flex; align-items: center; gap: 4px; }
+.device-toggle { flex: none; }
+.device-toggle .icon { font-size: 24px; transition: rotate var(--motion-spatial-fast); }
+.device-toggle[aria-expanded="true"] .icon { rotate: 180deg; }
+.device-more > td { padding: 0 12px 16px; border-top: 0; }
+/* under the name, past the button: 4 + 48 + 4 */
+.device:has(.device-toggle) .device-more > td { padding-left: 56px; }
+/* one field a line, the labels in a column as wide as the longest, values at the prose measure */
+.device-details { display: grid; grid-template-columns: max-content minmax(0, 68ch); gap: 8px 24px; margin: 0; }
+.device-details > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.device-details dt { color: var(--md-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+.device-details dd { margin: 0; color: var(--md-sys-color-on-surface); overflow-wrap: anywhere; }
+/* the kernel-version headings the source groups its rows under */
+.device-group th {
+  padding: 16px 12px 8px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+.device-group th > span { position: sticky; left: 12px; display: inline-block; }
+/* Where the table fits its column, nothing scrolls sideways, and clip (not a scroll container) lets
+   the header row stick to the page under the nav and the filter: 64 nav, 48 breadcrumb under 840,
+   100 filter (12 + 20 + 8 + 48 + 12). Where it does not fit, it scrolls sideways with the device
+   name held, and a header cannot stick to the page from inside a scroller. */
+.docs-content > article:has(.device-wrap) { container-type: inline-size; }
+@container (min-width: 720px) {
+  .device-wrap { overflow: clip; }
+  .device-table thead th { position: sticky; top: 64px; z-index: 2; }
+  .device-table thead th:first-child { z-index: 3; }
+  .device-filter:not([hidden]) ~ .device-wrap thead th { top: 164px; }
+  @media (max-width: 839px) {
+    .device-table thead th { top: 112px; }
+    .device-filter:not([hidden]) ~ .device-wrap thead th { top: 212px; }
+  }
+}
+@container (max-width: 719px) {
+  /* the table scrolls sideways, so the details hold still in the part of it on screen: the column
+     less 2 of border, 12 on the right, and 56 on the left (12 without the button) */
+  .device-details { position: sticky; left: 12px; width: calc(100cqi - 26px); }
+  .device:has(.device-toggle) .device-details { left: 56px; width: calc(100cqi - 70px); }
+}
+@media (max-width: 599px) {
+  /* a phone has no room beside the labels: each label sits over its value, from the left edge */
+  .device:has(.device-toggle) .device-more > td { padding-left: 12px; }
+  .device:has(.device-toggle) .device-details { left: 12px; width: calc(100cqi - 26px); }
+  .device-details { grid-template-columns: minmax(0, 1fr); }
+  .device-details > div { display: block; }
+  .device-details dd { margin-top: 4px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .sidebar, .sidebar-link, .sidebar-heading::after, .doc-nav a, .search-open, .toc a, .header-anchor { transition: none; }
+  .sidebar, .sidebar-link, .sidebar-heading::after, .doc-nav a, .search-open, .toc a, .header-anchor, .device-toggle .icon { transition: none; }
 }

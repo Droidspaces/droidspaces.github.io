@@ -55,7 +55,10 @@ def md_to_html(md):
                   lambda m: f'<div class="callout callout-{m.group(1).lower()}"><strong class="callout-title">{m.group(1).capitalize()}</strong><p>{m.group(2).strip()}</div>',
                   html, flags=re.S)
     html = re.sub(r'<p>\s*</p>', '', html)
-    html = html.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')
+    # a pointer from GitHub to this site, which here would link the page to itself
+    html = re.sub(r'<p class="github-only">.*?</p>\s*', '', html, flags=re.S)
+    # a Markdown table, not the devices tables, which arrive as raw HTML in their own wrapper
+    html = re.sub(r'<table>.*?</table>', lambda m: f'<div class="table-wrap">{m.group(0)}</div>', html, flags=re.S)
     def link(m):
         url = m.group(1)
         ext = ' rel="noopener noreferrer"' if url.startswith('http') else ''
@@ -79,6 +82,68 @@ def toc(html):
 
 DEVICE_FILTER = ('<div class="device-filter" hidden><label for="device-filter">Filter devices</label>'
                  '<input id="device-filter" type="search" placeholder="Device, model, kernel or maintainer" autocomplete="off"></div>')
+
+# The devices tables have 12 or 13 columns and paragraphs of notes: one row of what a reader scans
+# by, and one row with the rest under it, which docs.js collapses behind a button. Cells are taken
+# by header name, so a contributor's table keeps its own column order and GitHub still renders it.
+DEVICE_MAIN = [('Device Name', 'Device'), ('Model Number', 'Model'), ('Kernel version', 'Kernel'),
+               ('Root Method', 'Root method'), ('Status', 'Status'), ('Download Link', 'Download')]
+
+def md_cells(line):
+    return [c.strip() for c in re.split(r'(?<!\\)\|', line.strip().removeprefix('|').removesuffix('|'))]
+
+def device_table(lines, first_id):
+    """One Markdown devices table as the two-row-per-device HTML. A row whose cells are all '-'
+    apart from the name and kernel is one of the source's own kernel-version headings."""
+    head = md_cells(lines[0])
+    cols = [name for name, _ in DEVICE_MAIN]
+    out = ['<div class="table-wrap device-wrap" role="region" tabindex="0" aria-label="Devices">'
+           '<table class="device-table"><thead><tr>'
+           + ''.join(f'<th scope="col">{label}</th>' for _, label in DEVICE_MAIN) + '</tr></thead>']
+    n = first_id
+    heading = None  # held until a device follows: a kernel version nobody has a device on yet shows nothing
+    for line in lines[2:]:
+        cells = md_cells(line)
+        if len(cells) > len(head):  # a stray pipe in the notes: keep the text, in the notes
+            cells = cells[:len(head) - 1] + [' '.join(cells[len(head) - 1:])]
+        row = dict(zip(head, cells + [''] * (len(head) - len(cells))))
+        def inline(h):
+            return MD.renderInline(row.get(h, ''))
+        if all(row.get(h, '-') in ('-', '') for h in cols[1:] if h != 'Kernel version'):
+            heading = (f'<tbody class="device-group"><tr><th scope="colgroup" colspan="{len(cols)}">'
+                       f'<span>{escape(plain(inline(head[0])))}</span></th></tr></tbody>')
+            continue
+        if heading:
+            out.append(heading)
+            heading = None
+        main =''.join(f'<td>{inline(h)}</td>' for h in cols[1:])
+        rest = ''
+        for h in head:
+            if h in cols or row.get(h, '-') in ('-', ''):
+                continue
+            rest += f'<div><dt>{escape(h)}</dt><dd>{inline(h)}</dd></div>'
+        out.append(f'<tbody class="device"><tr><th scope="row"><div class="device-cell">{inline(head[0])}</div></th>{main}</tr>'
+                   f'<tr class="device-more" id="device-{n}"><td colspan="{len(cols)}"><dl class="device-details">{rest}</dl></td></tr></tbody>')
+        n += 1
+    out.append('</table></div>')
+    return ''.join(out), n
+
+def device_tables(md):
+    """Swap each Markdown table on the devices page for the HTML above. Raw HTML passes through
+    the renderer untouched, and the link fix in md_to_html still runs over it."""
+    lines, out, i, n = md.split('\n'), [], 0, 0
+    while i < len(lines):
+        if lines[i].startswith('|') and i + 1 < len(lines) and re.match(r'^\|\s*:?-', lines[i + 1]):
+            j = i
+            while j < len(lines) and lines[j].startswith('|'):
+                j += 1
+            html, n = device_table(lines[i:j], n)
+            out += ['', html, '']
+            i = j
+        else:
+            out.append(lines[i])
+            i += 1
+    return '\n'.join(out)
 
 SECTION_ORDER = {'Basics': 0, 'Guides': 1, 'Recipes': 2, 'Reference': 3}
 
@@ -260,7 +325,7 @@ def make_page(title, body, slug, nav_template, footer_template, pages, fname='',
     nav_html = nav_for(nav_template, 'devices' if slug == 'community-supported-devices' else 'docs')
     if slug == 'community-supported-devices':
         # right above the first device table, where the reader is when they want it
-        body = body.replace('<div class="table-wrap">', DEVICE_FILTER + '<div class="table-wrap">', 1)
+        body = body.replace('<div class="table-wrap device-wrap"', DEVICE_FILTER + '<div class="table-wrap device-wrap"', 1)
     edit = f'{REPO}/edit/main/Documentation/{fname}' if fname else f'{REPO}/tree/main/Documentation'
     return fill(os.path.join(ROOT, 'template.html'), {
         'TITLE': title, 'DESC': desc, 'URL': url, 'NAV': nav_html,
@@ -480,6 +545,8 @@ if __name__ == '__main__':
         with open(path) as f:
             md = f.read()
         md = re.sub(r'^\s*<!--.*?-->\s*', '', md, flags=re.DOTALL)
+        if fname == 'community-supported-devices.md':
+            md = device_tables(md)
         body = md_to_html(md)
         body = fix_img_paths(body)
         slug = fname.replace('.md', '').lower()

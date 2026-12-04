@@ -78,11 +78,34 @@
     });
   }
 
-  // community devices: hide table rows that do not contain the query
+  // community devices: each device's second row of details folds behind a disclosure button.
+  // The build leaves them open, so without this script every detail is on the page.
+  for (const device of document.querySelectorAll(".device-table .device")) {
+    const more = device.querySelector(".device-more");
+    const cell = device.querySelector(".device-cell");
+    device.dataset.text = device.textContent.toLowerCase(); // before the icon's ligature text joins it
+    const button = el("button", "icon-button device-toggle");
+    const icon = el("span", "icon", "expand_more");
+    icon.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", more.id);
+    button.setAttribute("aria-label", `Details for ${cell.textContent.trim()}`);
+    button.append(icon);
+    button.addEventListener("click", () => {
+      more.hidden = !more.hidden;
+      button.setAttribute("aria-expanded", String(!more.hidden));
+    });
+    cell.prepend(button);
+    more.hidden = true;
+  }
+
+  // community devices: hide the devices that do not contain the query, details included, and a
+  // kernel-version heading once nothing under it is left
   const filter = document.querySelector(".device-filter");
   if (filter) {
     filter.hidden = false;
-    const tables = [...document.querySelectorAll(".docs-content .table-wrap")];
+    const tables = [...document.querySelectorAll(".docs-content .device-wrap")];
     const empties = tables.map((t) => {
       const p = el("p", "filter-empty", "No devices match.");
       p.hidden = true;
@@ -92,11 +115,19 @@
     filter.querySelector("input").addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
       tables.forEach((t, i) => {
-        let shown = 0;
-        for (const row of t.querySelectorAll("tbody tr")) {
-          row.hidden = !!q && !row.textContent.toLowerCase().includes(q);
-          if (!row.hidden) shown++;
+        let shown = 0, group = null, groupShown = 0;
+        const close = () => { if (group) group.hidden = groupShown === 0; };
+        for (const body of t.querySelectorAll("tbody")) {
+          if (body.classList.contains("device-group")) {
+            close();
+            group = body;
+            groupShown = 0;
+            continue;
+          }
+          body.hidden = !!q && !body.dataset.text.includes(q);
+          if (!body.hidden) { shown++; groupShown++; }
         }
+        close();
         t.hidden = shown === 0;
         empties[i].hidden = shown !== 0;
       });
