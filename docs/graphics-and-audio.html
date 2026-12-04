@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=b310d7c992">
   <link rel="stylesheet" href="/assets/css/main.css?v=13356a4605">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Display, audio and desktop", "description": "GPU acceleration, PulseAudio sound and a desktop environment that starts on its own, for Droidspaces containers on Android and Linux.", "url": "https://www.droidspaces.org/docs/graphics-and-audio.html", "inLanguage": "en", "dateModified": "2026-10-12", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Display, audio and desktop", "item": "https://www.droidspaces.org/docs/graphics-and-audio.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Display, audio and desktop", "description": "GPU acceleration, PulseAudio sound and a desktop environment that starts on its own, for Droidspaces containers on Android and Linux.", "url": "https://www.droidspaces.org/docs/graphics-and-audio.html", "inLanguage": "en", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Display, audio and desktop", "item": "https://www.droidspaces.org/docs/graphics-and-audio.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -57,20 +57,20 @@
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Guides</summary>
 <a href="usage-android-app.html" class="sidebar-link">Android app guide</a>
+<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
+<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
 <a href="features.html" class="sidebar-link">Container settings</a>
-<a href="linux-cli.html" class="sidebar-link">Linux CLI</a>
+<a href="linux-cli.html" class="sidebar-link">Command line reference</a>
 <a href="graphics-and-audio.html" class="sidebar-link" aria-current="page">Display, audio and desktop</a>
 <a href="anland.html" class="sidebar-link">Anland (Wayland)</a>
-<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
-<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Recipes</summary>
 <a href="cool-things-you-can-do.html" class="sidebar-link">Recipes</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Reference</summary>
 <a href="troubleshooting.html" class="sidebar-link">Troubleshooting</a>
-<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
-<a href="nix-nixos.html" class="sidebar-link">Nix/NixOS</a>
+<a href="nix-nixos.html" class="sidebar-link">NixOS</a>
+<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 <a href="uninstallation.html" class="sidebar-link">Uninstallation</a>
 </details>
   </aside>
@@ -86,7 +86,7 @@
 </li>
 <li>
 <p>In Termux, run the setup script. It installs Termux:X11, VirGL and PulseAudio into Termux and patches PulseAudio's configuration for Android's audio stack:</p>
-<div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/ravindu644/Droidspaces-OSS/raw/refs/heads/dev/scripts/setup-termux.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+<div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/ravindu644/Droidspaces-OSS/raw/refs/heads/main/scripts/setup-termux.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
 </code></pre></div>
 </li>
 </ol>
@@ -139,7 +139,7 @@
 <p>In the container's configuration, turn on <strong>GPU Access</strong> and <strong>Configure Termux:X11</strong>, and make sure <strong>Configure VirGL 3D Acceleration</strong> is off.</p>
 </li>
 <li>
-<p>Add two environment variables under <strong>Advanced Options</strong>:</p>
+<p>Add two variables in <strong>Environment Variables</strong> under <strong>Advanced Options</strong>:</p>
 <div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>MESA_LOADER_DRIVER_OVERRIDE=kgsl
 TU_DEBUG=noconform
 </code></pre></div>
@@ -150,10 +150,10 @@ TU_DEBUG=noconform
 </ol>
 <p>A user other than root needs to be in the <code>droidspaces-gpu</code> group to open the GPU nodes: <code>usermod -aG droidspaces-gpu &lt;user&gt;</code> inside the container.</p>
 <h2 id="sound-on-android">Sound on Android <a class="header-anchor" href="#sound-on-android">#</a></h2>
-<p>Turn on <strong>Configure PulseAudio</strong> and start the container. Droidspaces starts a PulseAudio server in Termux, where Android's audio system allows it to play, routes it to the speaker, mounts its socket into the container at <code>/tmp/.pulse-socket</code> and sets <code>PULSE_SERVER</code>. Anything that uses PulseAudio or PipeWire's PulseAudio compatibility plays through the phone. <code>paplay file.wav</code> is a quick test, and <code>pactl info</code> shows the connection.</p>
+<p>Turn on <strong>Configure PulseAudio</strong> and start the container. Droidspaces starts a PulseAudio server in Termux, where Android's audio system allows it to play, sets Android's AAudio output as its default, mounts its socket into the container at <code>/tmp/.pulse-socket</code> and sets <code>PULSE_SERVER</code>. Anything that uses PulseAudio or PipeWire's PulseAudio compatibility plays through the phone. <code>paplay file.wav</code> is a quick test, and <code>pactl info</code> shows the connection.</p>
 <p>Whether sound works at all depends on the phone: the Android version, the vendor's audio HAL and the Termux PulseAudio build. On Samsung One UI 6.1 and newer, Droidspaces preloads a library the audio module needs; nothing to do on your side.</p>
 <h2 id="a-desktop-that-starts-at-boot">A desktop that starts at boot <a class="header-anchor" href="#a-desktop-that-starts-at-boot">#</a></h2>
-<p>Droidspaces makes sure the X server's socket, <code>/tmp/.X11-unix/X5</code>, exists before the container's init reaches <code>graphical.target</code>, so a systemd unit can start a desktop without racing it. The official XFCE images ship such a unit; the same pattern works for any desktop.</p>
+<p>Droidspaces waits for the X server's socket and mounts it into the container at <code>/tmp/.X11-unix/X5</code> before the container's init starts, so a systemd unit can start a desktop without racing it. The official XFCE images ship such a unit; the same pattern works for any desktop.</p>
 <p>The unit, <code>/etc/systemd/system/xfce-autostart.service</code>:</p>
 <div class="code-block"><span class="code-lang">ini</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="k">[Unit]</span>
 <span class="na">Description</span><span class="o">=</span><span class="s">XFCE Autostart</span>
@@ -171,50 +171,23 @@ TU_DEBUG=noconform
 <span class="na">WantedBy</span><span class="o">=</span><span class="s">graphical.target</span>
 </code></pre></div>
 <p>The two conditions keep the unit quiet when Termux:X11 is off or the socket is missing: systemd skips it instead of failing.</p>
-<p>The launcher, <code>/usr/local/bin/xfce-start</code>, loads the environment Droidspaces wrote and starts the desktop, as root or as the user named in <code>XFCE_USER</code>:</p>
-<div class="code-block"><span class="code-lang">sh</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="ch">#!/bin/sh</span>
-
-<span class="nv">ENV_FILE</span><span class="o">=</span>/run/droidspaces.env
-<span class="nv">CONFIG</span><span class="o">=</span>/run/droidspaces/container.config
-
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ENV_FILE</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span>.<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ENV_FILE</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="nv">WHITELIST</span><span class="o">=</span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;s/^export \([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ENV_FILE</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">&#39;\n&#39;</span><span class="w"> </span><span class="s1">&#39;,&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">&#39;s/,$//&#39;</span><span class="k">)</span>
-<span class="k">else</span>
-<span class="w">    </span><span class="nb">export</span><span class="w"> </span><span class="nv">DISPLAY</span><span class="o">=</span>:5
-<span class="w">    </span><span class="nv">WHITELIST</span><span class="o">=</span>DISPLAY
-<span class="w">    </span><span class="k">if</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">&#39;enable_pulseaudio=1&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$CONFIG</span><span class="s2">&quot;</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">        </span><span class="nb">export</span><span class="w"> </span><span class="nv">PULSE_SERVER</span><span class="o">=</span>unix:/tmp/.pulse-socket
-<span class="w">        </span><span class="nv">WHITELIST</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$WHITELIST</span><span class="s2">,PULSE_SERVER&quot;</span>
-<span class="w">    </span><span class="k">fi</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">&#39;enable_virgl=1&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$CONFIG</span><span class="s2">&quot;</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">        </span><span class="nb">export</span><span class="w"> </span><span class="nv">GALLIUM_DRIVER</span><span class="o">=</span>virpipe
-<span class="w">        </span><span class="nv">WHITELIST</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$WHITELIST</span><span class="s2">,GALLIUM_DRIVER&quot;</span>
-<span class="w">    </span><span class="k">fi</span>
-<span class="k">fi</span>
-
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$XFCE_USER</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">exec</span><span class="w"> </span>su<span class="w"> </span>-l<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$WHITELIST</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$XFCE_USER</span><span class="s2">&quot;</span><span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;exec /usr/bin/startxfce4&#39;</span>
-<span class="k">else</span>
-<span class="w">    </span><span class="nb">exec</span><span class="w"> </span>/usr/bin/startxfce4
-<span class="k">fi</span>
-</code></pre></div>
-<p>To run the desktop as a normal user, create one in the container with <code>useradd -m &lt;user&gt;</code> and set <code>XFCE_USER=&lt;user&gt;</code> under <strong>Environment Variables</strong> in the container's configuration. <code>su -l -w</code> passes only the display and audio variables into that user's session.</p>
+<p>The launcher, <code>/usr/local/bin/xfce-start</code>, loads <code>/run/droidspaces.env</code>, falls back to <code>DISPLAY=:5</code>, and starts <code>startxfce4</code> as root or as the user named in <code>XFCE_USER</code>. Copy it from the <a href="https://github.com/Droidspaces/Droidspaces-rootfs-builder/blob/38907ca0b03aa77b1cbcdbcbe4c713accd45bbe8/scripts/xfce-start" rel="noopener noreferrer">rootfs builder</a> that makes the official images.</p>
+<p>To run the desktop as a normal user, create one in the container with <code>useradd -m &lt;user&gt;</code> and set <code>XFCE_USER=&lt;user&gt;</code> under <strong>Environment Variables</strong> in the container's configuration. The launcher hands that user the X, PulseAudio and VirGL sockets and passes the environment into the session.</p>
 <p>For another desktop, copy both files under new names, replace <code>startxfce4</code> in the launcher with the desktop's start command, such as <code>startplasma-x11</code>, and enable the unit with <code>systemctl enable</code>. The variable name <code>XFCE_USER</code> is only a convention; call it what you like.</p>
 <h2 id="linux">Linux <a class="header-anchor" href="#linux">#</a></h2>
 <p>On a Linux host, GPU acceleration needs no bridge: the container uses the host's GPU through Mesa like any other program.</p>
 <ol>
-<li>Turn on <strong>Hardware Access</strong>, or <strong>GPU Access</strong> for the render nodes alone, with <code>--hw-access</code> or <code>--gpu</code> on the CLI.</li>
+<li>Start the container with <code>--hw-access</code>, or <code>--gpu</code> for the GPU nodes alone.</li>
 <li>Allow the container to reach your X server: <code>xhost +local:</code> on the host.</li>
-<li>Start the container with <code>--x11</code>, which mounts the host's X socket, and set <code>DISPLAY=:0</code>, or whatever the host uses, in the container's environment file.</li>
+<li>Add <code>--x11</code>, which mounts the host's X socket <code>/tmp/.X11-unix/X0</code>, and set <code>DISPLAY=:0</code> in the container's environment file (<code>--env</code>).</li>
 </ol>
 <p>Graphical programs started in the container then open on your desktop with hardware acceleration. Sound goes through the host's own PulseAudio or PipeWire socket if you bind-mount it; Droidspaces does not manage audio on Linux.</p>
 <hr />
-<p>Previous: <a href="linux-cli.html">Linux CLI</a> | Next: <a href="anland.html">Anland</a></p>
+<p>Previous: <a href="linux-cli.html">Command line reference</a> | Next: <a href="anland.html">Anland</a></p>
 
     </article>
     <p class="doc-edit"><a href="https://github.com/ravindu644/Droidspaces-OSS/edit/main/Documentation/Graphics-and-Audio.md" rel="noopener noreferrer"><span class="icon" aria-hidden="true">edit</span>Edit this page on GitHub</a></p>
-<nav class="doc-nav" aria-label="Pages"><a href="linux-cli.html" class="doc-nav-prev"><small>Previous</small>Linux CLI</a><a href="anland.html" class="doc-nav-next"><small>Next</small>Anland (Wayland)</a></nav>
+<nav class="doc-nav" aria-label="Pages"><a href="linux-cli.html" class="doc-nav-prev"><small>Previous</small>Command line reference</a><a href="anland.html" class="doc-nav-next"><small>Next</small>Anland (Wayland)</a></nav>
   </main>
   <aside class="toc-column">
 <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#one-time-setup-on-android">One-time setup on Android</a></li><li class="toc-h2"><a href="#three-ways-to-render-on-android">Three ways to render on Android</a></li><li class="toc-h3"><a href="#llvmpipe">llvmpipe</a></li><li class="toc-h3"><a href="#virgl">VirGL</a></li><li class="toc-h3"><a href="#turnip">Turnip</a></li><li class="toc-h2"><a href="#sound-on-android">Sound on Android</a></li><li class="toc-h2"><a href="#a-desktop-that-starts-at-boot">A desktop that starts at boot</a></li><li class="toc-h2"><a href="#linux">Linux</a></li></ul></nav>

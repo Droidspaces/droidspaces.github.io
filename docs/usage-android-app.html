@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=b310d7c992">
   <link rel="stylesheet" href="/assets/css/main.css?v=13356a4605">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android app guide", "description": "Every screen in the Droidspaces Android app: the Home, Containers and Panel tabs, the container menu, the rootfs repository, the terminal, service management and Settings.", "url": "https://www.droidspaces.org/docs/usage-android-app.html", "inLanguage": "en", "dateModified": "2026-10-24", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android app guide", "item": "https://www.droidspaces.org/docs/usage-android-app.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android app guide", "description": "Every screen in the Droidspaces Android app: the Home, Containers and Panel tabs, the container menu, the rootfs repository, the terminal, service management and Settings.", "url": "https://www.droidspaces.org/docs/usage-android-app.html", "inLanguage": "en", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android app guide", "item": "https://www.droidspaces.org/docs/usage-android-app.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -57,20 +57,20 @@
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Guides</summary>
 <a href="usage-android-app.html" class="sidebar-link" aria-current="page">Android app guide</a>
+<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
+<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
 <a href="features.html" class="sidebar-link">Container settings</a>
-<a href="linux-cli.html" class="sidebar-link">Linux CLI</a>
+<a href="linux-cli.html" class="sidebar-link">Command line reference</a>
 <a href="graphics-and-audio.html" class="sidebar-link">Display, audio and desktop</a>
 <a href="anland.html" class="sidebar-link">Anland (Wayland)</a>
-<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
-<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Recipes</summary>
 <a href="cool-things-you-can-do.html" class="sidebar-link">Recipes</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Reference</summary>
 <a href="troubleshooting.html" class="sidebar-link">Troubleshooting</a>
-<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
-<a href="nix-nixos.html" class="sidebar-link">Nix/NixOS</a>
+<a href="nix-nixos.html" class="sidebar-link">NixOS</a>
+<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 <a href="uninstallation.html" class="sidebar-link">Uninstallation</a>
 </details>
   </aside>
@@ -82,24 +82,34 @@
 <p align="center">
   <img src="resources/gallery/01-home.png?v=31d634d756" width="30%">
 </p>
-<p>A status card says whether the backend is installed and up to date, which version it is, and whether the daemon is running. Below it are the number of installed and running containers and the device's kernel version, SELinux state, Android version and architecture. The card at the bottom opens the installation guide.</p>
-<p>&quot;Backend: Update available&quot; appears after an app update. Tap it to install the new backend; running containers are not affected.</p>
+<p>The state of the backend and the device at a glance. Pull down to refresh.</p>
+<ul>
+<li><strong>Status card</strong>: <strong>Backend: Installed</strong> with the backend version and a <strong>DAEMON</strong> or <strong>DIRECT</strong> pill for how the backend runs. <strong>Backend: Update available</strong> appears after an app update: tap the card to install the new backend, and running containers keep running. <strong>Backend: Action required</strong> means the backend or its boot module is missing: tap the card to install it.</li>
+<li><strong>Containers</strong> and <strong>Running</strong>: how many containers are installed and how many run. Tap one to open that tab.</li>
+<li><strong>Kernel</strong>, <strong>SELinux Status</strong>, <strong>Android Version</strong>, <strong>Architecture</strong> and <strong>Supported ABIs</strong>: the device's details.</li>
+<li><strong>New to Droidspaces?</strong>: opens the installation guide.</li>
+</ul>
 <h2 id="containers">Containers <a class="header-anchor" href="#containers">#</a></h2>
 <p align="center">
   <img src="resources/gallery/02-containers.png?v=45e1543e25" width="30%">
   <img src="resources/gallery/03-container-menu.png?v=e184855001" width="30%">
   <img src="resources/gallery/15-start-logs.png?v=2b8a23ba33" width="30%">
 </p>
-<p>Every installed container has a card with its name, state, hostname, network mode, image size and resource limits, plus the options that are turned on. <strong>Start</strong> boots the container. A log window opens and shows the backend's output live, and you can close it once the operation finishes; <strong>Stop</strong> and <strong>Restart</strong> do the same. Once the container is running the card shows its PID and the buttons change to <strong>Stop</strong> and <strong>Restart</strong>.</p>
-<p>Press and hold a card for its menu:</p>
+<p>Every installed container, with the buttons to run it. A card shows the name, <strong>RUNNING</strong> or <strong>STOPPED</strong>, the PID while it runs, the hostname, network mode, image size and resource limits, and the options that are turned on.</p>
+<ul>
+<li><strong>Start</strong>, <strong>Stop</strong> and <strong>Restart</strong>: run the operation and open a log window with the backend's output live. Close it once the operation finishes. <strong>Restart</strong> shows only while the container runs.</li>
+<li><strong>View logs</strong>, the page icon next to the state: opens the output of the last operation again.</li>
+<li><strong>Tap a running card</strong>: opens its <a href="#container-details">details</a>. Tap a stopped card, or press and hold any card, for its menu.</li>
+<li><strong>+</strong>: adds a container, from the <strong>Repository</strong> or <strong>Install from file</strong>.</li>
+</ul>
+<p>The menu. Migrate, Resize, Export and Uninstall stop a running container first.</p>
 <ul>
 <li><strong>Edit Container Configuration</strong>: the same form as at install time. Every setting on it is explained in <a href="features.html">container settings</a>. Changes apply at the next start.</li>
 <li><strong>Migrate to a sparse image</strong>: converts a directory container to an ext4 image file.</li>
-<li><strong>Resize the sparse image</strong>: changes the ceiling of an image container.</li>
-<li><strong>Export container as tarball</strong>: packs the rootfs and its settings into a <code>.tar.gz</code> you can install on another phone. Environment variables are left out unless you choose to include them, since they often hold secrets.</li>
-<li><strong>Uninstall Container</strong>: stops the container if it is running and deletes its rootfs and settings. You type the name to confirm. See <a href="uninstallation.html">uninstallation</a> for what stays behind.</li>
+<li><strong>Resize the sparse image</strong>: changes the ceiling of an image container. It replaces Migrate on image containers.</li>
+<li><strong>Export container as tarball</strong>: packs the rootfs and its settings into a <code>.tar.gz</code> you can install on another phone. A container with environment variables gets a dialog first: leave <strong>Include environment variables</strong> off for archives you share, since they often hold secrets.</li>
+<li><strong>Uninstall Container</strong>: deletes the container and all its data. You type the name to confirm. See <a href="uninstallation.html">uninstallation</a> for what stays behind.</li>
 </ul>
-<p>The <strong>+</strong> button adds a container, from the <strong>Repository</strong> or <strong>Install from file</strong>.</p>
 <h3 id="repository">Repository <a class="header-anchor" href="#repository">#</a></h3>
 <p align="center">
   <img src="resources/gallery/04-add-container.png?v=8d2b9683f8" width="30%">
@@ -128,28 +138,62 @@
   <img src="resources/gallery/09-panel.png?v=f1120d5dd0" width="30%">
   <img src="resources/gallery/10-container-details.png?v=76e913842c" width="30%">
 </p>
-<p>Only running containers appear here, each with its uptime, IP address, CPU and RAM. With a memory or CPU limit set, usage is shown against the limit. <strong>Terminal</strong> opens a shell straight from the card, and a container with <a href="anland.html">Anland Display</a> on gets a <strong>Launch Anland</strong> button next to it once its desktop is up. Tapping anywhere else on the card opens the container's details.</p>
-<h3 id="container-details">Container details <a class="header-anchor" href="#container-details">#</a></h3>
+<p>Live stats for the containers that are running: distribution, uptime, IP address, CPU and RAM. With a memory or CPU limit set, usage is shown against the limit.</p>
 <ul>
-<li><strong>Container Info</strong>: distribution, hostname, uptime, IP address, CPU and RAM.</li>
-<li><strong>Terminal</strong>: tap <strong>Open</strong> for a shell. When sessions are already running, the card says so and tapping it brings them back.</li>
-<li><strong>Available Users</strong>: the user accounts in the rootfs. Pick one and tap <strong>Copy login</strong> to get a <code>droidspaces enter</code> command for that user on the clipboard, for use in Termux or any other root shell.</li>
-<li><strong>Disk Usage</strong>: space used and total.</li>
-<li><strong>Init System</strong>: tap <strong>Manage</strong> to control services. What you get depends on the init system.</li>
+<li><strong>Terminal</strong>: opens a shell in the container. It reads <strong>Restore</strong> when sessions are already open.</li>
+<li><strong>Anland</strong> or <strong>Termux:X11</strong>: shows only for a container booted with that display. Tap it to open the container's desktop in the Anland app, or to open Termux:X11. If the app is not installed, a message says so.</li>
+<li><strong>Tap anywhere else on the card</strong>: opens the container's details.</li>
+</ul>
+<h3 id="container-details">Container details <a class="header-anchor" href="#container-details">#</a></h3>
+<p>The cards below, top to bottom.</p>
+<ul>
+<li><strong>Container Info</strong>: distribution, hostname, uptime, IP address, and CPU and RAM while it runs.</li>
+<li><strong>Disk Usage</strong>: image containers only. Space used out of the image's size.</li>
+<li><strong>Available Users</strong>: the user accounts in the rootfs. Pick one and tap <strong>Copy login</strong> to get a <code>droidspaces enter</code> command for that user on the clipboard, for use in Termux or any other terminal app.</li>
+<li><strong>Terminal</strong>: <strong>Open</strong> for a shell. When sessions are already running, the card says so and <strong>Restore</strong> brings them back.</li>
+<li><strong>Anland</strong> and <strong>Termux:X11</strong>: show only for a container booted with that display. <strong>Launch</strong> opens it, the same as the Panel button.</li>
+<li><strong>Systemd</strong>, <strong>OpenWrt</strong>, <strong>OpenRC</strong> or <strong>runit</strong>: the init system found in the container. Tap <strong>Manage</strong> to control its services. <strong>Not Available</strong> means none of the four was found.</li>
 </ul>
 <h3 id="managing-services">Managing services <a class="header-anchor" href="#managing-services">#</a></h3>
 <p align="center">
   <img src="resources/gallery/11-systemd-services.png?v=82c6a56fbb" width="30%">
 </p>
-<p><strong>Systemd.</strong> The list shows every unit with its state and is filterable: all, enabled, disabled, masked, static, or units in an abnormal state. Each one can be started, stopped, restarted, enabled, disabled or masked, and <strong>View logs</strong> shows its journal. <strong>Inspect unit</strong> opens the unit's properties, dependencies and <code>systemctl status</code> output, and <strong>Edit override</strong> writes a drop-in for it, so you can change a service's settings from the phone without a text editor in the container.</p>
-<p><strong>OpenRC</strong>, <strong>OpenWrt (procd)</strong> and <strong>runit</strong> get the same list with start, stop, restart, enable and disable, reload on OpenWrt, and a run-at-boot toggle on runit, which adds or removes the service's <code>down</code> file.</p>
+<p>The services in the container, filterable and searchable. Systemd has the filters <strong>Running</strong>, <strong>Enabled</strong>, <strong>Disabled</strong>, <strong>Abnormal</strong>, <strong>Static</strong>, <strong>Masked</strong> and <strong>All</strong>; swipe to move between them. The other init systems have fewer.</p>
+<ul>
+<li><strong>Start</strong> or <strong>Stop</strong>: starts or stops the service. A masked systemd unit shows <strong>Unmask</strong> instead.</li>
+<li><strong>Enable</strong> or <strong>Disable</strong>: whether it starts with the container. Static systemd units have no such button.</li>
+<li><strong>Menu</strong>: the actions below, which depend on the init system.</li>
+</ul>
+<p>Systemd's menu:</p>
+<ul>
+<li><strong>Restart service</strong>: while it runs.</li>
+<li><strong>Mask service</strong>: stops it from being started at all, until you unmask it.</li>
+<li><strong>Inspect unit</strong>: the unit's properties, dependencies and <code>systemctl status</code> output.</li>
+<li><strong>View logs</strong>: the unit's journal. Pick how many lines.</li>
+<li><strong>Edit override</strong>: writes a drop-in for the unit, so you can change a service's settings from the phone without a text editor in the container. Restart the unit to apply it.</li>
+</ul>
+<p>On <strong>OpenRC</strong> the menu has <strong>Restart service</strong> while it runs. <strong>OpenWrt</strong> has <strong>Restart service</strong> and <strong>Reload service</strong>. <strong>runit</strong> has <strong>Restart service</strong> while it runs and <strong>Toggle run-at-boot</strong>, which adds or removes the service's <code>down</code> file.</p>
 <h2 id="terminal">Terminal <a class="header-anchor" href="#terminal">#</a></h2>
 <p align="center">
   <img src="resources/gallery/12-terminal.png?v=fd489d55c0" width="30%">
   <img src="resources/gallery/22-terminal-settings.png?v=4894c3bb59" width="30%">
 </p>
-<p>The built-in terminal opens a shell in the container as the user you pick. Tabs are labelled <code>user@hostname</code>; the <strong>+</strong> tab opens another session, and asks for the user each time. Sessions run in a foreground service, so they survive leaving the screen, switching apps and the screen turning off, and the notification has an exit button and a wake lock toggle.</p>
-<p>Pinch to zoom changes the text size. Tapping the terminal opens the keyboard. The <strong>Terminal</strong> page under <strong>Settings</strong> has the font, with a custom monospace font import, the starting text size, a dark mode for the terminal page only, a confirmation before a tab closes, and <strong>Open Keyboard On Tap</strong>. Turn that one off when you work in an editor, so a tap only moves the cursor; a keyboard button then appears in the terminal to open and close the keyboard.</p>
+<p>A shell in the container, in tabs.</p>
+<ul>
+<li><strong>Tabs</strong>: labelled <code>user@hostname</code>. Opening the terminal, or the <strong>+</strong> tab for another session, asks which user to enter as, unless root is the only one.</li>
+<li><strong>Notification</strong>: sessions run in a foreground service, so they survive leaving the screen, switching apps and the screen turning off. <strong>EXIT</strong> ends every session, and tapping <strong>Wake lock: OFF</strong> turns it <strong>ON</strong>, which keeps the CPU running while the screen is off.</li>
+<li><strong>Pinch</strong>: zooms the text of that session.</li>
+<li><strong>Tap</strong>: opens the keyboard. With <strong>Open Keyboard On Tap</strong> turned off, a tap only moves the cursor and a keyboard button opens and closes the keyboard.</li>
+</ul>
+<p><strong>Settings</strong>, <strong>Terminal</strong> holds the terminal's own settings:</p>
+<ul>
+<li><strong>Font family</strong>: the font, including a custom one you import.</li>
+<li><strong>Font size</strong>: the starting text size for new sessions.</li>
+<li><strong>Terminal Dark Mode</strong>: dark colours for the terminal page only.</li>
+<li><strong>Confirm Before Closing</strong>: asks before a tab closes.</li>
+<li><strong>Open Keyboard On Tap</strong>: turn it off when you work in an editor.</li>
+<li><strong>Keyboard Button On The Left</strong>: moves the keyboard button to the bottom left. Shows only while <strong>Open Keyboard On Tap</strong> is off.</li>
+</ul>
 <h2 id="settings">Settings <a class="header-anchor" href="#settings">#</a></h2>
 <p align="center">
   <img src="resources/gallery/13-settings.png?v=b6ec2e2d9b" width="30%">
@@ -157,28 +201,40 @@
 </p>
 <p><strong>Backend</strong></p>
 <ul>
-<li><strong>Reinstall Backend</strong>: writes the binaries and the boot module again. Use it if the Home tab reports the backend as corrupted.</li>
+<li><strong>Reinstall Backend</strong>: writes the binaries and the boot module again. Your containers and their settings are kept.</li>
 <li><strong>Daemon Mode</strong>: on by default. The backend runs as a system daemon started at boot, outside the root shell, which gets past the seccomp filter Magisk and APatch put on root shells. Leave it on; changing it needs a reboot.</li>
-<li><strong>Integrate Droidspaces to the system path</strong>: puts <code>droidspaces</code> on the <code>PATH</code> of every root shell through the boot module, so you can type <code>droidspaces</code> instead of <code>/data/local/Droidspaces/bin/droidspaces</code>. Read the warning on the toggle: on OverlayFS-based module systems it causes a boot loop.</li>
-<li><strong>Auto Boot Priority</strong>: the order in which containers with Run at Boot start. Drag to reorder. A gateway container goes above the containers that route through it.</li>
-<li><strong>Requirements</strong>: lists the kernel options Droidspaces needs, with a copy button for kernel builders, and <strong>Check Requirements</strong> runs every probe against the running kernel.</li>
+<li><strong>Integrate Droidspaces to the system path</strong>: puts <code>droidspaces</code> on the <code>PATH</code> of every root shell through the boot module, so you can type <code>droidspaces</code> instead of <code>/data/local/Droidspaces/bin/droidspaces</code>. Needs a reboot. Read the warning on the toggle: on OverlayFS-based module systems it causes a boot loop.</li>
+<li><strong>Auto Boot Priority</strong>: the order in which containers with <strong>Run at Boot</strong> start, top to bottom. Drag to reorder. A gateway container goes above the containers that route through it.</li>
+<li><strong>Requirements</strong>: lists the kernel options Droidspaces needs, with <strong>Copy</strong> for kernel builders, and <strong>Check Requirements</strong> runs every probe against the running kernel.</li>
 </ul>
-<p><strong>Appearance</strong>: language, light and dark theme, AMOLED black, the system colour palette on Android 12 and newer, accent colour, and the terminal settings above.</p>
-<p><strong>Updates</strong>: check for a new app release.</p>
+<p><strong>Appearance</strong></p>
+<ul>
+<li><strong>Language</strong>: the app's language.</li>
+<li><strong>Follow System Theme</strong>, <strong>Dark Theme</strong> and <strong>AMOLED Mode</strong>: light or dark, and pure black for OLED screens. <strong>Dark Theme</strong> shows only when <strong>Follow System Theme</strong> is off.</li>
+<li><strong>Apply System's Default Color Palette</strong>: Android 12 and newer. With it off, you pick an accent colour.</li>
+<li><strong>Terminal</strong>: the terminal settings above.</li>
+</ul>
+<p><strong>Updates</strong>: <strong>Check for app updates</strong> looks for a new release on GitHub when the app opens, and shows it on Home.</p>
 <p><strong>Debugging</strong>: <strong>Generate a bug report</strong> collects logs and device information into one file to attach to an issue.</p>
-<p><strong>Experimental</strong>: <strong>Use the 64-bit backend</strong> appears only when the ROM is 32-bit on a 64-bit kernel, and switches the backend to the 64-bit build.</p>
-<p><strong>About</strong>: version, developers, links to the source, the Telegram channel and the contributors.</p>
+<p><strong>Experimental</strong>: <strong>Use the 64-bit backend</strong> appears only when the OS is 32-bit on a 64-bit kernel, and switches to the 64-bit backend and 64-bit rootfs images.</p>
+<p><strong>About</strong>: <strong>About Droidspaces</strong> shows the version, the developer, links to the source and the Telegram channel, and the contributors.</p>
 <h2 id="where-the-data-is">Where the data is <a class="header-anchor" href="#where-the-data-is">#</a></h2>
-<p>Everything the backend creates is under <code>/data/local/Droidspaces</code>: the binaries in <code>bin/</code>, each container's rootfs or image and its <code>container.config</code> in <code>Containers/&lt;name&gt;/</code>, and logs in <code>Logs/</code>. The app only reads and writes there; uninstalling the app does not touch it, and the daemon keeps running.</p>
+<p>Everything the backend creates is under <code>/data/local/Droidspaces</code>: the binaries in <code>bin/</code>, each container's <code>container.config</code>, and its rootfs or image unless you chose another folder at install, in <code>Containers/&lt;name&gt;/</code>, and logs in <code>Logs/</code>. The app only reads and writes there; uninstalling the app does not touch it, and the daemon keeps running.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong <a class="header-anchor" href="#if-something-goes-wrong">#</a></h2>
+<ul>
+<li><strong>Reinstall Backend</strong> in <strong>Settings</strong> is safe to try first. Your containers stay.</li>
+<li><strong>View logs</strong> on a container's card shows the output of its last start or stop. The backend's full log for it is <code>/data/local/Droidspaces/Logs/&lt;name&gt;/log</code>, and the daemon's is <code>Logs/droidspacesd.log</code>.</li>
+<li><a href="troubleshooting.html">Troubleshooting</a> goes from the error you see to the fix.</li>
+</ul>
 <hr />
-<p>Previous: <a href="installation-linux.html">Linux installation</a> | Next: <a href="features.html">Container settings</a></p>
+<p>Previous: <a href="installation-linux.html">Linux installation</a> | Next: <a href="kernel-configuration.html">Kernel configuration</a></p>
 
     </article>
     <p class="doc-edit"><a href="https://github.com/ravindu644/Droidspaces-OSS/edit/main/Documentation/Usage-Android-App.md" rel="noopener noreferrer"><span class="icon" aria-hidden="true">edit</span>Edit this page on GitHub</a></p>
-<nav class="doc-nav" aria-label="Pages"><a href="installation-linux.html" class="doc-nav-prev"><small>Previous</small>Linux installation</a><a href="features.html" class="doc-nav-next"><small>Next</small>Container settings</a></nav>
+<nav class="doc-nav" aria-label="Pages"><a href="installation-linux.html" class="doc-nav-prev"><small>Previous</small>Linux installation</a><a href="kernel-configuration.html" class="doc-nav-next"><small>Next</small>Kernel configuration</a></nav>
   </main>
   <aside class="toc-column">
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#home">Home</a></li><li class="toc-h2"><a href="#containers">Containers</a></li><li class="toc-h3"><a href="#repository">Repository</a></li><li class="toc-h3"><a href="#install-from-file">Install from file</a></li><li class="toc-h3"><a href="#the-setup-wizard">The setup wizard</a></li><li class="toc-h2"><a href="#panel">Panel</a></li><li class="toc-h3"><a href="#container-details">Container details</a></li><li class="toc-h3"><a href="#managing-services">Managing services</a></li><li class="toc-h2"><a href="#terminal">Terminal</a></li><li class="toc-h2"><a href="#settings">Settings</a></li><li class="toc-h2"><a href="#where-the-data-is">Where the data is</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#home">Home</a></li><li class="toc-h2"><a href="#containers">Containers</a></li><li class="toc-h3"><a href="#repository">Repository</a></li><li class="toc-h3"><a href="#install-from-file">Install from file</a></li><li class="toc-h3"><a href="#the-setup-wizard">The setup wizard</a></li><li class="toc-h2"><a href="#panel">Panel</a></li><li class="toc-h3"><a href="#container-details">Container details</a></li><li class="toc-h3"><a href="#managing-services">Managing services</a></li><li class="toc-h2"><a href="#terminal">Terminal</a></li><li class="toc-h2"><a href="#settings">Settings</a></li><li class="toc-h2"><a href="#where-the-data-is">Where the data is</a></li><li class="toc-h2"><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
   </aside>
 <footer class="footer">
   <div class="footer-inner">

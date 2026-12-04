@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=b310d7c992">
   <link rel="stylesheet" href="/assets/css/main.css?v=13356a4605">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "CollectionPage", "headline": "Documentation", "description": "Every Droidspaces guide: install on Android or Linux, build the kernel, use the app and the CLI, networking, graphics and audio, recipes, troubleshooting and supported devices.", "url": "https://www.droidspaces.org/docs/", "inLanguage": "en", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "CollectionPage", "headline": "Documentation", "description": "Every Droidspaces guide: install on Android or Linux, build the kernel, use the app and the CLI, networking, graphics and audio, recipes, troubleshooting and supported devices.", "url": "https://www.droidspaces.org/docs/", "inLanguage": "en", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -57,20 +57,20 @@
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Guides</summary>
 <a href="usage-android-app.html" class="sidebar-link">Android app guide</a>
+<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
+<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
 <a href="features.html" class="sidebar-link">Container settings</a>
-<a href="linux-cli.html" class="sidebar-link">Linux CLI</a>
+<a href="linux-cli.html" class="sidebar-link">Command line reference</a>
 <a href="graphics-and-audio.html" class="sidebar-link">Display, audio and desktop</a>
 <a href="anland.html" class="sidebar-link">Anland (Wayland)</a>
-<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
-<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Recipes</summary>
 <a href="cool-things-you-can-do.html" class="sidebar-link">Recipes</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Reference</summary>
 <a href="troubleshooting.html" class="sidebar-link">Troubleshooting</a>
-<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
-<a href="nix-nixos.html" class="sidebar-link">Nix/NixOS</a>
+<a href="nix-nixos.html" class="sidebar-link">NixOS</a>
+<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 <a href="uninstallation.html" class="sidebar-link">Uninstallation</a>
 </details>
   </aside>
@@ -84,20 +84,20 @@
 </ul>
 <h2 id="guides">Guides</h2><ul>
 <li><a href="usage-android-app.html">Android app guide</a>: Every screen in the Droidspaces Android app: the Home, Containers and Panel tabs, the container menu, the rootfs repository, the terminal, service management and Settings.</li>
+<li><a href="kernel-configuration.html">Kernel configuration</a>: How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.</li>
+<li><a href="community-supported-devices.html">Community-supported devices</a>: Android devices that community members have run Droidspaces on, with kernel sources and downloads.</li>
 <li><a href="features.html">Container settings</a>: Every container setting in Droidspaces, in the order the app shows them: what each toggle or flag does, when to turn it on, and what it needs from the kernel.</li>
-<li><a href="linux-cli.html">Linux CLI</a>: Reference for the droidspaces command line: every command, every flag, and the config file keys.</li>
+<li><a href="linux-cli.html">Command line reference</a>: Every droidspaces command and flag, the config file keys, the JSON output and the exit codes.</li>
 <li><a href="graphics-and-audio.html">Display, audio and desktop</a>: GPU acceleration, PulseAudio sound and a desktop environment that starts on its own, for Droidspaces containers on Android and Linux.</li>
 <li><a href="anland.html">Anland (Wayland)</a>: Set up Anland Wayland display in a Droidspaces Android container, from installing a patched compositor to configuring the container.</li>
-<li><a href="kernel-configuration.html">Kernel configuration</a>: How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.</li>
-<li><a href="networking-from-zero.html">Networking from zero</a>: Every networking concept behind Droidspaces gateway mode, from the start: IP addresses, LAN, WAN, DHCP, DNS, NAT, bridges, veth pairs, network namespaces and OpenWrt.</li>
 </ul>
 <h2 id="recipes">Recipes</h2><ul>
 <li><a href="cool-things-you-can-do.html">Recipes</a>: Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, and a watchdog that keeps Wi-Fi awake.</li>
 </ul>
 <h2 id="reference">Reference</h2><ul>
 <li><a href="troubleshooting.html">Troubleshooting</a>: Fixes for common Droidspaces problems: a modern distribution that will not boot on an old kernel, no network inside the container, DNS failures, SELinux damage, sparse images that do not shrink, and resource limits that do not apply.</li>
-<li><a href="community-supported-devices.html">Community-supported devices</a>: Android devices that community members have run Droidspaces on, with kernel sources and downloads.</li>
-<li><a href="nix-nixos.html">Nix/NixOS</a>: Run NixOS in a Droidspaces container: build a tarball, import the compatibility module, and try the experimental Finix system.</li>
+<li><a href="nix-nixos.html">NixOS</a>: Run NixOS in a Droidspaces container: build a tarball, import the compatibility module, and try the experimental Finix system.</li>
+<li><a href="networking-from-zero.html">Networking from zero</a>: Every networking concept behind Droidspaces gateway mode, from the start: IP addresses, LAN, WAN, DHCP, DNS, NAT, bridges, veth pairs, network namespaces and OpenWrt.</li>
 <li><a href="uninstallation.html">Uninstallation</a>: Remove Droidspaces from Android or Linux: containers, the backend and its data, the boot module, and the app.</li>
 </ul>
     </article>

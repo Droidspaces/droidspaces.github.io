@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Run NixOS in a Droidspaces container: build a tarball, import the compatibility module, and try the experimental Finix system.">
-  <title>Nix/NixOS - Droidspaces Docs</title>
-  <meta property="og:title" content="Nix/NixOS - Droidspaces Docs">
+  <title>NixOS - Droidspaces Docs</title>
+  <meta property="og:title" content="NixOS - Droidspaces Docs">
   <meta property="og:description" content="Run NixOS in a Droidspaces container: build a tarball, import the compatibility module, and try the experimental Finix system.">
   <meta property="og:url" content="https://www.droidspaces.org/docs/nix-nixos.html">
   <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Droidspaces wordmark, the words Linux containers on Android, and a terminal starting an Ubuntu container">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nix/NixOS - Droidspaces Docs">
+  <meta name="twitter:title" content="NixOS - Droidspaces Docs">
   <meta name="twitter:description" content="Run NixOS in a Droidspaces container: build a tarball, import the compatibility module, and try the experimental Finix system.">
   <meta name="twitter:image" content="https://www.droidspaces.org/assets/images/og-image.png">
   <link rel="canonical" href="https://www.droidspaces.org/docs/nix-nixos.html">
@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=b310d7c992">
   <link rel="stylesheet" href="/assets/css/main.css?v=13356a4605">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Nix/NixOS", "description": "Run NixOS in a Droidspaces container: build a tarball, import the compatibility module, and try the experimental Finix system.", "url": "https://www.droidspaces.org/docs/nix-nixos.html", "inLanguage": "en", "dateModified": "2026-10-12", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Nix/NixOS", "item": "https://www.droidspaces.org/docs/nix-nixos.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "NixOS", "description": "Run NixOS in a Droidspaces container: build a tarball, import the compatibility module, and try the experimental Finix system.", "url": "https://www.droidspaces.org/docs/nix-nixos.html", "inLanguage": "en", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "NixOS", "item": "https://www.droidspaces.org/docs/nix-nixos.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -47,7 +47,7 @@
 </nav>
 
 <div class="docs-layout">
-  <button class="doc-breadcrumb" popovertarget="sidebar"><span class="icon" aria-hidden="true">menu</span><span>Docs</span><span class="bc-sep">/</span><span class="bc-section">Reference</span><span class="bc-sep">/</span><span class="bc-label">Nix/NixOS</span></button>
+  <button class="doc-breadcrumb" popovertarget="sidebar"><span class="icon" aria-hidden="true">menu</span><span>Docs</span><span class="bc-sep">/</span><span class="bc-section">Reference</span><span class="bc-sep">/</span><span class="bc-label">NixOS</span></button>
   <aside class="sidebar" id="sidebar" popover>
     <button class="icon-button sidebar-close" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close navigation"><span class="icon" aria-hidden="true">close</span></button>
     <button class="search-open" type="button" hidden><span class="icon" aria-hidden="true">search</span>Search the docs<kbd>Ctrl K</kbd></button>
@@ -57,33 +57,35 @@
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Guides</summary>
 <a href="usage-android-app.html" class="sidebar-link">Android app guide</a>
+<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
+<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
 <a href="features.html" class="sidebar-link">Container settings</a>
-<a href="linux-cli.html" class="sidebar-link">Linux CLI</a>
+<a href="linux-cli.html" class="sidebar-link">Command line reference</a>
 <a href="graphics-and-audio.html" class="sidebar-link">Display, audio and desktop</a>
 <a href="anland.html" class="sidebar-link">Anland (Wayland)</a>
-<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
-<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Recipes</summary>
 <a href="cool-things-you-can-do.html" class="sidebar-link">Recipes</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Reference</summary>
 <a href="troubleshooting.html" class="sidebar-link">Troubleshooting</a>
-<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
-<a href="nix-nixos.html" class="sidebar-link" aria-current="page">Nix/NixOS</a>
+<a href="nix-nixos.html" class="sidebar-link" aria-current="page">NixOS</a>
+<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 <a href="uninstallation.html" class="sidebar-link">Uninstallation</a>
 </details>
   </aside>
   <main id="main" class="docs-content">
     <article>
 <h1 id="nixos">NixOS <a class="header-anchor" href="#nixos">#</a></h1>
+<p>This page builds a NixOS rootfs for Droidspaces with Nix, and sets up your own NixOS configuration to run in a container. Droidspaces itself must already be installed: see <a href="installation-android.html">Android installation</a> or <a href="installation-linux.html">Linux installation</a>.</p>
 <h2 id="build-a-tarball">Build a tarball <a class="header-anchor" href="#build-a-tarball">#</a></h2>
 <p>The repository's flake builds a minimal NixOS rootfs for Droidspaces:</p>
 <div class="code-block"><span class="code-lang">sh</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>nix<span class="w"> </span>build<span class="w"> </span>github:ravindu644/Droidspaces-OSS#nixosDroidspacesTarballs.aarch64-linux.minimal
 </code></pre></div>
-<p>On a kernel of 5.4 or older, build the variant pinned to systemd 259 instead. systemd 260 dropped support for those kernels.</p>
+<p>systemd 260 needs kernel 5.10 or newer. On a 5.4 to 5.9 kernel, build the variant with systemd 259 instead:</p>
 <div class="code-block"><span class="code-lang">sh</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>nix<span class="w"> </span>build<span class="w"> </span>github:ravindu644/Droidspaces-OSS#nixosDroidspacesTarballs.aarch64-linux.minimal-with-systemd-v259
 </code></pre></div>
+<p>On an older kernel, systemd 258 and newer need the <a href="kernel-configuration.html#modern-systemd-on-4x-and-54-kernels">kernel backports</a>, so build a variant with systemd 257: <code>minimal-with-systemd-v257</code> from an older nixpkgs, or <code>minimal-with-pinned-systemd-v257</code> from the current one with systemd held at 257.</p>
 <p>Install the result with <strong>Install from file</strong> in the app, or point <code>--rootfs</code> at the extracted directory on Linux. Once it boots, configure it.</p>
 <h2 id="configure-nixos-for-droidspaces">Configure NixOS for Droidspaces <a class="header-anchor" href="#configure-nixos-for-droidspaces">#</a></h2>
 <p>Import the <code>working-droidspaces-rootfs-minimal</code> module into your system:</p>
@@ -95,11 +97,11 @@ droidspaces<span class="o">.</span><span class="ss">url</span> <span class="o">=
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>inputs<span class="o">.</span>droidspaces<span class="o">.</span>nixosModules<span class="o">.</span>working-droidspaces-rootfs-minimal<span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>On a kernel of 5.4 or older, pin nixpkgs to a release whose systemd still supports it:</p>
+<p>On a 5.4 to 5.9 kernel, pin nixpkgs to the release with systemd 259:</p>
 <div class="code-block"><span class="code-lang">nix</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>nixpkgs-with-systemd-v259<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:NixOS/nixpkgs/b86751bc4085f48661017fa226dee99fab6c651b&quot;</span><span class="p">;</span>
 </code></pre></div>
 <p>The module can also build your own configuration as a Droidspaces tarball:</p>
-<div class="code-block"><span class="code-lang">sh</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>nix<span class="w"> </span>build<span class="w"> </span>.#&lt;hostname&gt;.config.system.build.tarball
+<div class="code-block"><span class="code-lang">sh</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>nix<span class="w"> </span>build<span class="w"> </span>.#nixosConfigurations.&lt;hostname&gt;.config.system.build.tarball
 </code></pre></div>
 <h2 id="without-systemd">Without systemd <a class="header-anchor" href="#without-systemd">#</a></h2>
 <p>Set the container's custom init to <code>/bin/sh</code>. You can enter the container and use it as a shell environment, and no services run.</p>
@@ -108,11 +110,11 @@ droidspaces<span class="o">.</span><span class="ss">url</span> <span class="o">=
 <div class="code-block"><span class="code-lang">sh</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>nix<span class="w"> </span>build<span class="w"> </span>github:ravindu644/Droidspaces-OSS#finixDroidspacesTarballs.aarch64-linux.experimental
 </code></pre></div>
 <hr />
-<p>Previous: <a href="community-supported-devices.html">Community-supported devices</a> | Next: <a href="uninstallation.html">Uninstallation</a></p>
+<p>Previous: <a href="troubleshooting.html">Troubleshooting</a> | Next: <a href="networking-from-zero.html">Networking from zero</a></p>
 
     </article>
     <p class="doc-edit"><a href="https://github.com/ravindu644/Droidspaces-OSS/edit/main/Documentation/Nix-NixOS.md" rel="noopener noreferrer"><span class="icon" aria-hidden="true">edit</span>Edit this page on GitHub</a></p>
-<nav class="doc-nav" aria-label="Pages"><a href="community-supported-devices.html" class="doc-nav-prev"><small>Previous</small>Community-supported devices</a><a href="uninstallation.html" class="doc-nav-next"><small>Next</small>Uninstallation</a></nav>
+<nav class="doc-nav" aria-label="Pages"><a href="troubleshooting.html" class="doc-nav-prev"><small>Previous</small>Troubleshooting</a><a href="networking-from-zero.html" class="doc-nav-next"><small>Next</small>Networking from zero</a></nav>
   </main>
   <aside class="toc-column">
 <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#build-a-tarball">Build a tarball</a></li><li class="toc-h2"><a href="#configure-nixos-for-droidspaces">Configure NixOS for Droidspaces</a></li><li class="toc-h2"><a href="#without-systemd">Without systemd</a></li><li class="toc-h2"><a href="#finix-experimental">Finix (experimental)</a></li></ul></nav>

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=b310d7c992">
   <link rel="stylesheet" href="/assets/css/main.css?v=13356a4605">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Container settings", "description": "Every container setting in Droidspaces, in the order the app shows them: what each toggle or flag does, when to turn it on, and what it needs from the kernel.", "url": "https://www.droidspaces.org/docs/features.html", "inLanguage": "en", "dateModified": "2026-10-28", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Container settings", "item": "https://www.droidspaces.org/docs/features.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Container settings", "description": "Every container setting in Droidspaces, in the order the app shows them: what each toggle or flag does, when to turn it on, and what it needs from the kernel.", "url": "https://www.droidspaces.org/docs/features.html", "inLanguage": "en", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Container settings", "item": "https://www.droidspaces.org/docs/features.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -57,20 +57,20 @@
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Guides</summary>
 <a href="usage-android-app.html" class="sidebar-link">Android app guide</a>
+<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
+<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
 <a href="features.html" class="sidebar-link" aria-current="page">Container settings</a>
-<a href="linux-cli.html" class="sidebar-link">Linux CLI</a>
+<a href="linux-cli.html" class="sidebar-link">Command line reference</a>
 <a href="graphics-and-audio.html" class="sidebar-link">Display, audio and desktop</a>
 <a href="anland.html" class="sidebar-link">Anland (Wayland)</a>
-<a href="kernel-configuration.html" class="sidebar-link">Kernel configuration</a>
-<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Recipes</summary>
 <a href="cool-things-you-can-do.html" class="sidebar-link">Recipes</a>
 </details>
 <details class="sidebar-group" open><summary class="sidebar-heading">Reference</summary>
 <a href="troubleshooting.html" class="sidebar-link">Troubleshooting</a>
-<a href="community-supported-devices.html" class="sidebar-link">Community-supported devices</a>
-<a href="nix-nixos.html" class="sidebar-link">Nix/NixOS</a>
+<a href="nix-nixos.html" class="sidebar-link">NixOS</a>
+<a href="networking-from-zero.html" class="sidebar-link">Networking from zero</a>
 <a href="uninstallation.html" class="sidebar-link">Uninstallation</a>
 </details>
   </aside>
@@ -94,17 +94,17 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>NAT</strong></td>
+<td><strong>NAT (Default)</strong></td>
 <td>Its own network stack and a private address, with internet through the host. Nothing to set up. The host's active connection is followed as it changes between Wi-Fi, mobile data and Ethernet.</td>
-<td>You want a container that just has internet. This is the right choice for almost everything.</td>
+<td>You want a container with internet. This is the right choice for almost everything.</td>
 </tr>
 <tr>
-<td><strong>Gateway</strong></td>
+<td><strong>Gateway (Virtual Router)</strong></td>
 <td>Its own network stack, on a LAN owned by another running container, usually OpenWrt, which does DHCP, DNS, firewalling, routing and VPN for it.</td>
 <td>You want a VPN kill switch, DNS filtering, or several containers on one isolated LAN behind one router.</td>
 </tr>
 <tr>
-<td><strong>Macvlan</strong></td>
+<td><strong>Macvlan (Wired LAN)</strong></td>
 <td>Its own MAC address on a wired network the phone is plugged into, and an address from that network's router. No NAT.</td>
 <td>The container should be a first-class device on your home LAN, reachable without port forwarding. Needs a USB Ethernet adapter on a phone.</td>
 </tr>
@@ -114,7 +114,7 @@
 <td>A program needs an interface only the host has. Services bind host ports directly, and a network manager inside the container can break the phone's connectivity.</td>
 </tr>
 <tr>
-<td><strong>None</strong></td>
+<td><strong>None (Air-gapped)</strong></td>
 <td>A network stack with only loopback.</td>
 <td>The container must be offline.</td>
 </tr>
@@ -122,20 +122,35 @@
 </table></div>
 <p><a href="networking-from-zero.html">Networking from zero</a> explains all five in depth, including how to set up an OpenWrt gateway.</p>
 <h3 id="static-ip-address">Static IP Address <a class="header-anchor" href="#static-ip-address">#</a></h3>
-<p><code>--nat-ip=IP</code>, key <code>static_nat_ip</code>. NAT mode only. Fixes the container's address in the <code>172.28.0.0/16</code> range. Without it the address is derived from the container's PID and can change between starts, which matters when another device or a port forward on your router has it written down.</p>
+<p><code>--nat-ip=IP</code>, key <code>static_nat_ip</code>. NAT mode only. The container's address in the <code>172.28.0.0/16</code> range. Leave it empty and the first start picks a free address from the container's name and saves it here, so it stays the same on every start. Set it when you want a specific address.</p>
 <h3 id="upstream-interface">Upstream Interface <a class="header-anchor" href="#upstream-interface">#</a></h3>
-<p><code>--upstream=IFACE[,IFACE...]</code>, key <code>upstream_interfaces</code>. NAT mode only. Leave it empty and the container follows whatever connection the host is using. Set it and the container's internet goes out through the listed interfaces only, first one that is up and has internet wins. Wildcards work, and <code>rmnet*</code> is the way to name mobile data, whose interface number changes between reconnects.</p>
+<p><code>--upstream=IFACE[,IFACE...]</code>, key <code>upstream_interfaces</code>. NAT mode only. Leave it empty and the container follows whatever connection the host is using. Set it and the container's internet goes out through the listed interfaces only, the first one in the list that is up and has a route wins. Wildcards work, and <code>rmnet*</code> is the way to name mobile data, whose interface number changes between reconnects.</p>
 <ul>
 <li><code>tun0</code>: the container can only reach the internet through a VPN app running on the phone. When the VPN is down, the container is offline.</li>
 <li><code>rmnet*</code>: the container stays on mobile data while the phone uses Wi-Fi. Turn on &quot;Mobile data always active&quot; in Developer Options for this.</li>
 <li><code>wlan0,rmnet*</code>: Wi-Fi when available, mobile data otherwise.</li>
 </ul>
 <h3 id="port-forwarding">Port Forwarding <a class="header-anchor" href="#port-forwarding">#</a></h3>
-<p><code>--port=[HOST:]CONTAINER[/tcp|udp]</code>, key <code>port_forwards</code>. NAT mode only. Makes a service inside the container reachable on a port of the host, from the host itself and from any network it is on. <code>--port=22</code> maps the same port on both sides, <code>--port=8080:80</code> maps host 8080 to container 80, and <code>--port=1000-2000:1000-2000</code> maps a range of the same size. Without a protocol, both TCP and UDP are forwarded. Repeat the flag or separate entries with commas.</p>
+<p><code>--port=[HOST:]CONTAINER[/tcp|udp]</code>, key <code>port_forwards</code>. NAT mode only. Makes a service inside the container reachable on a port of the host, from the host itself and from any network it is on. <code>--port=22</code> maps the same port on both sides, <code>--port=8080:80</code> maps host 8080 to container 80, and <code>--port=1000-2000:1000-2000</code> maps a range of the same size. Without a protocol only TCP is forwarded; add <code>/udp</code> for UDP. Repeat the flag or separate entries with commas.</p>
+<h3 id="gateway-container-and-gateway-lan">Gateway Container and Gateway LAN <a class="header-anchor" href="#gateway-container-and-gateway-lan">#</a></h3>
+<p><code>--gateway=NAME</code>, key <code>gateway_container</code>. Gateway mode only. The container that routes for this one. The three <strong>Gateway LAN</strong> fields have defaults that work for one LAN behind one gateway:</p>
+<ul>
+<li><strong>Interface in Gateway</strong>: <code>--gateway-iface=IFACE</code>, key <code>gateway_lan_ifname</code>, default <code>eth1</code>. The name this link gets inside the gateway container. It must be the interface the gateway serves DHCP on.</li>
+<li><strong>LAN Name</strong>: <code>--gateway-net=NAME</code>, key <code>gateway_net</code>, default <code>lan</code>. Containers on the same gateway with the same LAN name share one virtual switch. A different name makes a separate segment.</li>
+<li><strong>Host Bridge</strong>: <code>--gateway-bridge=BR</code>, key <code>gateway_bridge</code>, default <code>ds-</code> followed by the LAN name. The switch's name on the host, at most 15 characters.</li>
+</ul>
+<h3 id="host-interface-and-macvlan-mode">Host Interface and Macvlan Mode <a class="header-anchor" href="#host-interface-and-macvlan-mode">#</a></h3>
+<p><code>--macvlan-parent=IF</code>, key <code>macvlan_parent</code>, and <code>--macvlan-mode=MODE</code>, key <code>macvlan_mode</code>. Macvlan mode only. <strong>Host Interface</strong> is the wired interface the container sits on, usually the USB Ethernet adapter, by its exact name. <strong>Macvlan Mode</strong> sets how containers on that interface reach each other:</p>
+<ul>
+<li><strong>Bridge (Default)</strong>: directly.</li>
+<li><strong>Private</strong>: not at all, only the LAN.</li>
+<li><strong>VEPA</strong>: through the LAN switch and back, which needs a switch with hairpin support.</li>
+<li><strong>Passthru</strong>: the whole interface goes to this one container, and the phone loses network on it.</li>
+</ul>
 <h3 id="disable-ipv6">Disable IPv6 <a class="header-anchor" href="#disable-ipv6">#</a></h3>
 <p><code>--disable-ipv6</code>, key <code>disable_ipv6</code>. Turns IPv6 off inside the container. In NAT mode the container normally gets IPv6 as well as IPv4, provided the kernel has IPv6 NAT; without it the app holds this toggle on. In host mode the setting reaches the host's own stack, which can break VPN apps on the phone.</p>
 <h3 id="dns-servers">DNS Servers <a class="header-anchor" href="#dns-servers">#</a></h3>
-<p><code>--dns=SERVER[,SERVER...]</code>, key <code>dns_servers</code>. Without it, NAT, host and none mode containers use Cloudflare and Google's public resolvers. Gateway and macvlan containers use whatever DNS their LAN's DHCP server hands out, which is what you want when the gateway filters ads or resolves local names, so set this only to override that on purpose.</p>
+<p><code>--dns=SERVER[,SERVER...]</code>, key <code>dns_servers</code>. Without it, NAT, host and none mode containers use Cloudflare and Google's public resolvers: <code>1.1.1.1</code>, <code>8.8.8.8</code> and <code>2606:4700:4700::1111</code>. Gateway and macvlan containers use whatever DNS their LAN's DHCP server hands out, which is what you want when the gateway filters ads or resolves local names, so set this only to override that on purpose.</p>
 <h2 id="integration-and-hardware">Integration and hardware <a class="header-anchor" href="#integration-and-hardware">#</a></h2>
 <h3 id="android-storage">Android Storage <a class="header-anchor" href="#android-storage">#</a></h3>
 <p><code>--enable-android-storage</code>, key <code>enable_android_storage</code>. Android only. Mounts the phone's shared storage at <code>/storage/emulated/0</code> inside the container, so your photos, downloads and documents are reachable from Linux.</p>
@@ -149,7 +164,7 @@
 <h3 id="configure-termuxx11">Configure Termux:X11 <a class="header-anchor" href="#configure-termuxx11">#</a></h3>
 <p><code>--x11</code>, key <code>enable_x11</code>. Android: starts the Termux:X11 server when the container starts, mounts its socket into the container, and sets <code>DISPLAY</code> for every login shell. Needs the Termux and Termux:X11 apps and the one-time setup in the <a href="graphics-and-audio.html">display guide</a>. Linux: mounts the host's X11 socket so GUI programs in the container open on your desktop.</p>
 <h3 id="anland-display">Anland Display <a class="header-anchor" href="#anland-display">#</a></h3>
-<p><code>--anland</code>, key <code>enable_anland</code>. Android only. Starts the Anland display daemon for the container, so a Wayland compositor patched for Anland can show its desktop in the Anland app. Needs GPU Access, a patched compositor in the container and the Anland app on the phone, and it replaces Termux:X11 rather than adding to it. The <a href="anland.html">Anland guide</a> walks through it.</p>
+<p><code>--anland</code>, key <code>enable_anland</code>. Android only. Starts the Anland display daemon for the container, so a Wayland compositor patched for Anland can show its desktop in the Anland app. Needs GPU Access or Hardware Access, a patched compositor in the container and the Anland app on the phone, and it replaces Termux:X11 rather than adding to it. The <a href="anland.html">Anland guide</a> walks through it.</p>
 <h3 id="configure-virgl-3d-acceleration">Configure VirGL 3D Acceleration <a class="header-anchor" href="#configure-virgl-3d-acceleration">#</a></h3>
 <p><code>--virgl</code>, key <code>enable_virgl</code>. Android only. Starts the VirGL server in Termux alongside Termux:X11 and sets <code>GALLIUM_DRIVER=virpipe</code> in the container, so OpenGL programs render on the phone's GPU instead of in software. The right choice on Mali and PowerVR GPUs. On Qualcomm, Turnip inside the container with GPU Access is faster; the <a href="graphics-and-audio.html">display guide</a> compares them.</p>
 <h3 id="configure-pulseaudio">Configure PulseAudio <a class="header-anchor" href="#configure-pulseaudio">#</a></h3>
@@ -157,7 +172,7 @@
 <h2 id="resource-limits">Resource limits <a class="header-anchor" href="#resource-limits">#</a></h2>
 <p><code>--memory=SIZE</code>, <code>--cpus=COUNT</code> and <code>--pids-limit=N</code>, keys <code>memory_limit</code>, <code>cpu_quota</code> with <code>cpu_period</code>, and <code>pids_limit</code>. Off by default; a container shares everything the device has.</p>
 <ul>
-<li><strong>Limit memory</strong>: <code>--memory=512M</code> or <code>--memory=2G</code>. The container cannot grow past it into the device's swap, so at the limit its own OOM killer ends a process inside it instead of the phone slowing down as zram fills. Everything inside the container, <code>free</code> and fastfetch included, reports usage against this limit and no swap.</li>
+<li><strong>Limit memory</strong>: <code>--memory=512M</code> or <code>--memory=2G</code>, at least <code>4M</code>. The container cannot grow past it into the device's swap, so at the limit its own OOM killer ends a process inside it instead of the phone slowing down as zram fills. Everything inside the container, <code>free</code> and fastfetch included, reports usage against this limit and no swap.</li>
 <li><strong>Allow swap</strong>: <code>--allow-swap</code>, key <code>allow_swap</code>. Lets a memory-limited container use the device's swap past its limit, as it could before the cap, and shows it the device's swap. <code>droidspaces info</code> and <code>show --json</code> say whether a running container may swap.</li>
 <li><strong>Limit CPU</strong>: <code>--cpus=1.5</code> gives the container one and a half cores' worth of time, spread over all cores.</li>
 <li><strong>Limit processes</strong>: the most processes and threads the container may have at once, minimum 16. A systemd distribution needs a few hundred.</li>
@@ -166,12 +181,12 @@
 <p>One gap: a program that asks the kernel directly through <code>sysinfo()</code> rather than reading <code>/proc</code> still sees the host's memory and load. OpenWrt's LuCI does this. The limit is enforced all the same.</p>
 <h2 id="security-and-boot">Security and boot <a class="header-anchor" href="#security-and-boot">#</a></h2>
 <h3 id="selinux-permissive">SELinux Permissive <a class="header-anchor" href="#selinux-permissive">#</a></h3>
-<p><code>--selinux-permissive</code>, key <code>selinux_permissive</code>. Android and supported Linux distros only. Switches the host's SELinux to permissive while the container runs, and back to enforcing when the last container that asked for it stops.</p>
+<p><code>--selinux-permissive</code>, key <code>selinux_permissive</code>. For hosts with SELinux. Switches the host's SELinux to permissive when the container starts, and back to enforcing when the last running container that asked for it stops. A host that was already permissive before Droidspaces stays permissive.</p>
 <h3 id="allow-sandboxing">Allow Sandboxing <a class="header-anchor" href="#allow-sandboxing">#</a></h3>
 <p><code>--allow-sandboxing</code>, key <code>allow_sandboxing</code>. Off by default. Turn it on when something inside the container builds its own sandbox: rootless Docker or Podman, Flatpak, bwrap, Firefox, Chromium. They all create a user namespace and mount their own <code>/proc</code> inside it, and a stock container blocks both. With the toggle on, user namespaces are allowed and the container gets the pristine <code>/proc</code> and read-only <code>/sys</code> instances the kernel requires for that, under <code>/run/droidspaces/</code>.</p>
-<p>The cost is that root in the container can reach the host's live sysctl tree through that pristine <code>/proc</code>, so this is a statement of trust in the container's root user. Needs <code>CONFIG_USER_NS</code>, reported by <code>droidspaces check</code> as user namespace support. For Docker inside the container, put <code>{&quot;userns-remap&quot;: &quot;default&quot;}</code> in <code>/etc/docker/daemon.json</code> and restart it.</p>
+<p>The cost is that root in the container can reach the host's live sysctl tree through that pristine <code>/proc</code>, so this is a statement of trust in the container's root user. Needs <code>CONFIG_USER_NS</code>, reported by <code>droidspaces check</code> as <strong>Sandboxing (user namespaces)</strong>. <a href="cool-things-you-can-do.html#docker-inside-a-container">Docker inside a container</a> has the Docker setup.</p>
 <h3 id="volatile-mode">Volatile Mode <a class="header-anchor" href="#volatile-mode">#</a></h3>
-<p><code>--volatile</code>, key <code>volatile_mode</code>. Every write goes to RAM and is thrown away when the container stops; the rootfs is never changed. Good for trying a package, for a clean environment on every boot, or for breaking things on purpose. Needs OverlayFS in the kernel. On Android it needs a sparse image rootfs, because OverlayFS on most Android kernels refuses an f2fs directory as its base.</p>
+<p><code>--volatile</code>, key <code>volatile_mode</code>. Every write goes to RAM and is thrown away when the container stops; the rootfs is never changed. Good for trying a package, for a clean environment on every boot, or for breaking things on purpose. Needs OverlayFS in the kernel. A directory rootfs on f2fs, which Android's data partition usually is, is refused as the base, so on Android use a sparse image.</p>
 <h3 id="force-cgroup-v1">Force Cgroup V1 <a class="header-anchor" href="#force-cgroup-v1">#</a></h3>
 <p><code>--force-cgroupv1</code>, key <code>force_cgroupv1</code>. Makes the container use the legacy cgroup v1 hierarchy even when the host offers v2. For old Android kernels, 4.9 and earlier, whose cgroup v2 is missing the controllers systemd expects, which makes systemd misread the environment and fail to boot. Leave it off unless a systemd container will not boot on such a kernel.</p>
 <h3 id="privileged-mode">Privileged Mode <a class="header-anchor" href="#privileged-mode">#</a></h3>
@@ -190,7 +205,7 @@
 <h3 id="environment-variables">Environment Variables <a class="header-anchor" href="#environment-variables">#</a></h3>
 <p><code>--env=PATH</code>, key <code>env_file</code>. A file of <code>KEY=value</code> lines, one per line, <code>#</code> for comments. The variables are set for the container's init and for every <code>enter</code> and <code>run</code> session. The app edits the file for you.</p>
 <h3 id="bind-mounts">Bind Mounts <a class="header-anchor" href="#bind-mounts">#</a></h3>
-<p><code>--bind=SRC:DEST[:ro]</code>, key <code>bind_mounts</code>. Makes a host directory visible inside the container at <code>DEST</code>, read-only with <code>:ro</code>. Repeat the flag or separate entries with commas. The destination must be an absolute path inside the container and cannot be <code>/</code>. A source that is missing at start is skipped with a warning rather than failing the boot.</p>
+<p><code>--bind=SRC:DEST[:ro]</code>, key <code>bind_mounts</code>. Makes a host directory visible inside the container at <code>DEST</code>, read-only with <code>:ro</code>. Repeat the flag or separate entries with commas. The destination must be an absolute path inside the container and cannot be <code>/</code>, and the source cannot be the host's <code>/</code>. A source that is missing at start is skipped with a warning rather than failing the boot.</p>
 <h3 id="custom-init-binary">Custom Init Binary <a class="header-anchor" href="#custom-init-binary">#</a></h3>
 <p><code>--init=PATH</code>, key <code>custom_init</code>. The program to run as PID 1 instead of <code>/sbin/init</code>. For a distribution that keeps its init elsewhere, or to start a shell as PID 1 when debugging a rootfs that will not boot.</p>
 <h3 id="termuxx11-extra-flags-and-virgl-extra-flags">Termux:X11 Extra Flags and VirGL Extra Flags <a class="header-anchor" href="#termuxx11-extra-flags-and-virgl-extra-flags">#</a></h3>
@@ -205,14 +220,14 @@
 <p><strong>Hostname.</strong> <code>--hostname=NAME</code>, key <code>hostname</code>. Defaults to the container name.</p>
 <p><strong>Foreground mode.</strong> <code>--foreground</code> on the CLI attaches your terminal to the container's console for the whole boot, which is the best way to see why a container does not come up.</p>
 <hr />
-<p>Previous: <a href="usage-android-app.html">Android app guide</a> | Next: <a href="linux-cli.html">Linux CLI</a></p>
+<p>Previous: <a href="community-supported-devices.html">Community-supported devices</a> | Next: <a href="linux-cli.html">Command line reference</a></p>
 
     </article>
     <p class="doc-edit"><a href="https://github.com/ravindu644/Droidspaces-OSS/edit/main/Documentation/Features.md" rel="noopener noreferrer"><span class="icon" aria-hidden="true">edit</span>Edit this page on GitHub</a></p>
-<nav class="doc-nav" aria-label="Pages"><a href="usage-android-app.html" class="doc-nav-prev"><small>Previous</small>Android app guide</a><a href="linux-cli.html" class="doc-nav-next"><small>Next</small>Linux CLI</a></nav>
+<nav class="doc-nav" aria-label="Pages"><a href="community-supported-devices.html" class="doc-nav-prev"><small>Previous</small>Community-supported devices</a><a href="linux-cli.html" class="doc-nav-next"><small>Next</small>Command line reference</a></nav>
   </main>
   <aside class="toc-column">
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#how-settings-are-stored">How settings are stored</a></li><li class="toc-h2"><a href="#networking">Networking</a></li><li class="toc-h3"><a href="#network-mode">Network Mode</a></li><li class="toc-h3"><a href="#static-ip-address">Static IP Address</a></li><li class="toc-h3"><a href="#upstream-interface">Upstream Interface</a></li><li class="toc-h3"><a href="#port-forwarding">Port Forwarding</a></li><li class="toc-h3"><a href="#disable-ipv6">Disable IPv6</a></li><li class="toc-h3"><a href="#dns-servers">DNS Servers</a></li><li class="toc-h2"><a href="#integration-and-hardware">Integration and hardware</a></li><li class="toc-h3"><a href="#android-storage">Android Storage</a></li><li class="toc-h3"><a href="#hardware-access">Hardware Access</a></li><li class="toc-h3"><a href="#gpu-access">GPU Access</a></li><li class="toc-h3"><a href="#configure-termuxx11">Configure Termux:X11</a></li><li class="toc-h3"><a href="#anland-display">Anland Display</a></li><li class="toc-h3"><a href="#configure-virgl-3d-acceleration">Configure VirGL 3D Acceleration</a></li><li class="toc-h3"><a href="#configure-pulseaudio">Configure PulseAudio</a></li><li class="toc-h2"><a href="#resource-limits">Resource limits</a></li><li class="toc-h2"><a href="#security-and-boot">Security and boot</a></li><li class="toc-h3"><a href="#selinux-permissive">SELinux Permissive</a></li><li class="toc-h3"><a href="#allow-sandboxing">Allow Sandboxing</a></li><li class="toc-h3"><a href="#volatile-mode">Volatile Mode</a></li><li class="toc-h3"><a href="#force-cgroup-v1">Force Cgroup V1</a></li><li class="toc-h3"><a href="#privileged-mode">Privileged Mode</a></li><li class="toc-h3"><a href="#run-at-boot">Run at Boot</a></li><li class="toc-h2"><a href="#advanced-options">Advanced options</a></li><li class="toc-h3"><a href="#environment-variables">Environment Variables</a></li><li class="toc-h3"><a href="#bind-mounts">Bind Mounts</a></li><li class="toc-h3"><a href="#custom-init-binary">Custom Init Binary</a></li><li class="toc-h3"><a href="#termuxx11-extra-flags-and-virgl-extra-flags">Termux:X11 Extra Flags and VirGL Extra Flags</a></li><li class="toc-h2"><a href="#storage">Storage</a></li><li class="toc-h2"><a href="#things-with-no-toggle">Things with no toggle</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#how-settings-are-stored">How settings are stored</a></li><li class="toc-h2"><a href="#networking">Networking</a></li><li class="toc-h3"><a href="#network-mode">Network Mode</a></li><li class="toc-h3"><a href="#static-ip-address">Static IP Address</a></li><li class="toc-h3"><a href="#upstream-interface">Upstream Interface</a></li><li class="toc-h3"><a href="#port-forwarding">Port Forwarding</a></li><li class="toc-h3"><a href="#gateway-container-and-gateway-lan">Gateway Container and Gateway LAN</a></li><li class="toc-h3"><a href="#host-interface-and-macvlan-mode">Host Interface and Macvlan Mode</a></li><li class="toc-h3"><a href="#disable-ipv6">Disable IPv6</a></li><li class="toc-h3"><a href="#dns-servers">DNS Servers</a></li><li class="toc-h2"><a href="#integration-and-hardware">Integration and hardware</a></li><li class="toc-h3"><a href="#android-storage">Android Storage</a></li><li class="toc-h3"><a href="#hardware-access">Hardware Access</a></li><li class="toc-h3"><a href="#gpu-access">GPU Access</a></li><li class="toc-h3"><a href="#configure-termuxx11">Configure Termux:X11</a></li><li class="toc-h3"><a href="#anland-display">Anland Display</a></li><li class="toc-h3"><a href="#configure-virgl-3d-acceleration">Configure VirGL 3D Acceleration</a></li><li class="toc-h3"><a href="#configure-pulseaudio">Configure PulseAudio</a></li><li class="toc-h2"><a href="#resource-limits">Resource limits</a></li><li class="toc-h2"><a href="#security-and-boot">Security and boot</a></li><li class="toc-h3"><a href="#selinux-permissive">SELinux Permissive</a></li><li class="toc-h3"><a href="#allow-sandboxing">Allow Sandboxing</a></li><li class="toc-h3"><a href="#volatile-mode">Volatile Mode</a></li><li class="toc-h3"><a href="#force-cgroup-v1">Force Cgroup V1</a></li><li class="toc-h3"><a href="#privileged-mode">Privileged Mode</a></li><li class="toc-h3"><a href="#run-at-boot">Run at Boot</a></li><li class="toc-h2"><a href="#advanced-options">Advanced options</a></li><li class="toc-h3"><a href="#environment-variables">Environment Variables</a></li><li class="toc-h3"><a href="#bind-mounts">Bind Mounts</a></li><li class="toc-h3"><a href="#custom-init-binary">Custom Init Binary</a></li><li class="toc-h3"><a href="#termuxx11-extra-flags-and-virgl-extra-flags">Termux:X11 Extra Flags and VirGL Extra Flags</a></li><li class="toc-h2"><a href="#storage">Storage</a></li><li class="toc-h2"><a href="#things-with-no-toggle">Things with no toggle</a></li></ul></nav>
   </aside>
 <footer class="footer">
   <div class="footer-inner">
