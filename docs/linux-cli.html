@@ -567,7 +567,7 @@ droidspaces version    # the version, for example v7.2.0
 </code></pre></div>
 <ul>
 <li><code>total</code>: the containers in the workspace, running or not. <code>ram_total_kb</code>: the host's memory.</li>
-<li><code>running</code>: one object per running container, with <code>name</code>, <code>pid</code>, <code>os</code> (the <code>PRETTY_NAME</code> from its <code>os-release</code>), <code>hostname</code>, <code>ip</code> and <code>ip6</code> (its addresses, comma-separated, without loopback and IPv6 link-local), <code>anland_sock</code>, <code>x11</code>, <code>uptime_sec</code>, <code>uptime</code> (as text), <code>ram_used_kb</code>, <code>cpu_permill</code> (its share of the host's CPU over 250 ms, 0 to 1000), <code>ram_limit_kb</code>, <code>cpu_limit_permill</code> and <code>swap_allowed</code>.</li>
+<li><code>running</code>: one object per running container, with <code>name</code>, <code>pid</code>, <code>os</code> (the <code>PRETTY_NAME</code> from its <code>os-release</code>), <code>hostname</code>, <code>ip</code> and <code>ip6</code> (its addresses, comma-separated, without loopback and IPv6 link-local), <code>anland_sock</code>, <code>x11</code>, <code>uptime_sec</code>, <code>uptime</code> (as text), <code>ram_used_kb</code>, <code>cpu_permill</code> (its share of the host's CPU over 250 ms, 0 to 1000), <code>ram_limit_kb</code>, <code>cpu_limit_permill</code> (the share of the host's online CPUs it may use: its CPU limit or the cores its init may run on, such as a pin, whichever is less, 0 when that is all of them) and <code>swap_allowed</code>.</li>
 </ul>
 <p><strong><code>info --json</code></strong> has one container's keys from <code>running</code> above, plus:</p>
 <ul>
