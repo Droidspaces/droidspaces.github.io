@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=b310d7c992">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Command line reference", "description": "Every droidspaces command and flag, the config file keys, the JSON output and the exit codes.", "url": "https://www.droidspaces.org/docs/linux-cli.html", "inLanguage": "en", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Command line reference", "item": "https://www.droidspaces.org/docs/linux-cli.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Command line reference", "description": "Every droidspaces command and flag, the config file keys, the JSON output and the exit codes.", "url": "https://www.droidspaces.org/docs/linux-cli.html", "inLanguage": "en", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Command line reference", "item": "https://www.droidspaces.org/docs/linux-cli.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -171,8 +171,8 @@ droidspaces [options] run [--] &lt;cmd&gt; [args]
 <td>Says whether commands go through a daemon.</td>
 </tr>
 <tr>
-<td><a href="#docs-help-version"><code>docs</code>, <code>help</code>, <code>version</code></a></td>
-<td>The built-in guide, the flag summary, the version.</td>
+<td><a href="#help-version"><code>help</code>, <code>version</code></a></td>
+<td>The flag summary, the version.</td>
 </tr>
 </tbody>
 </table></div>
@@ -180,7 +180,7 @@ droidspaces [options] run [--] &lt;cmd&gt; [args]
 <ul>
 <li><strong>The workspace</strong> holds every container's config, PID file and logs: <code>/var/lib/Droidspaces</code> on Linux, <code>/data/local/Droidspaces</code> on Android.</li>
 <li><strong>Flags are saved on <code>start</code>.</strong> Each start writes the container's config, with the flags you gave, to <code>&lt;workspace&gt;/Containers/&lt;name&gt;/container.config</code>, so later commands need only the name. See <a href="#the-config-file">The config file</a>.</li>
-<li><strong>The daemon.</strong> When <code>droidspaces daemon</code> is running, every command except <code>check</code>, <code>docs</code>, <code>help</code>, <code>version</code> and <code>mode</code> is handed to it. The daemon accepts root and members of the <code>droidspaces</code> group, so those users need no <code>sudo</code>. With no daemon, the binary does the work itself and needs root. <code>mode</code> tells you which case you are in.</li>
+<li><strong>The daemon.</strong> When <code>droidspaces daemon</code> is running, every command except <code>check</code>, <code>help</code>, <code>version</code> and <code>mode</code> is handed to it. The daemon accepts root and members of the <code>droidspaces</code> group, so those users need no <code>sudo</code>. With no daemon, the binary does the work itself and needs root. <code>mode</code> tells you which case you are in.</li>
 <li><strong>A running container answers for itself.</strong> Commands read a running container's config from its monitor process, the config it booted with, so edits to <code>container.config</code> apply on the next start or restart.</li>
 </ul>
 <h2 id="start">start <a class="header-anchor" href="#start">#</a></h2>
@@ -258,9 +258,8 @@ droidspaces daemon --foreground    # stay attached, for a service manager
 <h2 id="mode">mode <a class="header-anchor" href="#mode">#</a></h2>
 <div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>droidspaces mode    # prints daemon if a daemon is answering, otherwise direct
 </code></pre></div>
-<h2 id="docs-help-version">docs, help, version <a class="header-anchor" href="#docs-help-version">#</a></h2>
-<div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>droidspaces docs       # the built-in guide: pages in a terminal, all of it when piped
-droidspaces help       # every command and flag on one screen
+<h2 id="help-version">help, version <a class="header-anchor" href="#help-version">#</a></h2>
+<div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>droidspaces help       # every command and flag on one screen
 droidspaces version    # the version, for example v7.2.0
 </code></pre></div>
 <h2 id="flags">Flags <a class="header-anchor" href="#flags">#</a></h2>
@@ -655,7 +654,11 @@ sudo<span class="w"> </span>droidspaces<span class="w"> </span>--json<span class
 </tr>
 <tr>
 <td><code>1</code></td>
-<td>A bad option or command, no root, a container name that was not found, <code>pid</code> printing <code>NONE</code>, a failed container in a <code>stop</code> list, a daemon that refused you.</td>
+<td>A bad flag value such as <code>--net=foo</code>, no root, a container name that was not found, <code>pid</code> printing <code>NONE</code>, a failed container in a <code>stop</code> list, a daemon that refused you.</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>A mistyped command line: an unknown, ambiguous or incomplete option, or a missing or unknown command. The error names the closest real spelling when there is one.</td>
 </tr>
 <tr>
 <td><code>255</code></td>
@@ -672,7 +675,7 @@ sudo<span class="w"> </span>droidspaces<span class="w"> </span>--json<span class
 <nav class="doc-nav" aria-label="Pages"><a href="features.html" class="doc-nav-prev"><small>Previous</small>Container settings</a><a href="graphics-and-audio.html" class="doc-nav-next"><small>Next</small>Display, audio and desktop</a></nav>
   </main>
   <aside class="toc-column">
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#commands">Commands</a></li><li class="toc-h2"><a href="#how-it-works">How it works</a></li><li class="toc-h2"><a href="#start">start</a></li><li class="toc-h2"><a href="#stop">stop</a></li><li class="toc-h2"><a href="#restart">restart</a></li><li class="toc-h2"><a href="#enter">enter</a></li><li class="toc-h2"><a href="#run">run</a></li><li class="toc-h2"><a href="#show">show</a></li><li class="toc-h2"><a href="#info">info</a></li><li class="toc-h2"><a href="#pid">pid</a></li><li class="toc-h2"><a href="#scan">scan</a></li><li class="toc-h2"><a href="#check">check</a></li><li class="toc-h2"><a href="#daemon">daemon</a></li><li class="toc-h2"><a href="#mode">mode</a></li><li class="toc-h2"><a href="#docs-help-version">docs, help, version</a></li><li class="toc-h2"><a href="#flags">Flags</a></li><li class="toc-h2"><a href="#the-config-file">The config file</a></li><li class="toc-h2"><a href="#json-output">JSON output</a></li><li class="toc-h2"><a href="#examples">Examples</a></li><li class="toc-h2"><a href="#where-things-are">Where things are</a></li><li class="toc-h2"><a href="#exit-codes">Exit codes</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#commands">Commands</a></li><li class="toc-h2"><a href="#how-it-works">How it works</a></li><li class="toc-h2"><a href="#start">start</a></li><li class="toc-h2"><a href="#stop">stop</a></li><li class="toc-h2"><a href="#restart">restart</a></li><li class="toc-h2"><a href="#enter">enter</a></li><li class="toc-h2"><a href="#run">run</a></li><li class="toc-h2"><a href="#show">show</a></li><li class="toc-h2"><a href="#info">info</a></li><li class="toc-h2"><a href="#pid">pid</a></li><li class="toc-h2"><a href="#scan">scan</a></li><li class="toc-h2"><a href="#check">check</a></li><li class="toc-h2"><a href="#daemon">daemon</a></li><li class="toc-h2"><a href="#mode">mode</a></li><li class="toc-h2"><a href="#help-version">help, version</a></li><li class="toc-h2"><a href="#flags">Flags</a></li><li class="toc-h2"><a href="#the-config-file">The config file</a></li><li class="toc-h2"><a href="#json-output">JSON output</a></li><li class="toc-h2"><a href="#examples">Examples</a></li><li class="toc-h2"><a href="#where-things-are">Where things are</a></li><li class="toc-h2"><a href="#exit-codes">Exit codes</a></li></ul></nav>
   </aside>
 <footer class="footer">
   <div class="footer-inner">
