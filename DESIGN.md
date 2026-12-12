@@ -159,7 +159,7 @@ components:
     rounded: "{rounded.lg}"
     padding: 20px
   phone-frame:
-    backgroundColor: "#0a0f12"
+    backgroundColor: "#363940"
     rounded: "{rounded.xxl}"
     padding: 1.75%
 ---
@@ -454,11 +454,13 @@ Motion), and never carry text or icons. They are never `primary`. The SVG masks 
 `assets/shapes/` and come from Beer CSS 5 (MIT), which traced them from Google's Figma kit.
 
 The phone frame is its own shape and it is fixed: bezel at 1.75% of the frame width, outer radius
-7.8%, screen radius 6.2%, a centred punch-hole camera at 5.2% of the screen width, in the bezel
-colour, with nothing drawn inside it. Frame colour `#0a0f12` (`--phone-frame`). The screenshots stop at
+7.8%, screen radius 6.2%, a centred punch-hole camera at 5.2% of the screen width, near
+black (`#0a0f12`, `--phone-camera`), with nothing drawn inside it. Frame colour `#363940` (`--phone-frame`), the app's Fedora
+dark `surfaceBright`, so the bezel stands apart from both the dark screenshots and the dark page. The screenshots stop at
 the app's title bar, so the mockup draws a status bar (time, camera, signal icons) and a gesture
 bar around them in the app's own surface colours (`--phone-app-surface`, `--phone-app-bar`,
-`--phone-app-on-surface`). This is a Galaxy S25 Ultra
+`--phone-app-on-surface`; the terminal's phone takes `--phone-term-surface` and `--phone-term-bar`, because its
+title bar and extra keys row are lighter). This is a Galaxy S25 Ultra
 silhouette, thin and square, and it is the same on every page at every size. Screenshots inside
 it are `object-fit: cover; object-position: top`.
 
