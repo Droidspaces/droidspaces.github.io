@@ -49,71 +49,47 @@
 <main id="main" class="compact">
   <section class="section">
     <h1>Downloads.</h1>
-    <p class="title-lg">Version v7.3.0, released 2026-12-05. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
+    <p class="title-lg">Version v7.4.0, released 2026-12-12. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
     <div class="columns download-cards">
       <div class="card">
         <h3><span class="icon" aria-hidden="true">android</span>Android</h3>
         <p class="body-md">For rooted devices through KernelSU, Magisk or APatch, on a kernel built with the documented configuration.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.3.0/Droidspaces-universal-v7.3.0-7bf4efab.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.4.0/Droidspaces-universal-v7.4.0-19520652.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
       </div>
       <div class="card">
         <h3><span class="icon" aria-hidden="true">terminal</span>Linux</h3>
         <p class="body-md">A static binary for any distribution on kernel 3.10 or newer. Root, or a running droidspaces daemon.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.3.0/droidspaces-v7.3.0-7bf4efab.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.4.0/droidspaces-v7.4.0-19520652.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
       </div>
     </div>
     <p class="body-md">Every release, with checksums, is on <a href="https://github.com/ravindu644/Droidspaces-OSS/releases" rel="noopener noreferrer">GitHub</a>.</p>
   </section>
 
   <section class="section">
-    <h2>What changed in v7.3.0.</h2>
+    <h2>What changed in v7.4.0.</h2>
     <details class="changelog">
       <summary>Show the changelog</summary>
 <h2 id="whats-changed">What's Changed <a class="header-anchor" href="#whats-changed">#</a></h2>
 <ul>
-<li>droidspaces: bump v7.3.0 (7bf4efab)</li>
-<li>fix: let other containers reach an IPv6 port forward (e2d58ff8)</li>
-<li>fix: tell the uplink MASQUERADE apart from a port forward's in the probe (9565dd16)</li>
-<li>docs: add Xiaomi Mi 9 Pro 5G (crux) to Non-GKI devices (#412) (7a270f00)</li>
-<li>fix: bound the retries of a failed IPv6 port forward (204ef97f)</li>
-<li>fix: stop the route monitor reinstalling port forwards on iptables-nft (8fcc5bcb)</li>
-<li>feat: add IPv6 port forwarding (tcp6/udp6) (#404) (5152e8b8)</li>
-<li>fix: show the app a pinned container's CPU usage against its own cores (0a9e83fb)</li>
-<li>tests: wait for the rebooted container to take a command (4466d978)</li>
-<li>fix: a reboot from inside a container keeps the config it booted with (7f7895ac)</li>
-<li>app: ask before leaving the edit screen with unsaved changes (72c8f142)</li>
-<li>app: pin a container to cores (1ff3a649)</li>
-<li>cgroup: pin a container to CPUs with --cpuset-cpus (ca87377b)</li>
-<li>docs: put DESIGN.md in the design.md format (70a2e4cd)</li>
-<li>ci: run the black-box tests after the backend build (2abe0dc8)</li>
-<li>net: put the bridge ACCEPT rules in iptables-nft's chains too (d75de950)</li>
-<li>tests: cover the fixes since the suite last changed (1e8e2bee)</li>
-<li>docs: fix, group and point to the searchable devices list (624c9c55)</li>
-<li>fix: stop truncating argv[0] into a 64-byte prog_name (2abd28ff)</li>
-<li>fix(security): switch SELinux back to enforcing only if we switched it (64900d8d)</li>
-<li>app: fix: drop GrapheneOS from the Daemon Mode text and the unused backend_corrupted string (08acbab6)</li>
-<li>fix: correct the gateway bridge default and list mode in help (63281f05)</li>
-<li>fix: keep an -E env file outside the workspace across starts (ffead565)</li>
-<li>fix: drop the duplicate swap_allowed key from info --json (8b683d51)</li>
-<li>fix: probe seccomp filter support for real in check (97032378)</li>
-<li>docs: rewrite the user docs against the source (a2fc4aff)</li>
-<li>Add Galaxy M12 (SM-M127G) to community-supported devices (#416) (d5a7617d)</li>
-<li>docs: make the 4.14 systemd hang entry kernel-generic (cddfb8c0)</li>
-<li>net: stop port-forward MASQUERADE from hiding client source IPs (8a5aa46e)</li>
-<li>chore: close non-English issues with an English only notice (8a5431ae)</li>
-<li>chore: close root detector hiding requests on sight (40e90e55)</li>
-<li>fix(security): clear inheritable caps before the bounding set drops (aeeafc49)</li>
-<li>docs: add Motorola razr fold 2026 (blanc_g), kernel 6.12.38 (#411) (30d94419)</li>
-<li>docs(devices): add OnePlus ACE 2V (PHP110) LineageOS 22.2 / RisingOS 7.1 support (#410) (18a374f5)</li>
-<li>docs: add Xiaomi 12S Ultra LineageOS 24.0 support (#409) (cd69e88c)</li>
-<li>docs: add Xiaomi Mi Max 3 (nitrogen) Droidspaces kernel (#403) (74db4532)</li>
-<li>fix: start helper daemons from / (77e63323)</li>
-<li>Translated using Weblate (Czech) (#377) (154d8fe1)</li>
-<li>docs: point to the namespace modules for phones that cannot flash a kernel (28c07081)</li>
-<li>app: fix: clear immutable flags before deleting a directory rootfs (9d09185f)</li>
-<li>nix: fix NixOS tarball evaluation with pinned nixpkgs (#398) (13001602)</li>
-<li>app: fix: stop the permissive domain flooding the audit log (703ded23)</li>
-<li>docs: add Xiaomi 12 Pro PixelOS 16.2 / KernelSU support (#385) (b68ab0c3)</li>
+<li>droidspaces: bump v7.4.0 (19520652)</li>
+<li>app: refactor: drop the dots from status pills and init filter chips (158810fb)</li>
+<li>app: refactor: drop the redundant status beacon from the home status card (fb802c6f)</li>
+<li>Translated using Weblate (Chinese (Traditional Han script)) (#418) (7103b9f8)</li>
+<li>community-supported-devices: Update RM6785 kernel (#426) (04b779e0)</li>
+<li>feat: add --version, answered like --help (0574d342)</li>
+<li>fix: name each command line mistake and exit 2 on usage errors (3ba16cea)</li>
+<li>feat: show the build's commit in help and the About row (02a0dca2)</li>
+<li>refactor: group the help output like the app's container settings (6ab5af82)</li>
+<li>refactor: drop the docs command (581baba1)</li>
+<li>fix: start Termux:X11 through its own termux-x11 launcher (deb94289)</li>
+<li>fix: let a bare call and --help through without root (#419) (0fbda401)</li>
+<li>docs: add Sony Xperia XA2 Ultra (discovery) (#424) (f458bf03)</li>
+<li>docs: add Redmi Note 10 Pro 5G (chopin) (#423) (d4dcef52)</li>
+<li>docs: add Redmi K40 Gaming (ares) (#422) (7902f51e)</li>
+<li>docs: add Nokia X71 (TAS) (#421) (7a343144)</li>
+<li>docs: add Nokia 6.1 (PL2) (#420) (1a9d9a5e)</li>
+<li>Add Redmi 4X (santoni) to supported devices (#417) (b0474f2c)</li>
+<li>feat: add a release poster generator for Telegram (fb3115e4)</li>
 </ul>
 <hr />
 <p><strong>Automated Release by Droidspaces CI</strong></p>
@@ -123,10 +99,10 @@
 
   <section class="section">
     <h2>Previous releases.</h2>
-<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>Droidspaces v7.2.0</td><td>2026-11-07</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.2.0" rel="noopener noreferrer">Release page</a></td></tr>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>Droidspaces v7.3.0</td><td>2026-12-05</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.3.0" rel="noopener noreferrer">Release page</a></td></tr>
+<tr><td>Droidspaces v7.2.0</td><td>2026-11-07</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.2.0" rel="noopener noreferrer">Release page</a></td></tr>
 <tr><td>Droidspaces v7.1.0</td><td>2026-10-27</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.1.0" rel="noopener noreferrer">Release page</a></td></tr>
-<tr><td>Droidspaces v7.0.0</td><td>2026-10-14</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.0.0" rel="noopener noreferrer">Release page</a></td></tr>
-<tr><td>Droidspaces v6.6.0</td><td>2026-09-21</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.6.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
+<tr><td>Droidspaces v7.0.0</td><td>2026-10-14</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.0.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
   </section>
 </main>
 <footer class="footer">
