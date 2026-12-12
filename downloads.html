@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://www.droidspaces.org/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Droidspaces wordmark, the words Linux containers on Android, and a terminal starting an Ubuntu container">
+  <meta property="og:image:alt" content="Real Linux on Android, systemd and all. The Droidspaces logo beside a phone running fastfetch and systemctl status in an Ubuntu container">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Downloads - Droidspaces">
   <meta name="twitter:description" content="Download Droidspaces: the APK for Android, the tarball for Linux, and the changelog for every release.">
@@ -49,60 +49,49 @@
 <main id="main" class="compact">
   <section class="section">
     <h1>Downloads.</h1>
-    <p class="title-lg">Version v7.4.0, released 2026-12-12. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
+    <p class="title-lg">Version v6.2.0, released 2026-05-22. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
     <div class="columns download-cards">
       <div class="card">
         <h3><span class="icon" aria-hidden="true">android</span>Android</h3>
         <p class="body-md">For rooted devices through KernelSU, Magisk or APatch, on a kernel built with the documented configuration.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.4.0/Droidspaces-universal-v7.4.0-19520652.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v6.2.0/Droidspaces-universal-v6.2.0-2026-05-22.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
       </div>
       <div class="card">
         <h3><span class="icon" aria-hidden="true">terminal</span>Linux</h3>
         <p class="body-md">A static binary for any distribution on kernel 3.10 or newer. Root, or a running droidspaces daemon.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.4.0/droidspaces-v7.4.0-19520652.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v6.2.0/droidspaces-v6.2.0-2026-05-22.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
       </div>
     </div>
     <p class="body-md">Every release, with checksums, is on <a href="https://github.com/ravindu644/Droidspaces-OSS/releases" rel="noopener noreferrer">GitHub</a>.</p>
   </section>
 
   <section class="section">
-    <h2>What changed in v7.4.0.</h2>
+    <h2>What changed in v6.2.0.</h2>
     <details class="changelog">
       <summary>Show the changelog</summary>
 <h2 id="whats-changed">What's Changed <a class="header-anchor" href="#whats-changed">#</a></h2>
 <ul>
-<li>droidspaces: bump v7.4.0 (19520652)</li>
-<li>app: refactor: drop the dots from status pills and init filter chips (158810fb)</li>
-<li>app: refactor: drop the redundant status beacon from the home status card (fb802c6f)</li>
-<li>Translated using Weblate (Chinese (Traditional Han script)) (#418) (7103b9f8)</li>
-<li>community-supported-devices: Update RM6785 kernel (#426) (04b779e0)</li>
-<li>feat: add --version, answered like --help (0574d342)</li>
-<li>fix: name each command line mistake and exit 2 on usage errors (3ba16cea)</li>
-<li>feat: show the build's commit in help and the About row (02a0dca2)</li>
-<li>refactor: group the help output like the app's container settings (6ab5af82)</li>
-<li>refactor: drop the docs command (581baba1)</li>
-<li>fix: start Termux:X11 through its own termux-x11 launcher (deb94289)</li>
-<li>fix: let a bare call and --help through without root (#419) (0fbda401)</li>
-<li>docs: add Sony Xperia XA2 Ultra (discovery) (#424) (f458bf03)</li>
-<li>docs: add Redmi Note 10 Pro 5G (chopin) (#423) (d4dcef52)</li>
-<li>docs: add Redmi K40 Gaming (ares) (#422) (7902f51e)</li>
-<li>docs: add Nokia X71 (TAS) (#421) (7a343144)</li>
-<li>docs: add Nokia 6.1 (PL2) (#420) (1a9d9a5e)</li>
-<li>Add Redmi 4X (santoni) to supported devices (#417) (b0474f2c)</li>
-<li>feat: add a release poster generator for Telegram (fb3115e4)</li>
+<li>fix(terminal): resolve hostname before opening tabs/picker</li>
+<li>fix(terminal/panel): unified OSInfo stream eliminates hostname/metrics null bug</li>
+<li>droidspaces: bump v6.2.0</li>
+<li>Translated using Weblate (#144)</li>
+<li>fix: prevent UI remount and terminal state loss on screen rotation</li>
+<li>fix(service): update terminal session notification count and localize strings</li>
+<li>post_extract_fixes: configure systemd-networkd for eth0 and restrict systemd-resolved for NAT networking</li>
+<li>pipewire: use env for pw-cli in audio setup</li>
+<li>fix(service): update notification tap action and improve foreground service strings</li>
+<li>fix: allow webview dom storage for better js dialog handling</li>
+<li>Translated using Weblate (Chinese (Simplified))</li>
+<li>Translated using Weblate (Turkish)</li>
+<li>Translated using Weblate (Ukrainian)</li>
 </ul>
-<hr />
-<p><strong>Automated Release by Droidspaces CI</strong></p>
 
     </details>
   </section>
 
   <section class="section">
     <h2>Previous releases.</h2>
-<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>Droidspaces v7.3.0</td><td>2026-12-05</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.3.0" rel="noopener noreferrer">Release page</a></td></tr>
-<tr><td>Droidspaces v7.2.0</td><td>2026-11-07</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.2.0" rel="noopener noreferrer">Release page</a></td></tr>
-<tr><td>Droidspaces v7.1.0</td><td>2026-10-27</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.1.0" rel="noopener noreferrer">Release page</a></td></tr>
-<tr><td>Droidspaces v7.0.0</td><td>2026-10-14</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.0.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>v6.1.5</td><td>2026-05-15</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.1.5" rel="noopener noreferrer">Release page</a></td></tr><tr><td>v6.1.0</td><td>2026-05-13</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.1.0" rel="noopener noreferrer">Release page</a></td></tr><tr><td>v6.0.0</td><td>2026-04-24</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.0.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
   </section>
 </main>
 <footer class="footer">
