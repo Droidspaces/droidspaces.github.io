@@ -4,6 +4,10 @@ on:
   repository_dispatch:
     types: [docs-updated]
   workflow_dispatch:
+  # the star and contributor counts change between releases; the build commits only on a diff,
+  # so a quiet day adds nothing to the history
+  schedule:
+    - cron: '17 3 * * *'
   # a hand edit to a page or a stylesheet gets its ?v= stamp and sitemap date without a manual
   # dispatch. The build's own push uses github.token, and GitHub never starts a workflow from
   # that, so this cannot loop.
