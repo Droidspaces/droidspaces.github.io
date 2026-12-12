@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 400 KB binary. Docker runs inside.">
+  <meta name="description" content="Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 450 KB binary. Docker runs inside.">
   <title>Droidspaces: Linux containers on Android</title>
   <meta property="og:title" content="Droidspaces: Linux containers on Android">
-  <meta property="og:description" content="Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 400 KB binary. Docker runs inside.">
+  <meta property="og:description" content="Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 450 KB binary. Docker runs inside.">
   <meta property="og:url" content="https://www.droidspaces.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Droidspaces">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="The Droidspaces wordmark, the words Linux containers on Android, and a terminal starting an Ubuntu container">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Droidspaces: Linux containers on Android">
-  <meta name="twitter:description" content="Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 400 KB binary. Docker runs inside.">
+  <meta name="twitter:description" content="Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 450 KB binary. Docker runs inside.">
   <meta name="twitter:image" content="https://www.droidspaces.org/assets/images/og-image.png">
   <link rel="canonical" href="https://www.droidspaces.org/">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
@@ -38,10 +38,10 @@
     "@type": "SoftwareApplication",
     "name": "Droidspaces",
     "url": "https://www.droidspaces.org/",
-    "description": "Droidspaces is a Linux container runtime for Android and Linux. It runs full distributions with systemd or OpenRC as PID 1 in their own PID, mount, UTS, IPC and cgroup namespaces. One static binary of about 400 KB built against musl, for aarch64, armhf, x86_64, x86 and riscv64, with a Material 3 app to manage containers.",
+    "description": "Droidspaces is a Linux container runtime for Android and Linux. It runs full distributions with systemd or OpenRC as PID 1 in their own PID, mount, UTS, IPC and cgroup namespaces. One static binary of about 450 KB built against musl, for aarch64, armhf, x86_64, x86 and riscv64, with a Material 3 app to manage containers.",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Containerization, Virtualization, Android Development Tools",
-    "operatingSystem": "Android, Linux, Android Recovery, Ramdisk",
+    "operatingSystem": "Android, Linux",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -51,15 +51,17 @@
     "featureList": [
       "Full namespace isolation (PID, MNT, NET, UTS, IPC, Cgroup)",
       "systemd and OpenRC init support as PID 1",
-      "Single static binary of about 400 KB, no dependencies",
-      "GPU acceleration with Turnip on Android",
+      "Single static binary of about 450 KB, no dependencies",
+      "GPU acceleration with Turnip or VirGL on Android",
+      "Wayland desktops through Anland, X11 through Termux:X11",
       "A monitor process per container, detached from the app",
-      "Network isolation with NAT, Veth pairs, or air-gapped",
+      "NAT, gateway, macvlan, host or air-gapped networking",
+      "Memory, CPU, CPU pinning and process limits",
       "USB, block device, sensor, serial device access",
       "Portable rootfs.img support",
       "Material 3 management app with built-in terminal"
     ],
-    "fileSize": "400KB",
+    "fileSize": "450KB",
     "softwareVersion": "7.4.0",
     "license": "https://github.com/ravindu644/Droidspaces-OSS/blob/main/LICENSE",
     "screenshot": "https://www.droidspaces.org/assets/screenshots/containers.webp",
@@ -75,7 +77,7 @@
     "@type": "WebSite",
     "name": "Droidspaces",
     "url": "https://www.droidspaces.org/",
-    "description": "Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 400 KB binary. Docker runs inside.",
+    "description": "Linux containers on a rooted Android phone, on its own kernel. systemd or OpenRC as PID 1, boots in 150 to 750 ms, one static 450 KB binary. Docker runs inside.",
     "publisher": { "@id": "https://www.droidspaces.org/#org" }
   },
   {
@@ -149,7 +151,7 @@
         <li><h3>The init system starts your services.</h3><p class="body-md">systemd or OpenRC brings up every enabled unit. No app to open, no command to type.</p></li>
       </ol>
       <ul class="chip-set" aria-label="Services people run in Droidspaces">
-        <li class="chip">Gitea</li><li class="chip">Jellyfin</li><li class="chip">Docmost</li><li class="chip">Tailscale</li><li class="chip">Trilium</li><li class="chip">VS Code server</li><li class="chip">Cloudflare Tunnel</li><li class="chip">ntfy</li><li class="chip">Uptime Kuma</li><li class="chip">Immich</li><li class="chip">Nextcloud</li><li class="chip">Vaultwarden</li><li class="chip">Pi-hole</li><li class="chip">Home Assistant</li>
+        <li class="chip">Gitea</li><li class="chip">Jellyfin</li><li class="chip">Docmost</li><li class="chip">Tailscale</li><li class="chip">Trilium</li><li class="chip">VS Code server</li><li class="chip">Cloudflare Tunnel</li><li class="chip">ntfy</li><li class="chip">Uptime Kuma</li><li class="chip">Immich</li><li class="chip">Nextcloud</li><li class="chip">Vaultwarden</li><li class="chip">Pi-hole</li><li class="chip">AdGuard Home</li><li class="chip">Home Assistant</li>
       </ul>
     </div>
   </section>
@@ -160,10 +162,10 @@
       <div class="phone arrive"><div class="phone-screen"><div class="phone-display" data-bar data-term><img src="/assets/screenshots/terminal.webp" width="720" height="1428" alt="The app's built-in terminal inside an Ubuntu container showing fastfetch output and systemctl status with systemd as PID 1 and services such as docker, gitea, jellyfin and ssh running" loading="lazy" decoding="async"></div></div></div>
     </div>
     <div>
-      <h2>A real Linux, not an emulation.</h2>
+      <h2>A real Linux, not a chroot, not PRoot.</h2>
       <p class="title-lg">Each container gets its own PID, mount, UTS, IPC, cgroup and network namespace on the phone's kernel, behind NAT by default. systemd boots as PID 1 in 150 to 750 ms.</p>
       <ul class="chip-set" aria-label="Init systems and what the kernel gives each container">
-        <li class="chip">systemd</li><li class="chip">OpenRC</li><li class="chip">runit</li><li class="chip">s6</li><li class="chip">PID namespace</li><li class="chip">Mount namespace</li><li class="chip">Cgroup v1 and v2</li><li class="chip">journald</li>
+        <li class="chip">systemd</li><li class="chip">OpenRC</li><li class="chip">runit</li><li class="chip">s6</li><li class="chip">PID namespace</li><li class="chip">Mount namespace</li><li class="chip">Cgroup v1 and v2</li><li class="chip">Memory, CPU and process limits</li><li class="chip">journald</li>
       </ul>
     </div>
   </section>
@@ -173,7 +175,7 @@
       <h2>It sits on your network like a server.</h2>
       <p class="title-lg">Each container has its own monitor daemon, detached from the app, so closing or uninstalling the app stops nothing. Inside a container you run services the way you would on a Linux server, including nested containers: Docker, Podman and LXC itself.</p>
       <ul class="chip-set" aria-label="Networking, and what runs inside a container">
-        <li class="chip">NAT networking</li><li class="chip">Host networking</li><li class="chip">Port forwarding</li><li class="chip">OpenWrt as a gateway</li><li class="chip">Docker</li><li class="chip">Podman</li><li class="chip">Flatpak</li><li class="chip">bwrap</li>
+        <li class="chip">NAT networking</li><li class="chip">Host networking</li><li class="chip">Port forwarding</li><li class="chip">OpenWrt as a gateway</li><li class="chip">Macvlan</li><li class="chip">Docker</li><li class="chip">Podman</li><li class="chip">Flatpak</li><li class="chip">bwrap</li>
       </ul>
     </div>
     <div class="stage">
@@ -194,7 +196,7 @@
       <h2>Run it from the app.</h2>
       <p class="title-lg">Install, start, stop and edit containers, open a terminal inside one, and watch its CPU, memory and addresses. The phone's hardware is one switch each.</p>
       <ul class="chip-set" aria-label="Hardware the app hands to a container">
-        <li class="chip">Turnip on Adreno</li><li class="chip">VirGL</li><li class="chip">Termux:X11</li><li class="chip">PulseAudio</li><li class="chip">USB</li><li class="chip">Sensors</li>
+        <li class="chip">Turnip on Adreno</li><li class="chip">VirGL</li><li class="chip">Termux:X11</li><li class="chip">Anland</li><li class="chip">PulseAudio</li><li class="chip">USB</li><li class="chip">Sensors</li>
       </ul>
     </div>
   </section>
@@ -208,18 +210,21 @@
           <tr><th scope="col"></th><th scope="col" class="hl">Droidspaces</th><th scope="col">LXC via Termux</th><th scope="col">Docker via Termux</th><th scope="col">chroot</th><th scope="col">PRoot</th></tr>
         </thead>
         <tbody>
-          <tr><td>Technology</td><td class="hl">Namespaces</td><td>Namespaces</td><td>Namespaces</td><td>Path redirection</td><td>Syscall hooking</td></tr>
-          <tr><td>Performance</td><td class="hl">Native</td><td>Native</td><td>Native</td><td>Native</td><td>Moderate</td></tr>
-          <tr><td>Boot time</td><td class="hl">150 to 750 ms on systemd</td><td>750 to 2000 ms on systemd</td><td>No init</td><td>No init</td><td>No init</td></tr>
           <tr><td>Init support</td><td class="hl">Full</td><td>Full</td><td>None</td><td>None</td><td>None</td></tr>
+          <tr><td>Boot time</td><td class="hl">150 to 750 ms on systemd</td><td>750 to 2000 ms on systemd</td><td>No init</td><td>No init</td><td>No init</td></tr>
+          <tr><td>Run at boot</td><td class="hl">Yes, from init.rc or a root module's service.sh</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
           <tr><td>Persistence</td><td class="hl">A monitor process per container</td><td>Low</td><td>Low</td><td>Low</td><td>Low</td></tr>
-          <tr><td>Hardware access</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>None</td></tr>
+          <tr><td>Networking</td><td class="hl">NAT, gateway or macvlan, set up for you</td><td>Host network only</td><td>Host network only</td><td>Shares the host's</td><td>Shares the host's</td></tr>
+          <tr><td>Resource limits</td><td class="hl">Memory, CPU, pinning and processes, one field each</td><td>Not enforced</td><td>Not enforced</td><td>None</td><td>None</td></tr>
           <tr><td>GPU access</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>Moderate</td></tr>
+          <tr><td>Hardware access</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>None</td></tr>
+          <tr><td>Anland (Wayland)</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td></tr>
           <tr><td>Termux:X11</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>Moderate</td></tr>
-          <tr><td>Privileged mode</td><td class="hl">Full, configurable (nomask, nocaps, noseccomp)</td><td>Manual setup</td><td>Yes (--privileged)</td><td>Full</td><td>No</td></tr>
-          <tr><td>Run at boot</td><td class="hl">Yes, from init.rc or service.d</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
           <tr><td>Portable rootfs.img</td><td class="hl">Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
-          <tr><td>Binary size</td><td class="hl">400 KB</td><td>10 MB or more</td><td>50 MB or more</td><td>None needed</td><td>10 MB or more</td></tr>
+          <tr><td>Binary size</td><td class="hl">450 KB</td><td>10 MB or more</td><td>50 MB or more</td><td>None needed</td><td>10 MB or more</td></tr>
+          <tr><td>Privileged mode</td><td class="hl">Full, configurable (nomask, nocaps, noseccomp, shared)</td><td>Manual setup</td><td>Yes (--privileged)</td><td>Full</td><td>No</td></tr>
+          <tr><td>Performance</td><td class="hl">Native</td><td>Native</td><td>Native</td><td>Native</td><td>Moderate</td></tr>
+          <tr><td>Technology</td><td class="hl">Namespaces</td><td>Namespaces</td><td>Namespaces</td><td>Path redirection</td><td>Syscall hooking</td></tr>
         </tbody>
       </table>
     </div>
