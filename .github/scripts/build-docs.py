@@ -387,13 +387,14 @@ def count_contributors(repo):
 
 def fetch_latest_release():
     try:
-        url = 'https://api.github.com/repos/ravindu644/Droidspaces-OSS/releases?per_page=5'
+        url = 'https://api.github.com/repos/ravindu644/Droidspaces-OSS/releases?per_page=10'
         req = urllib.request.Request(url)
         token = os.environ.get('GITHUB_TOKEN')
         if token:
             req.add_header('Authorization', f'Bearer {token}')
         with urllib.request.urlopen(req, timeout=10) as resp:
-            releases = json.loads(resp.read())
+            # the repo also publishes debian-container-<date> releases, which are not Droidspaces
+            releases = [r for r in json.loads(resp.read()) if r['tag_name'].startswith('v')][:5]
     except Exception:
         return None
 
@@ -580,7 +581,7 @@ if __name__ == '__main__':
     if release_info:
         version = release_info['version']
         index_html = re.sub(
-            r'(<span data-version>)v[^<]+(</span>)',
+            r'(<span data-version>)[^<]*(</span>)',
             lambda m: f'{m.group(1)}{version}{m.group(2)}',
             index_html,
         )
