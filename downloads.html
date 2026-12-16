@@ -69,6 +69,13 @@
     <h2>What changed in v7.6.0.</h2>
     <details class="changelog">
       <summary>Show the changelog</summary>
+<h2 id="security-please-update">Security: please update <a class="header-anchor" href="#security-please-update">#</a></h2>
+<p>Every release up to v7.5.0 could be taken over by a hostile rootfs archive: installing one ran code from it as root on the device. v7.6.0 unpacks archives in a jail and runs nothing from them. If you install archives from sources you do not fully trust, update before the next one. Details: <a href="https://github.com/ravindu644/Droidspaces-OSS/security/advisories/GHSA-824j-738g-pfpx" rel="noopener noreferrer">GHSA-824j-738g-pfpx</a>.</p>
+<h2 id="after-updating">After updating <a class="header-anchor" href="#after-updating">#</a></h2>
+<ul>
+<li>Reboot once. The daemon and the sound server of the old version keep running until then</li>
+<li><code>pactl load-module</code> no longer works inside containers</li>
+</ul>
 <h2 id="whats-changed">What's Changed <a class="header-anchor" href="#whats-changed">#</a></h2>
 <ul>
 <li>droidspaces: bump v7.6.0 (863eed3c)</li>

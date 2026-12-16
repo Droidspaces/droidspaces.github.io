@@ -79,7 +79,7 @@
 <p>The app has three tabs along the bottom, <strong>Home</strong>, <strong>Containers</strong> and <strong>Panel</strong>, and a gear icon in the top right for <strong>Settings</strong>. This page goes through them in that order. If you have not installed a container yet, start with the <a href="installation-android.html">installation guide</a>.</p>
 <h2 id="home">Home <a class="header-anchor" href="#home">#</a></h2>
 <p align="center">
-  <img src="resources/gallery/01-home.png?v=45df4055e0" width="30%">
+  <img src="resources/gallery/01-home.png?v=05e314d588" width="30%">
 </p>
 <p>The state of the backend and the device at a glance. Pull down to refresh.</p>
 <ul>
@@ -90,9 +90,9 @@
 </ul>
 <h2 id="containers">Containers <a class="header-anchor" href="#containers">#</a></h2>
 <p align="center">
-  <img src="resources/gallery/02-containers.png?v=1e3aa4ba33" width="30%">
-  <img src="resources/gallery/03-container-menu.png?v=e184855001" width="30%">
-  <img src="resources/gallery/15-start-logs.png?v=2b8a23ba33" width="30%">
+  <img src="resources/gallery/02-containers.png?v=dc22b2518a" width="30%">
+  <img src="resources/gallery/03-container-menu.png?v=5ca5d5226d" width="30%">
+  <img src="resources/gallery/15-start-logs.png?v=dd886b0871" width="30%">
 </p>
 <p>Every installed container, with the buttons to run it. A card shows the name, <strong>RUNNING</strong> or <strong>STOPPED</strong>, the PID while it runs, the hostname, network mode, image size and resource limits, and the options that are turned on.</p>
 <ul>
@@ -111,8 +111,8 @@
 </ul>
 <h3 id="repository">Repository <a class="header-anchor" href="#repository">#</a></h3>
 <p align="center">
-  <img src="resources/gallery/04-add-container.png?v=8d2b9683f8" width="30%">
-  <img src="resources/gallery/05-repository.png?v=cf09a32e18" width="30%">
+  <img src="resources/gallery/04-add-container.png?v=330b553147" width="30%">
+  <img src="resources/gallery/05-repository.png?v=30229f90ea" width="30%">
 </p>
 <p>A list of distributions built for Droidspaces, filtered to your device's architecture. Search by name. <strong>Download</strong> fetches the tarball into your Downloads folder and shows progress on the card; a notification tells you when it is done, and the button turns into <strong>Install</strong>. A download that fails gets a <strong>Retry</strong> button, and a tarball downloaded earlier is recognised the next time you open the sheet.</p>
 <p><strong>Manage Repositories</strong> in the sheet's header lets you subscribe to other feeds that publish a <code>rootfs.json</code>. The Linux Containers mirror is the one worth adding, for distributions and versions the official repository does not build:</p>
@@ -122,20 +122,24 @@
 <p>Picks a <code>.tar.xz</code> or <code>.tar.gz</code> rootfs archive from the phone's storage. A container exported from Droidspaces carries its settings and they are filled into the wizard, with a warning page first so you can review them. Any other rootfs tarball works too, as long as it has an init system.</p>
 <h3 id="the-setup-wizard">The setup wizard <a class="header-anchor" href="#the-setup-wizard">#</a></h3>
 <p align="center">
-  <img src="resources/gallery/16-wizard-name.png?v=21c6890469" width="30%">
-  <img src="resources/gallery/17-wizard-config.png?v=f7ed2eb806" width="30%">
-  <img src="resources/gallery/18-wizard-network.png?v=3e9fab6535" width="30%">
+  <img src="resources/gallery/16-wizard-name.png?v=c7472922ac" width="30%">
+  <img src="resources/gallery/23-wizard-type-privileged.png?v=1684497a95" width="30%">
+  <img src="resources/gallery/24-wizard-type-unprivileged.png?v=d278c959d6" width="30%">
 </p>
 <p align="center">
-  <img src="resources/gallery/19-wizard-limits.png?v=2e2f3dd7f6" width="30%">
-  <img src="resources/gallery/20-wizard-storage.png?v=a0e8dbe770" width="30%">
-  <img src="resources/gallery/21-wizard-summary.png?v=7ea702a5a2" width="30%">
+  <img src="resources/gallery/17-wizard-config.png?v=ea412d3277" width="30%">
+  <img src="resources/gallery/18-wizard-network.png?v=7b36bba8ad" width="30%">
+  <img src="resources/gallery/19-wizard-limits.png?v=e499ad4750" width="30%">
+</p>
+<p align="center">
+  <img src="resources/gallery/20-wizard-storage.png?v=4cab59852e" width="30%">
+  <img src="resources/gallery/21-wizard-summary.png?v=e57e6583cc" width="30%">
 </p>
 <p>Name and hostname, then the container type (<a href="features.html#unprivileged-container">privileged or unprivileged</a>), then the configuration form, then storage, then a summary. The <a href="installation-android.html#the-setup-wizard">installation guide</a> walks through it, and <a href="features.html">container settings</a> explains every toggle.</p>
 <h2 id="panel">Panel <a class="header-anchor" href="#panel">#</a></h2>
 <p align="center">
-  <img src="resources/gallery/09-panel.png?v=215807719b" width="30%">
-  <img src="resources/gallery/10-container-details.png?v=76e913842c" width="30%">
+  <img src="resources/gallery/09-panel.png?v=2e1d911f3e" width="30%">
+  <img src="resources/gallery/10-container-details.png?v=7c671f279a" width="30%">
 </p>
 <p>Live stats for the containers that are running: distribution, uptime, IP address, CPU and RAM. With a memory or CPU limit set, usage is shown against the limit.</p>
 <ul>
@@ -155,7 +159,7 @@
 </ul>
 <h3 id="managing-services">Managing services <a class="header-anchor" href="#managing-services">#</a></h3>
 <p align="center">
-  <img src="resources/gallery/11-systemd-services.png?v=fa254b68d4" width="30%">
+  <img src="resources/gallery/11-systemd-services.png?v=47621f9ff3" width="30%">
 </p>
 <p>The services in the container, filterable and searchable. Systemd has the filters <strong>Running</strong>, <strong>Enabled</strong>, <strong>Disabled</strong>, <strong>Abnormal</strong>, <strong>Static</strong>, <strong>Masked</strong> and <strong>All</strong>; swipe to move between them. The other init systems have fewer.</p>
 <ul>
@@ -195,8 +199,8 @@
 </ul>
 <h2 id="settings">Settings <a class="header-anchor" href="#settings">#</a></h2>
 <p align="center">
-  <img src="resources/gallery/13-settings.png?v=b6ec2e2d9b" width="30%">
-  <img src="resources/gallery/14-requirements-check.png?v=dd0df5bfbb" width="30%">
+  <img src="resources/gallery/13-settings.png?v=33558713c9" width="30%">
+  <img src="resources/gallery/14-requirements-check.png?v=3876b46632" width="30%">
 </p>
 <p><strong>Backend</strong></p>
 <ul>
