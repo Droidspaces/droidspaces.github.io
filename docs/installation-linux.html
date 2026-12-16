@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Linux installation", "description": "Install Droidspaces on a Linux desktop or server: install the binary, get a rootfs, put it in an ext4 image, and boot the first container.", "url": "https://www.droidspaces.org/docs/installation-linux.html", "inLanguage": "en", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Linux installation", "item": "https://www.droidspaces.org/docs/installation-linux.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Linux installation", "description": "Install Droidspaces on a Linux desktop or server: install the binary, get a rootfs, put it in an ext4 image, and boot the first container.", "url": "https://www.droidspaces.org/docs/installation-linux.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Linux installation", "item": "https://www.droidspaces.org/docs/installation-linux.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -116,6 +116,24 @@ sudo<span class="w"> </span>droidspaces<span class="w"> </span>--name<span class
 sudo<span class="w"> </span>droidspaces<span class="w"> </span>--name<span class="o">=</span>ubuntu<span class="w"> </span>stop
 </code></pre></div>
 <p>The flags you pass to the first <code>start</code> are saved in the container's config file, so later starts only need <code>--name</code>. <code>droidspaces show</code> lists what is running.</p>
+<h2 id="optional-an-unprivileged-container">Optional: an unprivileged container <a class="header-anchor" href="#optional-an-unprivileged-container">#</a></h2>
+<p>In the container above, root inside is the host's root. In an <a href="features.html#unprivileged-container">unprivileged container</a> it is an ordinary user on the host, so use one for anything you do not fully trust. Its files have to belong to the range of host users the container runs as, and extracting the rootfs inside a user namespace with that range does it.</p>
+<p>Two things to check first:</p>
+<ul>
+<li><code>unshare --version</code> says 2.39 or newer.</li>
+<li>Other users can enter the folder you work in. The container's root is one of them, and many home directories are closed to it. <code>/srv</code> is fine.</li>
+</ul>
+<div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/ubuntu/rootfs
+<span class="nb">cd</span><span class="w"> </span>/srv/ubuntu
+sudo<span class="w"> </span>chown<span class="w"> </span><span class="m">1024000000</span>:1024000000<span class="w"> </span>rootfs
+sudo<span class="w"> </span>unshare<span class="w"> </span>--user<span class="w"> </span>--map-users<span class="w"> </span><span class="m">0</span>:1024000000:65536<span class="w"> </span>--map-groups<span class="w"> </span><span class="m">0</span>:1024000000:65536<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--setgroups<span class="w"> </span>allow<span class="w"> </span>-S<span class="w"> </span><span class="m">0</span><span class="w"> </span>-G<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>tar<span class="w"> </span>-xJpf<span class="w"> </span>-<span class="w"> </span>--numeric-owner<span class="w"> </span>-C<span class="w"> </span>rootfs<span class="w"> </span>&lt;<span class="w"> </span>/path/to/rootfs.tar.xz
+
+sudo<span class="w"> </span>droidspaces<span class="w"> </span>--name<span class="o">=</span>ubuntu<span class="w"> </span>--rootfs<span class="o">=</span>/srv/ubuntu/rootfs<span class="w"> </span>--unprivileged<span class="w"> </span>start
+</code></pre></div>
+<p>For an image, give its root directory to the same user with <code>mkfs.ext4 -E root_owner=1024000000:1024000000</code>, mount it in that folder, run the same <code>unshare</code> command with the mount point after <code>-C</code>, unmount it, and start it with <code>--rootfs-img</code>.</p>
+<p>To check it, <code>sudo droidspaces --name=ubuntu run cat /proc/1/uid_map</code> prints <code>0 1024000000 65536</code>.</p>
 <h2 id="optional-run-the-daemon">Optional: run the daemon <a class="header-anchor" href="#optional-run-the-daemon">#</a></h2>
 <p>The CLI works without a daemon on Linux. Running one lets members of a <code>droidspaces</code> group use the CLI without <code>sudo</code>, and restarts cleanly with the system. The repository has a systemd unit:</p>
 <div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>sudo<span class="w"> </span>groupadd<span class="w"> </span>droidspaces
@@ -125,6 +143,14 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>droidspaces
 </code></pre></div>
 <p>The unit expects the binary at <code>/usr/bin/droidspaces</code>, which is where the <code>.deb</code> puts it. Edit <code>ExecStart</code> if yours is elsewhere. Log out and in again for the group to apply.</p>
+<p>Stopping or restarting the daemon leaves running containers alone.</p>
+<h2 id="optional-stop-containers-at-shutdown">Optional: stop containers at shutdown <a class="header-anchor" href="#optional-stop-containers-at-shutdown">#</a></h2>
+<p>A container that is still running when the host shuts down or reboots keeps its rootfs and its bind mounts busy, and the shutdown waits on it. This second unit runs <a href="linux-cli.html#stop"><code>droidspaces stop --all</code></a> first, which shuts every container down at the same time:</p>
+<div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>sudo<span class="w"> </span>cp<span class="w"> </span>init/systemd-service/droidspaces-containers.service<span class="w"> </span>/etc/systemd/system/
+sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>droidspaces-containers
+</code></pre></div>
+<p>It does not need the daemon. <code>sudo systemctl stop droidspaces-containers</code> stops every container by hand; start the unit again afterwards, because systemd only runs it at shutdown while it is active.</p>
 <hr />
 <p>Previous: <a href="installation-android.html">Android installation</a> | Next: <a href="usage-android-app.html">Android app guide</a></p>
 
@@ -133,7 +159,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">en
 <nav class="doc-nav" aria-label="Pages"><a href="installation-android.html" class="doc-nav-prev"><small>Previous</small>Android installation</a><a href="usage-android-app.html" class="doc-nav-next"><small>Next</small>Android app guide</a></nav>
   </main>
   <aside class="toc-column">
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#step-1-install-the-binary">Step 1: Install the binary</a></li><li class="toc-h2"><a href="#step-2-check-the-system">Step 2: Check the system</a></li><li class="toc-h2"><a href="#step-3-get-a-rootfs">Step 3: Get a rootfs</a></li><li class="toc-h2"><a href="#step-4-start-enter-stop">Step 4: Start, enter, stop</a></li><li class="toc-h2"><a href="#optional-run-the-daemon">Optional: run the daemon</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#step-1-install-the-binary">Step 1: Install the binary</a></li><li class="toc-h2"><a href="#step-2-check-the-system">Step 2: Check the system</a></li><li class="toc-h2"><a href="#step-3-get-a-rootfs">Step 3: Get a rootfs</a></li><li class="toc-h2"><a href="#step-4-start-enter-stop">Step 4: Start, enter, stop</a></li><li class="toc-h2"><a href="#optional-an-unprivileged-container">Optional: an unprivileged container</a></li><li class="toc-h2"><a href="#optional-run-the-daemon">Optional: run the daemon</a></li><li class="toc-h2"><a href="#optional-stop-containers-at-shutdown">Optional: stop containers at shutdown</a></li></ul></nav>
   </aside>
 <footer class="footer">
   <div class="footer-inner">

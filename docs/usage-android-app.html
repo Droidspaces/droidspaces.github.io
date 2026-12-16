@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android app guide", "description": "Every screen in the Droidspaces Android app: the Home, Containers and Panel tabs, the container menu, the rootfs repository, the terminal, service management and Settings.", "url": "https://www.droidspaces.org/docs/usage-android-app.html", "inLanguage": "en", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android app guide", "item": "https://www.droidspaces.org/docs/usage-android-app.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android app guide", "description": "Every screen in the Droidspaces Android app: the Home, Containers and Panel tabs, the container menu, the rootfs repository, the terminal, service management and Settings.", "url": "https://www.droidspaces.org/docs/usage-android-app.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android app guide", "item": "https://www.droidspaces.org/docs/usage-android-app.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -83,7 +83,7 @@
 </p>
 <p>The state of the backend and the device at a glance. Pull down to refresh.</p>
 <ul>
-<li><strong>Status card</strong>: <strong>Backend: Installed</strong> with the backend version and a <strong>DAEMON</strong> or <strong>DIRECT</strong> pill for how the backend runs. <strong>Backend: Update available</strong> appears after an app update: tap the card to install the new backend, and running containers keep running. <strong>Backend: Action required</strong> means the backend or its boot module is missing: tap the card to install it.</li>
+<li><strong>Status card</strong>: <strong>Backend: Installed</strong> with the backend version and a <strong>DAEMON</strong> or <strong>DIRECT</strong> pill for how the backend runs. <strong>Backend: Update available</strong> appears after an app update: tap the card to install the new backend. The daemon switches to it without a reboot, and running containers keep running. <strong>Backend: Action required</strong> means the backend or its boot module is missing: tap the card to install it.</li>
 <li><strong>Containers</strong> and <strong>Running</strong>: how many containers are installed and how many run. Tap one to open that tab.</li>
 <li><strong>Kernel</strong>, <strong>SELinux Status</strong>, <strong>Android Version</strong>, <strong>Architecture</strong> and <strong>Supported ABIs</strong>: the device's details.</li>
 <li><strong>New to Droidspaces?</strong>: opens the installation guide.</li>
@@ -103,7 +103,7 @@
 </ul>
 <p>The menu. Migrate, Resize, Export and Uninstall stop a running container first.</p>
 <ul>
-<li><strong>Edit Container Configuration</strong>: the same form as at install time. Every setting on it is explained in <a href="features.html">container settings</a>. Changes apply at the next start.</li>
+<li><strong>Edit Container Configuration</strong>: the same form as at install time. Every setting on it is explained in <a href="features.html">container settings</a>. Changes apply at the next start. One row is only here: <strong>Container Type</strong>, under Security &amp; Boot, which converts the container between <a href="features.html#unprivileged-container">privileged and unprivileged</a>.</li>
 <li><strong>Migrate to a sparse image</strong>: converts a directory container to an ext4 image file.</li>
 <li><strong>Resize the sparse image</strong>: changes the ceiling of an image container. It replaces Migrate on image containers.</li>
 <li><strong>Export container as tarball</strong>: packs the rootfs and its settings into a <code>.tar.gz</code> you can install on another phone. A container with environment variables gets a dialog first: leave <strong>Include environment variables</strong> off for archives you share, since they often hold secrets.</li>
@@ -131,7 +131,7 @@
   <img src="resources/gallery/20-wizard-storage.png?v=a0e8dbe770" width="30%">
   <img src="resources/gallery/21-wizard-summary.png?v=7ea702a5a2" width="30%">
 </p>
-<p>Name and hostname, then the configuration form, then storage, then a summary. The <a href="installation-android.html#the-setup-wizard">installation guide</a> walks through it, and <a href="features.html">container settings</a> explains every toggle.</p>
+<p>Name and hostname, then the container type (<a href="features.html#unprivileged-container">privileged or unprivileged</a>), then the configuration form, then storage, then a summary. The <a href="installation-android.html#the-setup-wizard">installation guide</a> walks through it, and <a href="features.html">container settings</a> explains every toggle.</p>
 <h2 id="panel">Panel <a class="header-anchor" href="#panel">#</a></h2>
 <p align="center">
   <img src="resources/gallery/09-panel.png?v=215807719b" width="30%">
@@ -159,7 +159,7 @@
 </p>
 <p>The services in the container, filterable and searchable. Systemd has the filters <strong>Running</strong>, <strong>Enabled</strong>, <strong>Disabled</strong>, <strong>Abnormal</strong>, <strong>Static</strong>, <strong>Masked</strong> and <strong>All</strong>; swipe to move between them. The other init systems have fewer.</p>
 <ul>
-<li><strong>Start</strong> or <strong>Stop</strong>: starts or stops the service. A masked systemd unit shows <strong>Unmask</strong> instead.</li>
+<li><strong>Start</strong> or <strong>Stop</strong>: starts or stops the service. A masked systemd unit shows <strong>Unmask</strong> instead, and a systemd template such as <code>getty@.service</code> has neither.</li>
 <li><strong>Enable</strong> or <strong>Disable</strong>: whether it starts with the container. Static systemd units have no such button.</li>
 <li><strong>Menu</strong>: the actions below, which depend on the init system.</li>
 </ul>

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Command line reference", "description": "Every droidspaces command and flag, the config file keys, the JSON output and the exit codes.", "url": "https://www.droidspaces.org/docs/linux-cli.html", "inLanguage": "en", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Command line reference", "item": "https://www.droidspaces.org/docs/linux-cli.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Command line reference", "description": "Every droidspaces command and flag, the config file keys, the JSON output and the exit codes.", "url": "https://www.droidspaces.org/docs/linux-cli.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Command line reference", "item": "https://www.droidspaces.org/docs/linux-cli.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -196,8 +196,10 @@ droidspaces --config=FILE [flags] start                     # from a config file
 <h2 id="stop">stop <a class="header-anchor" href="#stop">#</a></h2>
 <div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>droidspaces --name=NAME stop          # one container
 droidspaces --name=a,b,c stop         # several, one after another
+droidspaces stop --all                # every running container, at the same time
 </code></pre></div>
 <p>Asks the container's init to shut down the way its init system expects, waits up to 15 seconds, then kills it.</p>
+<p><code>--all</code> takes no name. It exits <code>0</code> when every container stopped or none was running, and <code>1</code> if one failed or was still stopping after 35 seconds. It is what the <a href="installation-linux.html#optional-stop-containers-at-shutdown">shutdown unit</a> runs.</p>
 <h2 id="restart">restart <a class="header-anchor" href="#restart">#</a></h2>
 <div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>droidspaces --name=NAME [flags] restart
 </code></pre></div>
@@ -232,6 +234,7 @@ droidspaces --name=NAME --stdin run CMD &lt; FILE     # feed your input to the c
 </tbody>
 </table></div>
 <p>The command starts in <code>/</code>, with <code>/run/current-system/sw/bin</code> added to <code>PATH</code> for NixOS. A <code>--</code> right after <code>run</code> is dropped, the way <code>env</code> does. <code>run</code> exits with the command's own status, see <a href="#exit-codes">Exit codes</a>.</p>
+<p>The command never gets your terminal itself. When your input and output are both a terminal it gets a terminal of the container's own, and keys and output are passed between the two; a job the command leaves in the background is hung up when the command ends, as over ssh, unless it detached itself (<code>setsid</code>, <code>nohup</code>). In any other case, such as <code>run CMD | less</code>, a terminal on its input is replaced by <code>/dev/null</code>, its output is copied to yours through a pipe that closes when the command ends, and there is no <code>/dev/tty</code> for it to open. Pipes and files you redirect to are handed over as they are.</p>
 <h2 id="show">show <a class="header-anchor" href="#show">#</a></h2>
 <div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>droidspaces show              # a table of running containers: name and PID
 droidspaces --json show       # the same with OS, addresses, uptime, CPU and RAM
@@ -258,6 +261,7 @@ droidspaces --json check    # one 0 or 1 per probe, see JSON output
 droidspaces daemon --foreground    # stay attached, for a service manager
 </code></pre></div>
 <p>Needs root, and refuses to start when a daemon already answers. The systemd unit and the Android init service in <code>init/</code> both run <code>droidspaces daemon --foreground</code>.</p>
+<p>On <code>SIGUSR2</code> the daemon replaces itself with the binary on disk, if that one runs. Containers and open sessions keep running. The app sends it after a backend update, because a daemon started from a Magisk or APatch root shell would inherit that shell's system call filter. On Linux, <code>systemctl restart droidspaces</code> does the same job.</p>
 <h2 id="mode">mode <a class="header-anchor" href="#mode">#</a></h2>
 <div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>droidspaces mode    # prints daemon if a daemon is answering, otherwise direct
 </code></pre></div>
@@ -267,7 +271,7 @@ droidspaces version    # the version, for example v7.2.0
 </code></pre></div>
 <h2 id="flags">Flags <a class="header-anchor" href="#flags">#</a></h2>
 <p>Each flag that configures the container is saved in its config file on <code>start</code>, so it only has to be given once. <a href="features.html">Container settings</a> explains what each one does and when to use it; this table is the syntax. Old spellings still work: <code>--termux-x11</code> for <code>--x11</code> and <code>--allow-userns</code> for <code>--allow-sandboxing</code>.</p>
-<p><strong>Rootfs and identity</strong></p>
+<p><strong>General</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -277,6 +281,11 @@ droidspaces version    # the version, for example v7.2.0
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>-n</code>, <code>--name</code></td>
+<td>container name; a comma-separated list for <code>stop</code></td>
+<td><code>name</code></td>
+</tr>
 <tr>
 <td><code>-r</code>, <code>--rootfs</code></td>
 <td>directory with the rootfs</td>
@@ -288,11 +297,6 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>rootfs_path</code></td>
 </tr>
 <tr>
-<td><code>-n</code>, <code>--name</code></td>
-<td>container name; a comma-separated list for <code>stop</code></td>
-<td><code>name</code></td>
-</tr>
-<tr>
 <td><code>-h</code>, <code>--hostname</code></td>
 <td>hostname inside the container, defaults to the name</td>
 <td><code>hostname</code></td>
@@ -301,26 +305,6 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>-C</code>, <code>--conf</code>, <code>--config</code></td>
 <td>config file to load</td>
 <td></td>
-</tr>
-<tr>
-<td><code>--reset</code></td>
-<td>reset the config to defaults, keeping name and rootfs</td>
-<td></td>
-</tr>
-<tr>
-<td><code>--init</code></td>
-<td>absolute path of the init binary, no spaces, default <code>/sbin/init</code></td>
-<td><code>custom_init</code></td>
-</tr>
-<tr>
-<td><code>-E</code>, <code>--env</code></td>
-<td>file of <code>KEY=value</code> lines, read again on every start, <code>enter</code> and <code>run</code>; a path with a <code>.</code> or <code>..</code> component is refused</td>
-<td><code>env_file</code></td>
-</tr>
-<tr>
-<td><code>-B</code>, <code>--bind</code>, <code>--bind-mount</code></td>
-<td><code>SRC:DEST[:ro]</code>, repeatable or comma-separated; a saved <code>SRC:DEST</code> given again takes the new <code>:ro</code> or its absence</td>
-<td><code>bind_mounts</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -355,29 +339,19 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>port_forwards</code></td>
 </tr>
 <tr>
-<td><code>-d</code>, <code>--dns</code></td>
-<td>resolvers, comma-separated</td>
-<td><code>dns_servers</code></td>
-</tr>
-<tr>
-<td><code>-I</code>, <code>--disable-ipv6</code></td>
-<td></td>
-<td><code>disable_ipv6</code></td>
-</tr>
-<tr>
 <td><code>--gateway</code>, <code>--gateway-container</code></td>
 <td>the running container that acts as router, required for gateway mode</td>
 <td><code>gateway_container</code></td>
 </tr>
 <tr>
-<td><code>--gateway-net</code></td>
-<td>LAN segment name, default <code>lan</code></td>
-<td><code>gateway_net</code></td>
-</tr>
-<tr>
 <td><code>--gateway-iface</code></td>
 <td>the LAN interface's name inside the gateway, default <code>eth1</code></td>
 <td><code>gateway_lan_ifname</code></td>
+</tr>
+<tr>
+<td><code>--gateway-net</code></td>
+<td>LAN segment name, default <code>lan</code></td>
+<td><code>gateway_net</code></td>
 </tr>
 <tr>
 <td><code>--gateway-bridge</code></td>
@@ -394,9 +368,19 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>bridge</code> (default), <code>private</code>, <code>vepa</code>, <code>passthru</code></td>
 <td><code>macvlan_mode</code></td>
 </tr>
+<tr>
+<td><code>-I</code>, <code>--disable-ipv6</code></td>
+<td></td>
+<td><code>disable_ipv6</code></td>
+</tr>
+<tr>
+<td><code>-d</code>, <code>--dns</code></td>
+<td>resolvers, comma-separated</td>
+<td><code>dns_servers</code></td>
+</tr>
 </tbody>
 </table></div>
-<p><strong>Hardware and integration</strong></p>
+<p><strong>Integration and hardware</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -406,6 +390,11 @@ droidspaces version    # the version, for example v7.2.0
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>-S</code>, <code>--enable-android-storage</code></td>
+<td>Android only</td>
+<td><code>enable_android_storage</code></td>
+</tr>
 <tr>
 <td><code>-H</code>, <code>--hw-access</code></td>
 <td></td>
@@ -427,9 +416,9 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>enable_x11</code></td>
 </tr>
 <tr>
-<td><code>--tx11-flags</code></td>
-<td>Android only, extra arguments for Termux:X11</td>
-<td><code>tx11_extra_flags</code></td>
+<td><code>--anland</code></td>
+<td>Android only, Wayland desktop through the Anland app</td>
+<td><code>enable_anland</code></td>
 </tr>
 <tr>
 <td><code>--virgl</code></td>
@@ -437,28 +426,13 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>enable_virgl</code></td>
 </tr>
 <tr>
-<td><code>--virgl-flags</code></td>
-<td>Android only, extra arguments for the VirGL server</td>
-<td><code>virgl_extra_flags</code></td>
-</tr>
-<tr>
 <td><code>--pulse-audio</code></td>
 <td>Android only</td>
 <td><code>enable_pulseaudio</code></td>
 </tr>
-<tr>
-<td><code>--anland</code></td>
-<td>Android only, Wayland desktop through the Anland app</td>
-<td><code>enable_anland</code></td>
-</tr>
-<tr>
-<td><code>-S</code>, <code>--enable-android-storage</code></td>
-<td>Android only</td>
-<td><code>enable_android_storage</code></td>
-</tr>
 </tbody>
 </table></div>
-<p><strong>Resource limits, security and boot</strong></p>
+<p><strong>Resource limits</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -479,6 +453,11 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>allow_swap</code></td>
 </tr>
 <tr>
+<td><code>--pids-limit</code></td>
+<td>process count, 16 to 4194304</td>
+<td><code>pids_limit</code></td>
+</tr>
+<tr>
 <td><code>--cpus</code></td>
 <td>cores, fractions allowed, minimum <code>0.01</code></td>
 <td><code>cpu_quota</code> and <code>cpu_period</code>, in microseconds</td>
@@ -488,10 +467,22 @@ droidspaces version    # the version, for example v7.2.0
 <td>CPU numbers and ranges, such as <code>0-3,6</code>; empty removes the pin</td>
 <td><code>cpuset_cpus</code></td>
 </tr>
+</tbody>
+</table></div>
+<p><strong>Security and boot</strong></p>
+<div class="table-wrap"><table>
+<thead>
 <tr>
-<td><code>--pids-limit</code></td>
-<td>process count, 16 to 4194304</td>
-<td><code>pids_limit</code></td>
+<th>Flag</th>
+<th>Value</th>
+<th>Config key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--unprivileged</code></td>
+<td>run in a user namespace; needs a rootfs <a href="installation-linux.html#optional-an-unprivileged-container">made for it</a></td>
+<td><code>unprivileged</code></td>
 </tr>
 <tr>
 <td><code>-P</code>, <code>--selinux-permissive</code></td>
@@ -518,10 +509,52 @@ droidspaces version    # the version, for example v7.2.0
 <td><code>nomask</code>, <code>nocaps</code>, <code>noseccomp</code>, <code>shared</code>, <code>full</code>, comma-separated</td>
 <td><code>privileged</code></td>
 </tr>
+</tbody>
+</table></div>
+<p><strong>Advanced options</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Value</th>
+<th>Config key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-E</code>, <code>--env</code></td>
+<td>file of <code>KEY=value</code> lines, read again on every start, <code>enter</code> and <code>run</code>; a path with a <code>.</code> or <code>..</code> component is refused</td>
+<td><code>env_file</code></td>
+</tr>
+<tr>
+<td><code>-B</code>, <code>--bind</code>, <code>--bind-mount</code></td>
+<td><code>SRC:DEST[:ro][:owner[=UID]]</code>, repeatable or comma-separated; a saved <code>SRC:DEST</code> given again takes the new options or their absence; <code>:owner</code> <a href="features.html#bind-mounts">maps the folder's owner</a> in an unprivileged container</td>
+<td><code>bind_mounts</code></td>
+</tr>
+<tr>
+<td><code>--init</code></td>
+<td>absolute path of the init binary, no spaces, default <code>/sbin/init</code></td>
+<td><code>custom_init</code></td>
+</tr>
+<tr>
+<td><code>--tx11-flags</code></td>
+<td>Android only, extra arguments for Termux:X11</td>
+<td><code>tx11_extra_flags</code></td>
+</tr>
+<tr>
+<td><code>--virgl-flags</code></td>
+<td>Android only, extra arguments for the VirGL server</td>
+<td><code>virgl_extra_flags</code></td>
+</tr>
 <tr>
 <td><code>-f</code>, <code>--foreground</code></td>
 <td>attach your terminal to the container's console; Ctrl+Alt+Q stops the container. A start without a terminal turns it off</td>
 <td><code>foreground</code></td>
+</tr>
+<tr>
+<td><code>--reset</code></td>
+<td>reset the config to defaults, keeping name, rootfs and <code>--unprivileged</code></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
@@ -577,7 +610,7 @@ droidspaces version    # the version, for example v7.2.0
 <li><code>networking_mode</code> (<code>NAT</code>, <code>host</code>, <code>none</code>, <code>gateway</code> or <code>macvlan</code>), then by mode: <code>nat_ip</code> and <code>upstream_interfaces</code>; <code>gateway_container</code>, <code>gateway_net</code>, <code>gateway_bridge</code> and <code>gateway_iface</code>; or <code>macvlan_parent</code> and <code>macvlan_mode</code>.</li>
 <li><code>disable_ipv6</code>, <code>hw_access</code> (<code>full</code>, <code>GPU</code> or <code>none</code>), and on Android <code>android_storage</code>, <code>tx11_flags</code>, <code>virgl</code>, <code>virgl_flags</code>, <code>pulseaudio</code> and <code>anland</code>.</li>
 <li><code>selinux</code> (<code>Permissive</code> or <code>Enforcing</code>) on a host with SELinux.</li>
-<li><code>volatile_mode</code>, <code>force_cgroup_v1</code>, <code>memory_limit</code> (bytes), <code>cpu_quota</code>, <code>cpu_period</code>, <code>cpuset_cpus</code> (the CPUs a pinned container runs on, empty when it is not pinned), <code>pids_limit</code>, <code>sandboxing_allowed</code>, <code>vts_allowed</code>, <code>foreground_mode</code>, <code>dns_servers</code>, <code>port_forwards</code>, <code>privileged_mode</code> (when set), <code>bind_mount_count</code>, <code>env_var_count</code>.</li>
+<li><code>volatile_mode</code>, <code>unprivileged</code>, <code>force_cgroup_v1</code>, <code>memory_limit</code> (bytes), <code>cpu_quota</code>, <code>cpu_period</code>, <code>cpuset_cpus</code> (the CPUs a pinned container runs on, empty when it is not pinned), <code>pids_limit</code>, <code>sandboxing_allowed</code>, <code>vts_allowed</code>, <code>foreground_mode</code>, <code>dns_servers</code>, <code>port_forwards</code>, <code>privileged_mode</code> (when set), <code>bind_mount_count</code>, <code>env_var_count</code>.</li>
 </ul>
 <p>Keys that do not apply are left out, and the limits are read from the container's cgroup, not from its config.</p>
 <p><strong><code>check --json</code></strong>, run without root, trimmed:</p>
@@ -657,7 +690,7 @@ sudo<span class="w"> </span>droidspaces<span class="w"> </span>--json<span class
 </tr>
 <tr>
 <td><code>1</code></td>
-<td>A bad flag value such as <code>--net=foo</code>, no root, a container name that was not found, <code>pid</code> printing <code>NONE</code>, a failed container in a <code>stop</code> list, a daemon that refused you.</td>
+<td>A bad flag value such as <code>--net=foo</code>, no root, a container name that was not found, <code>pid</code> printing <code>NONE</code>, a failed container in a <code>stop</code> list or a <code>stop --all</code>, a daemon that refused you.</td>
 </tr>
 <tr>
 <td><code>2</code></td>

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kernel configuration", "description": "How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.", "url": "https://www.droidspaces.org/docs/kernel-configuration.html", "inLanguage": "en", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Kernel configuration", "item": "https://www.droidspaces.org/docs/kernel-configuration.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kernel configuration", "description": "How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.", "url": "https://www.droidspaces.org/docs/kernel-configuration.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Kernel configuration", "item": "https://www.droidspaces.org/docs/kernel-configuration.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -83,25 +83,25 @@
 <p>These kernels take the options as they are, with no ABI to protect. Four steps.</p>
 <h3 id="step-1-the-required-options">Step 1: The required options <a class="header-anchor" href="#step-1-the-required-options">#</a></h3>
 <p>Add these to your device's defconfig, or keep them as a fragment and merge it at build time:</p>
-<div class="code-block"><span class="code-lang">makefile</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="c"># Kernel configurations for full DroidSpaces support</span>
+<div class="code-block"><span class="code-lang">makefile</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="c"># Droidspaces kernel options for non-GKI kernels</span>
 <span class="c"># Copyright (C) 2026 ravindu644 &lt;droidcasts@protonmail.com&gt;</span>
 
-<span class="c"># IPC mechanisms</span>
+<span class="c"># IPC</span>
 <span class="nv">CONFIG_SYSCTL</span><span class="o">=</span>y
 <span class="nv">CONFIG_SYSVIPC</span><span class="o">=</span>y
 <span class="nv">CONFIG_POSIX_MQUEUE</span><span class="o">=</span>y
 
-<span class="c"># Core namespace support</span>
+<span class="c"># Namespaces</span>
 <span class="nv">CONFIG_NAMESPACES</span><span class="o">=</span>y
 <span class="nv">CONFIG_PID_NS</span><span class="o">=</span>y
 <span class="nv">CONFIG_UTS_NS</span><span class="o">=</span>y
 <span class="nv">CONFIG_IPC_NS</span><span class="o">=</span>y
 
-<span class="c"># Seccomp support</span>
+<span class="c"># System call filter</span>
 <span class="nv">CONFIG_SECCOMP</span><span class="o">=</span>y
 <span class="nv">CONFIG_SECCOMP_FILTER</span><span class="o">=</span>y
 
-<span class="c"># Control groups support</span>
+<span class="c"># Cgroups</span>
 <span class="nv">CONFIG_CGROUPS</span><span class="o">=</span>y
 <span class="nv">CONFIG_CGROUP_DEVICE</span><span class="o">=</span>y
 <span class="nv">CONFIG_CGROUP_SCHED</span><span class="o">=</span>y
@@ -109,37 +109,30 @@
 <span class="nv">CONFIG_CGROUP_FREEZER</span><span class="o">=</span>y
 <span class="nv">CONFIG_CGROUP_NET_PRIO</span><span class="o">=</span>y
 
-<span class="c"># Resource limits: --memory, --cpus, --pids-limit, --cpuset-cpus, in that</span>
-<span class="c"># order, then the accounting that reports CPU usage on kernels before 4.15.</span>
-<span class="c"># Optional: a limit whose option is missing is skipped with a warning</span>
+<span class="c"># Optional: memory, swap, CPU and process limits, pinning to cores, CPU usage</span>
 <span class="nv">CONFIG_MEMCG</span><span class="o">=</span>y
-<span class="c"># Keeps a memory-limited container out of swap. Before 6.1 only; before 5.8</span>
-<span class="c"># also boot with swapaccount=1 unless CONFIG_MEMCG_SWAP_ENABLED=y</span>
 <span class="nv">CONFIG_MEMCG_SWAP</span><span class="o">=</span>y
 <span class="nv">CONFIG_CFS_BANDWIDTH</span><span class="o">=</span>y
 <span class="nv">CONFIG_CGROUP_PIDS</span><span class="o">=</span>y
-<span class="c"># 6.12 and later also need CONFIG_CPUSETS_V1=y where cpuset is mounted as v1,</span>
-<span class="c"># which on Android it always is</span>
 <span class="nv">CONFIG_CPUSETS</span><span class="o">=</span>y
 <span class="nv">CONFIG_CGROUP_CPUACCT</span><span class="o">=</span>y
 
-<span class="c"># Device filesystem support</span>
+<span class="c"># Hardware access</span>
 <span class="nv">CONFIG_DEVTMPFS</span><span class="o">=</span>y
 
-<span class="c"># Overlay filesystem support (required for volatile mode)</span>
+<span class="c"># Volatile mode</span>
 <span class="nv">CONFIG_OVERLAY_FS</span><span class="o">=</span>y
 
-<span class="c"># Enable xattr, posix acl support on tmpfs</span>
-<span class="c"># For NixOS support</span>
+<span class="c"># NixOS</span>
 <span class="nv">CONFIG_TMPFS_POSIX_ACL</span><span class="o">=</span>y
 <span class="nv">CONFIG_TMPFS_XATTR</span><span class="o">=</span>y
 
-<span class="c"># Firmware loading support</span>
+<span class="c"># Firmware loading</span>
 <span class="nv">CONFIG_FW_LOADER</span><span class="o">=</span>y
 <span class="nv">CONFIG_FW_LOADER_USER_HELPER</span><span class="o">=</span>y
 <span class="nv">CONFIG_FW_LOADER_COMPRESS</span><span class="o">=</span>y
 
-<span class="c"># Droidspaces Network Isolation Support - NAT/none modes</span>
+<span class="c"># Network isolation: the NAT, gateway and none modes</span>
 <span class="nv">CONFIG_NET_NS</span><span class="o">=</span>y
 <span class="nv">CONFIG_VETH</span><span class="o">=</span>y
 <span class="nv">CONFIG_BRIDGE</span><span class="o">=</span>y
@@ -160,12 +153,12 @@
 <span class="nv">CONFIG_IP_ADVANCED_ROUTER</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP_MULTIPLE_TABLES</span><span class="o">=</span>y
 
-<span class="c"># legacy compat</span>
+<span class="c"># The same on older kernels, where these are separate options</span>
 <span class="nv">CONFIG_NF_CONNTRACK_IPV4</span><span class="o">=</span>y
 <span class="nv">CONFIG_NF_NAT_IPV4</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP_NF_NAT</span><span class="o">=</span>y
 
-<span class="c"># IPv6 in NAT mode (NAT66). Optional: without these, NAT containers are IPv4 only</span>
+<span class="c"># Optional: IPv6 in NAT mode</span>
 <span class="nv">CONFIG_IPV6</span><span class="o">=</span>y
 <span class="nv">CONFIG_IPV6_MULTIPLE_TABLES</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP6_NF_IPTABLES</span><span class="o">=</span>y
@@ -174,23 +167,22 @@
 <span class="nv">CONFIG_IP6_NF_NAT</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP6_NF_TARGET_MASQUERADE</span><span class="o">=</span>y
 
-<span class="c"># legacy compat</span>
+<span class="c"># The same on older kernels</span>
 <span class="nv">CONFIG_NF_CONNTRACK_IPV6</span><span class="o">=</span>y
 <span class="nv">CONFIG_NF_NAT_IPV6</span><span class="o">=</span>y
 
-<span class="c"># Macvlan mode (--net=macvlan): a container straight on a wired LAN.</span>
-<span class="c"># Optional: without it, macvlan mode is unavailable</span>
+<span class="c"># Optional: macvlan mode</span>
 <span class="nv">CONFIG_MACVLAN</span><span class="o">=</span>y
 
-<span class="c"># Disable this on older kernels to make internet work</span>
+<span class="c"># Must be off, or containers have no internet</span>
 <span class="nv">CONFIG_ANDROID_PARANOID_NETWORK</span><span class="o">=</span>n
 
-<span class="c"># Fix for docker unsafe procfs error</span>
+<span class="c"># Unprivileged containers, Allow Sandboxing and Docker</span>
 <span class="nv">CONFIG_USER_NS</span><span class="o">=</span>y
 </code></pre></div>
 <h3 id="step-2-firewall-support-optional">Step 2: Firewall support, optional <a class="header-anchor" href="#step-2-firewall-support-optional">#</a></h3>
 <p>Only needed to run UFW or Fail2Ban inside a container, as in the <a href="cool-things-you-can-do.html#a-phone-as-a-home-server-reachable-from-anywhere">home server recipe</a>:</p>
-<div class="code-block"><span class="code-lang">makefile</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="c"># UFW &amp; FAIL2BAN CORE</span>
+<div class="code-block"><span class="code-lang">makefile</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="c"># UFW and Fail2Ban</span>
 <span class="nv">CONFIG_NETFILTER_XT_MATCH_COMMENT</span><span class="o">=</span>y
 <span class="nv">CONFIG_NETFILTER_XT_MATCH_STATE</span><span class="o">=</span>y
 <span class="nv">CONFIG_NETFILTER_XT_MATCH_CONNTRACK</span><span class="o">=</span>y
@@ -235,8 +227,10 @@
 <h3 id="step-2-edit-the-gki-defconfig">Step 2: Edit the GKI defconfig <a class="header-anchor" href="#step-2-edit-the-gki-defconfig">#</a></h3>
 <p>Edit <code>arch/arm64/configs/gki_defconfig</code> in place rather than adding a fragment. For each option below, find it in the file: change <code># CONFIG_X is not set</code> to <code>CONFIG_X=y</code>, leave it alone if it is already on, and add it at the end if it is absent.</p>
 <div class="callout callout-warning"><strong class="callout-title">Warning</strong><p>These options are ABI-safe together with the Step 1 patches. Do not turn on anything beyond them. The two resource limit options at the end are commented out on purpose; see <a href="#cpu-and-process-limits-on-gki">CPU and process limits on GKI</a> before touching them.</p></div>
-<div class="code-block"><span class="code-lang">makefile</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="c"># Kernel configurations for full DroidSpaces support for GKI</span>
+<div class="code-block"><span class="code-lang">makefile</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="c"># Droidspaces kernel options for GKI kernels</span>
 <span class="c"># Copyright (C) 2026 ravindu644 &lt;droidcasts@protonmail.com&gt;</span>
+
+<span class="c"># Only together with the kABI patches from the guide. Without them the phone bootloops.</span>
 
 <span class="c"># IPC</span>
 <span class="nv">CONFIG_SYSVIPC</span><span class="o">=</span>y
@@ -246,50 +240,42 @@
 <span class="nv">CONFIG_IPC_NS</span><span class="o">=</span>y
 <span class="nv">CONFIG_PID_NS</span><span class="o">=</span>y
 
-<span class="c"># HW Access Support</span>
+<span class="c"># Hardware access</span>
 <span class="nv">CONFIG_DEVTMPFS</span><span class="o">=</span>y
 
-<span class="c"># Networking (Enhanced NAT support)</span>
+<span class="c"># NAT mode</span>
 <span class="nv">CONFIG_NETFILTER_XT_MATCH_ADDRTYPE</span><span class="o">=</span>y
 
-<span class="c"># --- Below configs are optional but recommended ---</span>
+<span class="c"># Everything below is optional</span>
 
-<span class="c"># Fix for docker unsafe procfs error</span>
+<span class="c"># Unprivileged containers, Allow Sandboxing and Docker</span>
 <span class="nv">CONFIG_USER_NS</span><span class="o">=</span>y
 
-<span class="c"># IPv6 in NAT mode (NAT66)</span>
+<span class="c"># IPv6 in NAT mode</span>
 <span class="nv">CONFIG_IP6_NF_NAT</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP6_NF_TARGET_MASQUERADE</span><span class="o">=</span>y
 
-<span class="c"># Macvlan mode (--net=macvlan). kABI-safe: on a 5.15 GKI tree it changed none</span>
-<span class="c"># of the 8423 exported symbols, and the driver is self-contained</span>
+<span class="c"># Macvlan mode</span>
 <span class="nv">CONFIG_MACVLAN</span><span class="o">=</span>y
 
-<span class="c"># UFW support</span>
+<span class="c"># UFW</span>
 <span class="nv">CONFIG_IP_NF_TARGET_REJECT</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP6_NF_TARGET_REJECT</span><span class="o">=</span>y
 <span class="nv">CONFIG_NETFILTER_XT_TARGET_LOG</span><span class="o">=</span>y
 <span class="nv">CONFIG_NETFILTER_XT_MATCH_RECENT</span><span class="o">=</span>y
 
-<span class="c"># Fail2ban support</span>
+<span class="c"># Fail2Ban</span>
 <span class="nv">CONFIG_IP_SET</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP_SET_HASH_IP</span><span class="o">=</span>y
 <span class="nv">CONFIG_IP_SET_HASH_NET</span><span class="o">=</span>y
 <span class="nv">CONFIG_NETFILTER_XT_SET</span><span class="o">=</span>y
 
-<span class="c"># Enable xattr, posix acl support on tmpfs</span>
-<span class="c"># For NixOS support</span>
+<span class="c"># NixOS</span>
 <span class="nv">CONFIG_TMPFS_POSIX_ACL</span><span class="o">=</span>y
 <span class="nv">CONFIG_TMPFS_XATTR</span><span class="o">=</span>y
 
-<span class="c"># Resource limits: --cpus and --pids-limit. CONFIG_MEMCG, and CONFIG_CPUSETS for</span>
-<span class="c"># --cpuset-cpus, are already on in GKI.</span>
-<span class="c"># These two BREAK the kABI and no patch covers them: they resize scheduler and</span>
-<span class="c"># cgroup structures, which changes the CRC of thousands of exported symbols.</span>
-<span class="c"># Stock vendor modules then refuse to load and the device bootloops.</span>
-<span class="c"># Leave them commented out unless you rebuild EVERY kernel module from the</span>
-<span class="c"># same source and flash vendor_boot, vendor_dlkm and system_dlkm together</span>
-<span class="c"># with the new boot.img, all at once.</span>
+<span class="c"># CPU and process limits. These two break the kABI and no patch covers that: leave them</span>
+<span class="c"># off unless you also rebuild and flash every kernel module, or the phone bootloops.</span>
 <span class="c"># CONFIG_CFS_BANDWIDTH=y</span>
 <span class="c"># CONFIG_CGROUP_PIDS=y</span>
 </code></pre></div>
@@ -298,7 +284,7 @@
 <h3 id="cpu-and-process-limits-on-gki">CPU and process limits on GKI <a class="header-anchor" href="#cpu-and-process-limits-on-gki">#</a></h3>
 <p><code>CONFIG_CFS_BANDWIDTH</code>, which <code>--cpus</code> needs, and <code>CONFIG_CGROUP_PIDS</code>, which <code>--pids-limit</code> needs, change the size of scheduler and cgroup structures that almost every exported kernel function refers to. On a 5.15 GKI tree they changed the checksum of about four thousand exported symbols, and no padding trick covers that. Stock vendor modules then refuse to load and the device bootloops.</p>
 <p>Turn them on only if you can rebuild every kernel module on the device from the same source tree and configuration, and flash them in <code>vendor_boot</code>, <code>vendor_dlkm</code> and <code>system_dlkm</code> together with the new <code>boot.img</code>, all at once. If any module is a prebuilt with no source, you cannot. Do not disable <code>CONFIG_MODVERSIONS</code> or force-load modules to get past the check; the structures really did change.</p>
-<p>Without these two options everything else works. <code>--cpus</code> and <code>--pids-limit</code> are skipped with a warning and the app greys out the two toggles. Memory limits need only <code>CONFIG_MEMCG</code>, which GKI already has. Keeping a limited container out of swap also needs <code>CONFIG_MEMCG_SWAP</code>, plus <code>swapaccount=1</code> on the kernel command line before 5.8 unless <code>CONFIG_MEMCG_SWAP_ENABLED</code> is set; without it the container can still spill into swap past its limit, the start log says so, and the app greys out <strong>Allow swap</strong>.</p>
+<p>Without these two options everything else works. <code>--cpus</code> and <code>--pids-limit</code> are skipped with a warning and the app greys out the two toggles. Memory limits and pinning to cores need <code>CONFIG_MEMCG</code> and <code>CONFIG_CPUSETS</code>, which GKI already has. Keeping a limited container out of swap also needs <code>CONFIG_MEMCG_SWAP</code>, plus <code>swapaccount=1</code> on the kernel command line before 5.8 unless <code>CONFIG_MEMCG_SWAP_ENABLED</code> is set; without it the container can still spill into swap past its limit, the start log says so, and the app greys out <strong>Allow swap</strong>.</p>
 <h2 id="if-you-cannot-flash-a-kernel">If you cannot flash a kernel <a class="header-anchor" href="#if-you-cannot-flash-a-kernel">#</a></h2>
 <p>On a locked bootloader, or with only temporary root, flashing a kernel is not an option. These third-party projects load kernel modules that emulate the missing PID and IPC namespaces on a stock GKI kernel instead:</p>
 <div class="table-wrap"><table>
@@ -359,7 +345,7 @@
 <tr>
 <td>Seccomp</td>
 <td><code>CONFIG_SECCOMP</code>, <code>CONFIG_SECCOMP_FILTER</code></td>
-<td>Containers start with a warning but without Droidspaces' system call filter, and on kernels before 5.0 without the fix for &quot;Required key not available&quot;.</td>
+<td>Privileged containers start with a warning but without Droidspaces' system call filter, unprivileged ones do not start, and on kernels before 5.0 without the fix for &quot;Required key not available&quot;.</td>
 </tr>
 <tr>
 <td>devtmpfs</td>
@@ -369,7 +355,7 @@
 <tr>
 <td>Cgroup v2</td>
 <td><code>CONFIG_CGROUPS</code>, kernel 4.5 or newer</td>
-<td>Containers get cgroup v1, and systemd 258 and newer refuse to boot on it.</td>
+<td>Containers get cgroup v1, and systemd 258 and newer refuse to boot on it. <a href="features.html#unprivileged-container">Unprivileged containers</a> are unavailable.</td>
 </tr>
 <tr>
 <td>Cgroup namespace</td>
@@ -419,7 +405,7 @@
 <tr>
 <td>User namespaces</td>
 <td><code>CONFIG_USER_NS</code></td>
-<td><strong>Allow Sandboxing</strong> is unavailable.</td>
+<td><a href="features.html#unprivileged-container">Unprivileged containers</a> and <strong>Allow Sandboxing</strong> are unavailable.</td>
 </tr>
 <tr>
 <td>Memory, CPU and process limits, pinning to cores</td>
@@ -467,6 +453,9 @@
 </table></div>
 <h3 id="modern-systemd-on-4x-and-54-kernels">Modern systemd on 4.x and 5.4 kernels <a class="header-anchor" href="#modern-systemd-on-4x-and-54-kernels">#</a></h3>
 <p>systemd 258 raised its minimum kernel to 5.4, and systemd 260 raised it to 5.10. <a href="https://github.com/Droidspaces/droidspaces-backports" rel="noopener noreferrer">droidspaces-backports</a> has the kernel patches that boot systemd 258 to 262 on 4.9, 4.14, 4.19 and 5.4 kernels, and a probe that tells you which ones your tree needs. A 5.4 kernel needs them only for systemd 260 and newer. The rest of the fix is in Droidspaces 7.2.0 and newer: the New mount API row above. If you would rather not touch the kernel, use a distribution with systemd 257 or older.</p>
+<h3 id="unprivileged-containers-on-4x-kernels">Unprivileged containers on 4.x kernels <a class="header-anchor" href="#unprivileged-containers-on-4x-kernels">#</a></h3>
+<p>Google's Android kernels up to 4.14, and some vendors' 4.19 kernels, only let the device's own root open raw network sockets. An <a href="features.html#unprivileged-container">unprivileged container</a> on one boots, but systemd-networkd drops its network and <code>iptables</code> refuses to run. Turning <code>CONFIG_ANDROID_PARANOID_NETWORK</code> off does not help.</p>
+<p><a href="https://github.com/Droidspaces/droidspaces-backports" rel="noopener noreferrer">droidspaces-backports</a> has the fix for 4.9, 4.14 and 4.19, a patch that puts mainline's check back in two places. Run its <code>tools/probe-kernel.sh</code> on your tree: <code>userns_raw_socket no</code> means you need it. Privileged containers do not.</p>
 <h2 id="where-to-ask">Where to ask <a class="header-anchor" href="#where-to-ask">#</a></h2>
 <p>Kernel questions get answered in the <a href="https://t.me/DroidspacesDiscussion" rel="noopener noreferrer">Telegram discussion group</a>. The kernel's own option reference is the <a href="https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html" rel="noopener noreferrer">kernel documentation</a>.</p>
 <hr />
@@ -477,7 +466,7 @@
 <nav class="doc-nav" aria-label="Pages"><a href="usage-android-app.html" class="doc-nav-prev"><small>Previous</small>Android app guide</a><a href="community-supported-devices.html" class="doc-nav-next"><small>Next</small>Community-supported devices</a></nav>
   </main>
   <aside class="toc-column">
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#non-gki-kernels-318-to-419">Non-GKI kernels (3.18 to 4.19)</a></li><li class="toc-h3"><a href="#step-1-the-required-options">Step 1: The required options</a></li><li class="toc-h3"><a href="#step-2-firewall-support-optional">Step 2: Firewall support, optional</a></li><li class="toc-h3"><a href="#step-3-patches">Step 3: Patches</a></li><li class="toc-h3"><a href="#step-4-build-flash-check">Step 4: Build, flash, check</a></li><li class="toc-h2"><a href="#gki-kernels-54-and-newer">GKI kernels (5.4 and newer)</a></li><li class="toc-h3"><a href="#step-1-the-kabi-patches">Step 1: The kABI patches</a></li><li class="toc-h3"><a href="#step-2-edit-the-gki-defconfig">Step 2: Edit the GKI defconfig</a></li><li class="toc-h3"><a href="#step-3-build-flash-check">Step 3: Build, flash, check</a></li><li class="toc-h3"><a href="#cpu-and-process-limits-on-gki">CPU and process limits on GKI</a></li><li class="toc-h2"><a href="#if-you-cannot-flash-a-kernel">If you cannot flash a kernel</a></li><li class="toc-h2"><a href="#what-the-check-looks-for">What the check looks for</a></li><li class="toc-h2"><a href="#which-kernel-version-to-aim-for">Which kernel version to aim for</a></li><li class="toc-h3"><a href="#modern-systemd-on-4x-and-54-kernels">Modern systemd on 4.x and 5.4 kernels</a></li><li class="toc-h2"><a href="#where-to-ask">Where to ask</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#non-gki-kernels-318-to-419">Non-GKI kernels (3.18 to 4.19)</a></li><li class="toc-h3"><a href="#step-1-the-required-options">Step 1: The required options</a></li><li class="toc-h3"><a href="#step-2-firewall-support-optional">Step 2: Firewall support, optional</a></li><li class="toc-h3"><a href="#step-3-patches">Step 3: Patches</a></li><li class="toc-h3"><a href="#step-4-build-flash-check">Step 4: Build, flash, check</a></li><li class="toc-h2"><a href="#gki-kernels-54-and-newer">GKI kernels (5.4 and newer)</a></li><li class="toc-h3"><a href="#step-1-the-kabi-patches">Step 1: The kABI patches</a></li><li class="toc-h3"><a href="#step-2-edit-the-gki-defconfig">Step 2: Edit the GKI defconfig</a></li><li class="toc-h3"><a href="#step-3-build-flash-check">Step 3: Build, flash, check</a></li><li class="toc-h3"><a href="#cpu-and-process-limits-on-gki">CPU and process limits on GKI</a></li><li class="toc-h2"><a href="#if-you-cannot-flash-a-kernel">If you cannot flash a kernel</a></li><li class="toc-h2"><a href="#what-the-check-looks-for">What the check looks for</a></li><li class="toc-h2"><a href="#which-kernel-version-to-aim-for">Which kernel version to aim for</a></li><li class="toc-h3"><a href="#modern-systemd-on-4x-and-54-kernels">Modern systemd on 4.x and 5.4 kernels</a></li><li class="toc-h3"><a href="#unprivileged-containers-on-4x-kernels">Unprivileged containers on 4.x kernels</a></li><li class="toc-h2"><a href="#where-to-ask">Where to ask</a></li></ul></nav>
   </aside>
 <footer class="footer">
   <div class="footer-inner">
