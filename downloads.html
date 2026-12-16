@@ -70,7 +70,7 @@
     <details class="changelog">
       <summary>Show the changelog</summary>
 <h2 id="security-please-update">Security: please update <a class="header-anchor" href="#security-please-update">#</a></h2>
-<p>Every release up to v7.5.0 could be taken over by a hostile rootfs archive: installing one ran code from it as root on the device. v7.6.0 unpacks archives in a jail and runs nothing from them. If you install archives from sources you do not fully trust, update before the next one. Details: <a href="https://github.com/ravindu644/Droidspaces-OSS/security/advisories/GHSA-824j-738g-pfpx" rel="noopener noreferrer">GHSA-824j-738g-pfpx</a>.</p>
+<p>In every release up to v7.5.0, a hostile rootfs archive could take over the device while it was being installed: it could write files as root, and since v6.1.0 also run code as root. v7.6.0 unpacks archives in a jail and runs nothing from them. If you install archives from sources you do not fully trust, update before the next one. Details: <a href="https://github.com/ravindu644/Droidspaces-OSS/security/advisories/GHSA-824j-738g-pfpx" rel="noopener noreferrer">GHSA-824j-738g-pfpx</a>.</p>
 <h2 id="after-updating">After updating <a class="header-anchor" href="#after-updating">#</a></h2>
 <ul>
 <li>Reboot once. The daemon and the sound server of the old version keep running until then</li>
