@@ -49,49 +49,118 @@
 <main id="main" class="compact">
   <section class="section">
     <h1>Downloads.</h1>
-    <p class="title-lg">Version v6.2.0, released 2026-05-22. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
+    <p class="title-lg">Version v7.6.0, released 2026-12-16. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
     <div class="columns download-cards">
       <div class="card">
         <h3><span class="icon" aria-hidden="true">android</span>Android</h3>
         <p class="body-md">For rooted devices through KernelSU, Magisk or APatch, on a kernel built with the documented configuration.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v6.2.0/Droidspaces-universal-v6.2.0-2026-05-22.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.6.0/Droidspaces-universal-v7.6.0.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
       </div>
       <div class="card">
         <h3><span class="icon" aria-hidden="true">terminal</span>Linux</h3>
         <p class="body-md">A static binary for any distribution on kernel 3.10 or newer. Root, or a running droidspaces daemon.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v6.2.0/droidspaces-v6.2.0-2026-05-22.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.6.0/droidspaces-v7.6.0-863eed3c.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
       </div>
     </div>
     <p class="body-md">Every release, with checksums, is on <a href="https://github.com/ravindu644/Droidspaces-OSS/releases" rel="noopener noreferrer">GitHub</a>.</p>
   </section>
 
   <section class="section">
-    <h2>What changed in v6.2.0.</h2>
+    <h2>What changed in v7.6.0.</h2>
     <details class="changelog">
       <summary>Show the changelog</summary>
+<h2 id="security-please-update">Security: please update <a class="header-anchor" href="#security-please-update">#</a></h2>
+<p>In every release up to v7.5.0, a hostile rootfs archive could take over the device while it was being installed: it could write files as root, and since v6.1.0 also run code as root. v7.6.0 unpacks archives in a jail and runs nothing from them. If you install archives from sources you do not fully trust, update before the next one. Details: <a href="https://github.com/ravindu644/Droidspaces-OSS/security/advisories/GHSA-824j-738g-pfpx" rel="noopener noreferrer">GHSA-824j-738g-pfpx</a>.</p>
+<h2 id="after-updating">After updating <a class="header-anchor" href="#after-updating">#</a></h2>
+<ul>
+<li>Reboot once. The daemon and the sound server of the old version keep running until then</li>
+<li><code>pactl load-module</code> no longer works inside containers</li>
+</ul>
 <h2 id="whats-changed">What's Changed <a class="header-anchor" href="#whats-changed">#</a></h2>
 <ul>
-<li>fix(terminal): resolve hostname before opening tabs/picker</li>
-<li>fix(terminal/panel): unified OSInfo stream eliminates hostname/metrics null bug</li>
-<li>droidspaces: bump v6.2.0</li>
-<li>Translated using Weblate (#144)</li>
-<li>fix: prevent UI remount and terminal state loss on screen rotation</li>
-<li>fix(service): update terminal session notification count and localize strings</li>
-<li>post_extract_fixes: configure systemd-networkd for eth0 and restrict systemd-resolved for NAT networking</li>
-<li>pipewire: use env for pw-cli in audio setup</li>
-<li>fix(service): update notification tap action and improve foreground service strings</li>
-<li>fix: allow webview dom storage for better js dialog handling</li>
-<li>Translated using Weblate (Chinese (Simplified))</li>
-<li>Translated using Weblate (Turkish)</li>
-<li>Translated using Weblate (Ukrainian)</li>
+<li>droidspaces: bump v7.6.0 (863eed3c)</li>
+<li>app: fix: a Vietnamese plural without the form Android asks for (8cd55f5b)</li>
+<li>Translated using Weblate (Arabic, Vietnamese) (#429) (04a1d762)</li>
+<li>docs: one list of kernel options, in the guide and in the app (eeca73bf)</li>
+<li>app: fix: show systemd services as systemd sees them (#394) (ba658b0c)</li>
+<li>app: give a sparse image a label ext4 has room for (2f92225d)</li>
+<li>app: fix: install a sparse image on an exFAT card (1bd82765)</li>
+<li>fix(security): notice a failed join on cgroup v1 too (f3d417c1)</li>
+<li>fix: a container can limit cgroups of its own (f889182b)</li>
+<li>docs: Android's /data is not nosuid for long (f7550b6d)</li>
+<li>app: fix: a leftover loop device does not block a conversion (fc6a45e5)</li>
+<li>app: fix: undo a retried conversion with the right container type (4d92fad5)</li>
+<li>fix: refuse the start on an unknown bind option in the config (d50fe580)</li>
+<li>fix(security): no unprivileged container without the system call filter (8848a6f6)</li>
+<li>fix(security): keep enter and run inside the container's limits (19592091)</li>
+<li>fix(security): make a :ro bind read-only with everything below it (a8f37db8)</li>
+<li>fix(security): keep the host's tree out of reach of a guest's symlinks (d0ca091c)</li>
+<li>app: update the backend by itself after an app update (d6ea9c88)</li>
+<li>app: fix: never leave the phone without a boot module (de820d07)</li>
+<li>fix: the daemon does not miss the signal to reload (99227cf6)</li>
+<li>fix(security): remove a container's cgroups without recursion (20182316)</li>
+<li>fix: enter returns when the shell exits (e91ecd84)</li>
+<li>app: fix(security): mount images nosuid,nodev in the app too (f0e8ee82)</li>
+<li>fix(security): mount an unprivileged container's image nosuid,nodev (156609ce)</li>
+<li>fix(security): stop containers loading PulseAudio modules (210a447f)</li>
+<li>fix(security): keep webcams out of unprivileged containers (31d51718)</li>
+<li>fix(security): keep Android's IPC nodes out of unprivileged containers (07a976dd)</li>
+<li>docs: cover unprivileged containers on every page they touch (69db2c66)</li>
+<li>docs: split the security policy by container type (5a18fbb1)</li>
+<li>fix: a getty can take the console of an unprivileged container (84d2e5e5)</li>
+<li>ci: let the daemon tests have a user namespace (2556eb99)</li>
+<li>ci: publish the container as a pre-release (3fb6ea67)</li>
+<li>daemon: run the new code after an update, without a reboot (3d08e310)</li>
+<li>fix: refuse to start from an image that is already mounted (c5abb9dd)</li>
+<li>fix: accept :rw on a bind mount (8273eb9b)</li>
+<li>fix: run returns when its command ends, whatever it left printing (ab5a266d)</li>
+<li>fix: a poweroff typed in an enter shell no longer waits 90 seconds (5c9f21bd)</li>
+<li>app: fix: put the terminal keyboard away before asking to close a tab (eca75b53)</li>
+<li>app: the convert page is the installer's Container Type step (46f4e1cf)</li>
+<li>app: say what mapping a bind mount's owner is for (9c475799)</li>
+<li>app: fix: going unprivileged no longer turns Anland off (66dd5d2a)</li>
+<li>app: fix: no unprivileged rootfs directory where its root cannot reach (de22bf8e)</li>
+<li>fix: --reset keeps a container unprivileged (c3aaad52)</li>
+<li>app: fix: give every step of the container wizard the same layout (2f00d99f)</li>
+<li>docs: docker exec into a non-root container needs Allow Sandboxing (87851a7b)</li>
+<li>docs: reach a bound folder from an unprivileged container with ACLs (b181edb1)</li>
+<li>app: fix: conversions leave no loop device behind, and say what they change (3ca6d1b3)</li>
+<li>build: bump BusyBox: loop device nodes get the kernel's number (1e61705c)</li>
+<li>docs: owner-mapped binds, the unprivileged seccomp rules and OpenWrt (020d36fb)</li>
+<li>app: fix: an unprivileged OpenWrt hands out addresses again (481baa83)</li>
+<li>app: bind mounts can act as the folder's owner in unprivileged mode (d45ea942)</li>
+<li>fix(security): an unprivileged container cannot read the host's kernel log (b94579e3)</li>
+<li>feat: bind mounts that map the folder's owner in unprivileged mode (d4136003)</li>
+<li>build: bump BusyBox: idshift removes device nodes moving up (98f0c48b)</li>
+<li>docs: every list of settings follows the config form (1f87eca3)</li>
+<li>app: fix: a BusyBox-only release is offered as a backend update too (eee17e84)</li>
+<li>build: bump BusyBox: tar refuses a link through a symlink (9c57e0cd)</li>
+<li>fix(security): unpack and fix up a tarball without running any of it (1e8b22f8)</li>
+<li>docs: unprivileged containers in the app (952af65f)</li>
+<li>app: unprivileged containers: install, convert and edit them (20dee312)</li>
+<li>build: bump BusyBox for big tar ids, symlink owners and idshift (99709a52)</li>
+<li>docs: no IPv6 default route with systemd 257+ on kernels before 5.3 (c8871194)</li>
+<li>fix: a SIGTERM to the monitor is remembered wherever it lands (cb8ad649)</li>
+<li>fix: no veth warning from a cleanup that never had a container (d324c18b)</li>
+<li>fix(security): run never hands over the caller's terminal (b7ffb262)</li>
+<li>feat: unprivileged containers in a user namespace (91f2b173)</li>
+<li>fix: do not hand a helper server the caller's stdin (63b4f5d6)</li>
+<li>fix: systemd units for daemon restart and host shutdown (34bf2220)</li>
+<li>fix: halt the container when its monitor gets SIGTERM (97e8392c)</li>
+<li>feat: stop --all (0dc25e44)</li>
 </ul>
+<hr />
+<p><strong>Automated Release by Droidspaces CI</strong></p>
 
     </details>
   </section>
 
   <section class="section">
     <h2>Previous releases.</h2>
-<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>v6.1.5</td><td>2026-05-15</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.1.5" rel="noopener noreferrer">Release page</a></td></tr><tr><td>v6.1.0</td><td>2026-05-13</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.1.0" rel="noopener noreferrer">Release page</a></td></tr><tr><td>v6.0.0</td><td>2026-04-24</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.0.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>Droidspaces v7.5.0</td><td>2026-12-13</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.5.0" rel="noopener noreferrer">Release page</a></td></tr>
+<tr><td>Droidspaces v7.4.0</td><td>2026-12-12</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.4.0" rel="noopener noreferrer">Release page</a></td></tr>
+<tr><td>Droidspaces v7.3.0</td><td>2026-12-05</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.3.0" rel="noopener noreferrer">Release page</a></td></tr>
+<tr><td>Droidspaces v7.2.0</td><td>2026-11-07</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.2.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
   </section>
 </main>
 <footer class="footer">
