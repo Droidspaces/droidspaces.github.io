@@ -387,7 +387,7 @@ def count_contributors(repo):
 
 def fetch_latest_release():
     try:
-        url = 'https://api.github.com/repos/ravindu644/Droidspaces-OSS/releases?per_page=10'
+        url = 'https://api.github.com/repos/ravindu644/Droidspaces-OSS/releases?per_page=100'
         req = urllib.request.Request(url)
         token = os.environ.get('GITHUB_TOKEN')
         if token:
@@ -395,7 +395,8 @@ def fetch_latest_release():
         with urllib.request.urlopen(req, timeout=10) as resp:
             # the repo also publishes debian-container-<date> releases, which are not Droidspaces
             releases = [r for r in json.loads(resp.read()) if r['tag_name'].startswith('v')][:5]
-    except Exception:
+    except Exception as e:
+        print(f'WARN: release fetch failed: {e}')
         return None
 
     if not releases:
@@ -444,33 +445,16 @@ def fetch_latest_release():
 def build_downloads_page(root, nav_template, footer_template):
     dl_nav = nav_for(nav_template, 'downloads')
     release_info = fetch_latest_release()
-    if release_info:
-        version = release_info['version']
-        date = release_info['date']
-        apk_url = release_info['apk_url']
-        tar_url = release_info['tar_url']
-        changelog = release_info['changelog']
-        older_html = release_info['older_html']
-    else:
-        version = 'v6.2.0'
-        date = '2026-05-22'
-        apk_url = 'https://github.com/ravindu644/Droidspaces-OSS/releases/download/v6.2.0/Droidspaces-universal-v6.2.0-2026-05-22.apk'
-        tar_url = 'https://github.com/ravindu644/Droidspaces-OSS/releases/download/v6.2.0/droidspaces-v6.2.0-2026-05-22.tar.gz'
-        changelog = md_to_html('''## What's Changed
-* fix(terminal): resolve hostname before opening tabs/picker
-* fix(terminal/panel): unified OSInfo stream eliminates hostname/metrics null bug
-* droidspaces: bump v6.2.0
-* Translated using Weblate (#144)
-* fix: prevent UI remount and terminal state loss on screen rotation
-* fix(service): update terminal session notification count and localize strings
-* post_extract_fixes: configure systemd-networkd for eth0 and restrict systemd-resolved for NAT networking
-* pipewire: use env for pw-cli in audio setup
-* fix(service): update notification tap action and improve foreground service strings
-* fix: allow webview dom storage for better js dialog handling
-* Translated using Weblate (Chinese (Simplified))
-* Translated using Weblate (Turkish)
-* Translated using Weblate (Ukrainian)''')
-        older_html = '<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>v6.1.5</td><td>2026-05-15</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.1.5" rel="noopener noreferrer">Release page</a></td></tr><tr><td>v6.1.0</td><td>2026-05-13</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.1.0" rel="noopener noreferrer">Release page</a></td></tr><tr><td>v6.0.0</td><td>2026-04-24</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v6.0.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>'
+    if not release_info:
+        # keep the last good page; a stale fallback here once rolled the site back to v6.2.0
+        print('SKIP: downloads.html')
+        return
+    version = release_info['version']
+    date = release_info['date']
+    apk_url = release_info['apk_url']
+    tar_url = release_info['tar_url']
+    changelog = release_info['changelog']
+    older_html = release_info['older_html']
     html = fill(os.path.join(root, 'template-downloads.html'), {
         'NAV': dl_nav, 'FOOTER': footer_template, 'VERSION': version, 'DATE': date,
         'APK_URL': apk_url, 'TAR_URL': tar_url, 'CHANGELOG': changelog, 'OLDER': older_html})

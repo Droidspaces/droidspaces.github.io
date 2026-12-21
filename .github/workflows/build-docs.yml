@@ -48,6 +48,9 @@ jobs:
         run: pip install markdown-it-py mdit-py-plugins pygments
 
       - name: Build HTML
+        # unauthenticated API calls share the runner IP's 60/hour limit and fail at random
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/build-docs.py
 
       - name: Clean up source markdown
