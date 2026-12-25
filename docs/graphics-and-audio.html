@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="GPU acceleration, PulseAudio sound and a desktop environment that starts on its own, for Droidspaces containers on Android and Linux.">
+  <meta name="description" content="A Linux desktop on the phone's screen with Zygone: what Droidspaces gives the container, and where Zygone's guides for desktops, GPU drivers and sound are.">
   <title>Display, audio and desktop - Droidspaces Docs</title>
   <meta property="og:title" content="Display, audio and desktop - Droidspaces Docs">
-  <meta property="og:description" content="GPU acceleration, PulseAudio sound and a desktop environment that starts on its own, for Droidspaces containers on Android and Linux.">
+  <meta property="og:description" content="A Linux desktop on the phone's screen with Zygone: what Droidspaces gives the container, and where Zygone's guides for desktops, GPU drivers and sound are.">
   <meta property="og:url" content="https://www.droidspaces.org/docs/graphics-and-audio.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Droidspaces">
@@ -16,14 +16,14 @@
   <meta property="og:image:alt" content="Real Linux on Android, systemd and all. The Droidspaces logo beside a phone running fastfetch and systemctl status in an Ubuntu container">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Display, audio and desktop - Droidspaces Docs">
-  <meta name="twitter:description" content="GPU acceleration, PulseAudio sound and a desktop environment that starts on its own, for Droidspaces containers on Android and Linux.">
+  <meta name="twitter:description" content="A Linux desktop on the phone's screen with Zygone: what Droidspaces gives the container, and where Zygone's guides for desktops, GPU drivers and sound are.">
   <meta name="twitter:image" content="https://www.droidspaces.org/assets/images/og-image.png">
   <link rel="canonical" href="https://www.droidspaces.org/docs/graphics-and-audio.html">
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Display, audio and desktop", "description": "GPU acceleration, PulseAudio sound and a desktop environment that starts on its own, for Droidspaces containers on Android and Linux.", "url": "https://www.droidspaces.org/docs/graphics-and-audio.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Display, audio and desktop", "item": "https://www.droidspaces.org/docs/graphics-and-audio.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Display, audio and desktop", "description": "A Linux desktop on the phone's screen with Zygone: what Droidspaces gives the container, and where Zygone's guides for desktops, GPU drivers and sound are.", "url": "https://www.droidspaces.org/docs/graphics-and-audio.html", "inLanguage": "en", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Display, audio and desktop", "item": "https://www.droidspaces.org/docs/graphics-and-audio.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -76,113 +76,59 @@
   <main id="main" class="docs-content">
     <article>
 <h1 id="display-audio-and-desktop">Display, audio and desktop <a class="header-anchor" href="#display-audio-and-desktop">#</a></h1>
-<p>On Android, Droidspaces starts the Termux:X11 display server, the VirGL server and the PulseAudio server for you when the matching toggles are on, and sets <code>DISPLAY</code>, <code>GALLIUM_DRIVER</code> and <code>PULSE_SERVER</code> inside the container. Turn on the toggles, start the container, and graphical programs open in the Termux:X11 app with sound from the phone's speaker. This page covers the one-time setup, the three ways to render, sound, a desktop that starts at boot, and the Linux side. For a Wayland desktop such as KDE Plasma there is a second path, covered on the <a href="anland.html">Anland</a> page.</p>
-<div class="callout callout-important"><strong class="callout-title">Important</strong><p>Droidspaces does not ship Termux:X11, VirGL or PulseAudio. They are Termux packages. Droidspaces starts and stops them and bridges their sockets into the container.</p></div>
-<p>The display, GPU and sound toggles on this page work in privileged and <a href="features.html#unprivileged-container">unprivileged</a> containers alike. Only <strong>Hardware Access</strong> does not, so an unprivileged container uses <strong>GPU Access</strong> for the GPU.</p>
-<h2 id="one-time-setup-on-android">One-time setup on Android <a class="header-anchor" href="#one-time-setup-on-android">#</a></h2>
-<ol>
-<li>
-<p>Install the <a href="https://github.com/termux/termux-app" rel="noopener noreferrer">Termux</a> and <a href="https://github.com/termux/termux-x11" rel="noopener noreferrer">Termux:X11</a> apps. Get both from the same source, F-Droid or GitHub, so they are signed by the same key.</p>
-</li>
-<li>
-<p>In Termux, run the setup script. It installs Termux:X11, VirGL and PulseAudio into Termux and patches PulseAudio's configuration for Android's audio stack:</p>
-<div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/ravindu644/Droidspaces-OSS/raw/refs/heads/main/scripts/setup-termux.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
-</code></pre></div>
-</li>
-</ol>
-<p>That is all. You do not start anything in Termux yourself afterwards.</p>
-<div class="callout callout-tip"><strong class="callout-title">Tip</strong><p>The official XFCE images in the repository start XFCE on their own. Install one, turn on <strong>Configure Termux:X11</strong>, start the container and open the Termux:X11 app. The desktop is there. The <a href="#a-desktop-that-starts-at-boot">auto-boot section</a> explains how it is wired, in case you want the same for another desktop.</p></div>
-<p>The display variables are set for login shells through <code>/etc/profile.d</code>. In <code>zsh</code>, <code>fish</code> or another shell that skips it, run <code>source /run/droidspaces.env</code> once after the container boots.</p>
-<h2 id="three-ways-to-render-on-android">Three ways to render on Android <a class="header-anchor" href="#three-ways-to-render-on-android">#</a></h2>
+<p><a href="https://github.com/ravindu644/zygone" rel="noopener noreferrer">Zygone</a>, a separate root module, puts a container's desktop on the phone's own screen, with touch, mouse, keyboard and sound. It needs Android 10 or newer. Droidspaces gives the container the screen and the GPU. The desktop, the GPU driver and the sound are set up with <a href="#where-the-guides-are">Zygone's own guides</a>.</p>
+<p><a href="anland.html">Anland</a> is the other display path, through the Anland app and a compositor patched for it. A container uses one of the two, never both.</p>
+<h2 id="what-droidspaces-gives">What Droidspaces gives <a class="header-anchor" href="#what-droidspaces-gives">#</a></h2>
+<p>Three <a href="features.html">container settings</a> matter for a desktop:</p>
+<ul>
+<li><strong><a href="features.html#zygone-display">Zygone Display</a></strong> gives the container the phone's screen and speaker. One container at a time can have it.</li>
+<li><strong><a href="features.html#gpu-access">GPU Access</a></strong> gives it the GPU's device nodes, for a driver that opens the GPU itself, such as Turnip on an Adreno. VirGL and drawing on the CPU do not need it. It works in privileged and <a href="features.html#unprivileged-container">unprivileged</a> containers alike. <strong>Hardware Access</strong> includes the GPU too, but an unprivileged container cannot use it.</li>
+<li><strong><a href="features.html#environment-variables">Environment Variables</a></strong> pick the desktop's user, with <code>DESKTOP_USER</code>: see <a href="https://github.com/ravindu644/zygone/blob/main/docs/DESKTOPS.md#a-desktop-that-is-not-root" rel="noopener noreferrer">a desktop that is not root</a>. A GPU driver's variables do not go here, because the desktop is a systemd service. Zygone's GPU pages have a file for them.</li>
+</ul>
+<p>A user other than root needs to be in the <code>droidspaces-gpu</code> group to open the GPU nodes: <code>usermod -aG droidspaces-gpu &lt;user&gt;</code> inside the container.</p>
+<h2 id="where-the-guides-are">Where the guides are <a class="header-anchor" href="#where-the-guides-are">#</a></h2>
+<p>Zygone's pages, in the order to go through them.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th></th>
-<th>Works on</th>
-<th>Speed</th>
-<th>Toggles</th>
+<th>For</th>
+<th>Zygone's page</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>llvmpipe</strong></td>
-<td>every device</td>
-<td>software rendering, fine for a desktop and 2D apps</td>
-<td>Configure Termux:X11</td>
+<td>Installing the module and testing the phone</td>
+<td><a href="https://github.com/ravindu644/zygone/blob/main/docs/INSTALL.md" rel="noopener noreferrer">Getting started</a></td>
 </tr>
 <tr>
-<td><strong>VirGL</strong></td>
-<td>Mali, PowerVR and other non-Qualcomm GPUs</td>
-<td>hardware accelerated through a bridge in Termux</td>
-<td>Configure Termux:X11 and Configure VirGL 3D Acceleration</td>
+<td>A desktop that starts with the container</td>
+<td><a href="https://github.com/ravindu644/zygone/blob/main/docs/DESKTOPS.md" rel="noopener noreferrer">Desktops</a>: <a href="https://github.com/ravindu644/zygone/blob/main/docs/desktops/plasma/README.md" rel="noopener noreferrer">Plasma</a>, <a href="https://github.com/ravindu644/zygone/blob/main/docs/desktops/plasma-mobile/README.md" rel="noopener noreferrer">Plasma Mobile</a> or <a href="https://github.com/ravindu644/zygone/blob/main/docs/desktops/xfce/README.md" rel="noopener noreferrer">XFCE</a></td>
 </tr>
 <tr>
-<td><strong>Turnip</strong></td>
-<td>Qualcomm Adreno</td>
-<td>near native, the GPU is driven from inside the container</td>
-<td>GPU Access and Configure Termux:X11, VirGL off</td>
+<td>Drawing on the phone's GPU</td>
+<td><a href="https://github.com/ravindu644/zygone/blob/main/docs/GPU.md" rel="noopener noreferrer">GPU</a>: <a href="https://github.com/ravindu644/zygone/blob/main/docs/gpu/turnip/README.md" rel="noopener noreferrer">Turnip</a> on an Adreno, <a href="https://github.com/ravindu644/zygone/blob/main/docs/gpu/mali/README.md" rel="noopener noreferrer">Mali</a>, or <a href="https://github.com/ravindu644/zygone/blob/main/docs/gpu/virgl/README.md" rel="noopener noreferrer">VirGL</a> for XFCE and single programs</td>
+</tr>
+<tr>
+<td>Touch, mouse, keyboard and Zygone's menu</td>
+<td><a href="https://github.com/ravindu644/zygone/blob/main/docs/INPUT.md" rel="noopener noreferrer">Touch, mouse and keyboard</a></td>
+</tr>
+<tr>
+<td>Sound from the phone's speaker</td>
+<td><a href="https://github.com/ravindu644/zygone/blob/main/docs/SOUND.md" rel="noopener noreferrer">Sound</a>: <a href="https://github.com/ravindu644/zygone/blob/main/docs/sound/pulseaudio/README.md" rel="noopener noreferrer">PulseAudio</a> or <a href="https://github.com/ravindu644/zygone/blob/main/docs/sound/pipewire/README.md" rel="noopener noreferrer">PipeWire</a></td>
+</tr>
+<tr>
+<td>Bringing the desktop back after Android</td>
+<td><a href="https://github.com/ravindu644/zygone/blob/main/docs/INSTALL.md#the-app" rel="noopener noreferrer">The app</a></td>
+</tr>
+<tr>
+<td>A desktop that does not come up</td>
+<td><a href="https://github.com/ravindu644/zygone/blob/main/docs/TROUBLESHOOTING.md#the-screen" rel="noopener noreferrer">Troubleshooting</a></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="llvmpipe">llvmpipe <a class="header-anchor" href="#llvmpipe">#</a></h3>
-<p>Turn on <strong>Configure Termux:X11</strong> in the container's configuration and start the container. When the Termux:X11 app shows its X-shaped cursor, the server is ready. Inside the container, <code>glxgears</code> or <code>startxfce4</code> opens in Termux:X11. Nothing else to set up, and no hardware access needed.</p>
-<h3 id="virgl">VirGL <a class="header-anchor" href="#virgl">#</a></h3>
-<p>Turn on <strong>Configure Termux:X11</strong> and <strong>Configure VirGL 3D Acceleration</strong>, then start the container. OpenGL calls in the container are sent to the VirGL server in Termux, which runs them on the phone's GPU. <code>glxinfo | grep renderer</code> inside the container names VirGL when it is working.</p>
-<p>If VirGL fails to start, put <code>--angle-vulkan</code> in the <strong>VirGL Extra Flags</strong> field to switch it to the Vulkan backend.</p>
-<h3 id="turnip">Turnip <a class="header-anchor" href="#turnip">#</a></h3>
-<p>Turnip is Mesa's open source Vulkan driver for Adreno, and with Zink on top it gives OpenGL as well. The container talks to the GPU directly, so it needs the GPU nodes and a Mesa build with Turnip.</p>
-<ol>
-<li>
-<p>Install Mesa with Turnip inside the container, following <a href="https://github.com/lfdevs/mesa-for-android-container" rel="noopener noreferrer">Mesa for Android Container</a>.</p>
-</li>
-<li>
-<p>In the container's configuration, turn on <strong>GPU Access</strong> and <strong>Configure Termux:X11</strong>, and make sure <strong>Configure VirGL 3D Acceleration</strong> is off.</p>
-</li>
-<li>
-<p>Add two variables in <strong>Environment Variables</strong> under <strong>Advanced Options</strong>:</p>
-<div class="code-block"><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>MESA_LOADER_DRIVER_OVERRIDE=kgsl
-TU_DEBUG=noconform
-</code></pre></div>
-</li>
-<li>
-<p>Start the container. Graphical programs now render on the GPU.</p>
-</li>
-</ol>
-<p>A user other than root needs to be in the <code>droidspaces-gpu</code> group to open the GPU nodes: <code>usermod -aG droidspaces-gpu &lt;user&gt;</code> inside the container.</p>
-<h2 id="sound-on-android">Sound on Android <a class="header-anchor" href="#sound-on-android">#</a></h2>
-<p>Turn on <strong>Configure PulseAudio</strong> and start the container. Droidspaces starts a PulseAudio server in Termux, where Android's audio system allows it to play, sets Android's AAudio output as its default, mounts its socket into the container at <code>/tmp/.pulse-socket</code> and sets <code>PULSE_SERVER</code>. Anything that uses PulseAudio or PipeWire's PulseAudio compatibility plays through the phone. <code>paplay file.wav</code> is a quick test, and <code>pactl info</code> shows the connection.</p>
-<p>Containers can play sound and set the volume, but not load PulseAudio modules: <code>pactl load-module</code> is refused, because a module runs in Termux, outside the container. If you need one, add its <code>load-module</code> line to <code>$PREFIX/etc/pulse/default.pa</code> in Termux. It is loaded the next time the server starts.</p>
-<p>Whether sound works at all depends on the phone: the Android version, the vendor's audio HAL and the Termux PulseAudio build. On Samsung One UI 6.1 and newer, Droidspaces preloads a library the audio module needs; nothing to do on your side.</p>
-<h2 id="a-desktop-that-starts-at-boot">A desktop that starts at boot <a class="header-anchor" href="#a-desktop-that-starts-at-boot">#</a></h2>
-<p>Droidspaces waits for the X server's socket and mounts it into the container at <code>/tmp/.X11-unix/X5</code> before the container's init starts, so a systemd unit can start a desktop without racing it. The official XFCE images ship such a unit; the same pattern works for any desktop.</p>
-<p>The unit, <code>/etc/systemd/system/xfce-autostart.service</code>:</p>
-<div class="code-block"><span class="code-lang">ini</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code><span class="k">[Unit]</span>
-<span class="na">Description</span><span class="o">=</span><span class="s">XFCE Autostart</span>
-<span class="na">After</span><span class="o">=</span><span class="s">graphical.target</span>
-
-<span class="k">[Service]</span>
-<span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
-<span class="na">User</span><span class="o">=</span><span class="s">root</span>
-<span class="na">ExecCondition</span><span class="o">=</span><span class="s">/bin/sh -c &quot;grep -q &#39;enable_x11=1&#39; /run/droidspaces/container.config&quot;</span>
-<span class="na">ExecCondition</span><span class="o">=</span><span class="s">/bin/sh -c &quot;test -S /tmp/.X11-unix/X5&quot;</span>
-<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/local/bin/xfce-start</span>
-<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
-
-<span class="k">[Install]</span>
-<span class="na">WantedBy</span><span class="o">=</span><span class="s">graphical.target</span>
-</code></pre></div>
-<p>The two conditions keep the unit quiet when Termux:X11 is off or the socket is missing: systemd skips it instead of failing.</p>
-<p>The launcher, <code>/usr/local/bin/xfce-start</code>, loads <code>/run/droidspaces.env</code>, falls back to <code>DISPLAY=:5</code>, and starts <code>startxfce4</code> as root or as the user named in <code>XFCE_USER</code>. Copy it from the <a href="https://github.com/Droidspaces/Droidspaces-rootfs-builder/blob/38907ca0b03aa77b1cbcdbcbe4c713accd45bbe8/scripts/xfce-start" rel="noopener noreferrer">rootfs builder</a> that makes the official images.</p>
-<p>To run the desktop as a normal user, create one in the container with <code>useradd -m &lt;user&gt;</code> and set <code>XFCE_USER=&lt;user&gt;</code> under <strong>Environment Variables</strong> in the container's configuration. The launcher hands that user the X, PulseAudio and VirGL sockets and passes the environment into the session.</p>
-<p>For another desktop, copy both files under new names, replace <code>startxfce4</code> in the launcher with the desktop's start command, such as <code>startplasma-x11</code>, and enable the unit with <code>systemctl enable</code>. The variable name <code>XFCE_USER</code> is only a convention; call it what you like.</p>
+<p><a href="cool-things-you-can-do.html#a-desktop-on-the-phones-screen">A desktop on the phone's screen</a> is the short way through them.</p>
 <h2 id="linux">Linux <a class="header-anchor" href="#linux">#</a></h2>
-<p>On a Linux host, GPU acceleration needs no bridge: the container uses the host's GPU through Mesa like any other program.</p>
-<ol>
-<li>Start the container with <code>--hw-access</code>, or <code>--gpu</code> for the GPU nodes alone. An unprivileged container takes only <code>--gpu</code>.</li>
-<li>Allow the container to reach your X server: <code>xhost +local:</code> on the host.</li>
-<li>Add <code>--x11</code>, which mounts the host's X socket <code>/tmp/.X11-unix/X0</code>, and set <code>DISPLAY=:0</code> in the container's environment file (<code>--env</code>).</li>
-</ol>
-<p>Graphical programs started in the container then open on your desktop with hardware acceleration. Sound goes through the host's own PulseAudio or PipeWire socket if you bind-mount it; Droidspaces does not manage audio on Linux.</p>
+<p>Zygone and Anland are Android only. On a Linux host, the container uses the host's GPU through Mesa like any other program. Start it with <code>--hw-access</code>, or <code>--gpu</code> for the GPU nodes alone. An unprivileged container takes only <code>--gpu</code>.</p>
 <hr />
 <p>Previous: <a href="linux-cli.html">Command line reference</a> | Next: <a href="anland.html">Anland</a></p>
 
@@ -191,7 +137,7 @@ TU_DEBUG=noconform
 <nav class="doc-nav" aria-label="Pages"><a href="linux-cli.html" class="doc-nav-prev"><small>Previous</small>Command line reference</a><a href="anland.html" class="doc-nav-next"><small>Next</small>Anland (Wayland)</a></nav>
   </main>
   <aside class="toc-column">
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#one-time-setup-on-android">One-time setup on Android</a></li><li class="toc-h2"><a href="#three-ways-to-render-on-android">Three ways to render on Android</a></li><li class="toc-h3"><a href="#llvmpipe">llvmpipe</a></li><li class="toc-h3"><a href="#virgl">VirGL</a></li><li class="toc-h3"><a href="#turnip">Turnip</a></li><li class="toc-h2"><a href="#sound-on-android">Sound on Android</a></li><li class="toc-h2"><a href="#a-desktop-that-starts-at-boot">A desktop that starts at boot</a></li><li class="toc-h2"><a href="#linux">Linux</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#what-droidspaces-gives">What Droidspaces gives</a></li><li class="toc-h2"><a href="#where-the-guides-are">Where the guides are</a></li><li class="toc-h2"><a href="#linux">Linux</a></li></ul></nav>
   </aside>
 <footer class="footer">
   <div class="footer-inner">

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anland (Wayland)", "description": "Set up Anland Wayland display in a Droidspaces Android container, from installing a patched compositor to configuring the container.", "url": "https://www.droidspaces.org/docs/anland.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Anland (Wayland)", "item": "https://www.droidspaces.org/docs/anland.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anland (Wayland)", "description": "Set up Anland Wayland display in a Droidspaces Android container, from installing a patched compositor to configuring the container.", "url": "https://www.droidspaces.org/docs/anland.html", "inLanguage": "en", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Anland (Wayland)", "item": "https://www.droidspaces.org/docs/anland.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -77,13 +77,14 @@
     <article>
 <h1 id="anland-wayland">Anland (Wayland) <a class="header-anchor" href="#anland-wayland">#</a></h1>
 <p>Anland is an optional Wayland display path for Droidspaces. A Linux compositor patched for Anland, such as KWin or Weston, renders the desktop into GPU buffers. The Anland app displays those buffers on Android, while a small Droidspaces broker connects the container and the app over a Unix domain socket.</p>
-<p>Unlike Termux:X11, Anland is designed for Wayland compositors such as KDE Plasma Wayland. Anland handles the display path; Droidspaces still manages the container, rootfs, permissions, GPU access and startup.</p>
+<p>Anland is designed for Wayland compositors such as KDE Plasma Wayland. It handles the display path; Droidspaces still manages the container, rootfs, permissions, GPU access and startup.</p>
+<p>The other display path is <a href="graphics-and-audio.html">Zygone</a>, which puts an unpatched desktop on the phone's own screen. A container uses one of the two, never both.</p>
 <h2 id="requirements">Requirements <a class="header-anchor" href="#requirements">#</a></h2>
 <p>Before setting up Anland, make sure you have:</p>
 <ol>
-<li><strong>An Android device supported by Droidspaces.</strong> Anland works with Droidspaces when <strong>Anland Display</strong> is enabled in the container configuration.</li>
+<li><strong>An Android device supported by Droidspaces, on Android 11 or newer.</strong> The Anland 5.x app does not install below that. Anland works with Droidspaces when <strong>Anland Display</strong> is enabled in the container configuration.</li>
 <li><strong>A compositor backend patched for Anland.</strong> KWin is the main supported backend. See the <a href="https://github.com/SuperTurtleDev/anland/tree/legacy/producers" rel="noopener noreferrer">Anland producers directory</a> for available builds.</li>
-<li><strong>A compatible GPU.</strong> Anland relies on the device sharing GPU buffers, and Qualcomm Snapdragon devices with Adreno GPUs are the recommended ones.</li>
+<li><strong>A compatible GPU, and its driver in the container.</strong> Anland relies on the device sharing GPU buffers, and Qualcomm Snapdragon devices with Adreno GPUs are the recommended ones. Anland brings no GPU driver: on an Adreno, install <a href="https://github.com/lfdevs/mesa-for-android-container" rel="noopener noreferrer">Mesa for Android Container</a> in the container.</li>
 </ol>
 <h2 id="step-1-install-an-anland-backend">Step 1: Install an Anland backend <a class="header-anchor" href="#step-1-install-an-anland-backend">#</a></h2>
 <p>The desktop in the container must use a compositor backend patched for Anland. An unpatched Wayland compositor cannot send its display to the Anland app.</p>
@@ -153,13 +154,10 @@ niri-anland
 <h3 id="required-settings">Required settings <a class="header-anchor" href="#required-settings">#</a></h3>
 <ol>
 <li>Turn on <strong>GPU Access</strong>. <strong>Hardware Access</strong> also satisfies this requirement, but GPU Access is sufficient, and it is the one an <a href="features.html#unprivileged-container">unprivileged container</a> can use.</li>
-<li>Turn off <strong>Configure Termux:X11</strong>. A container uses one display path, so <strong>Anland Display</strong> stays greyed out while Termux:X11 is on.</li>
-<li>Turn on <strong>Anland Display</strong>.</li>
+<li>Turn on <strong>Anland Display</strong>. This turns <strong>Zygone Display</strong> off, because a container uses one display path.</li>
 </ol>
-<p>On the CLI, enable Anland with <code>--anland</code> or the <code>enable_anland</code> config key, and leave out <code>--x11</code>.</p>
 <h3 id="recommended-settings">Recommended settings <a class="header-anchor" href="#recommended-settings">#</a></h3>
 <ul>
-<li><strong>Configure PulseAudio:</strong> Leave this off because Anland has its own audio path. If PulseAudio was previously enabled, remove any existing <code>PULSE_SERVER</code> environment variable from the container so applications do not connect to the old server.</li>
 <li><strong>SELinux Permissive:</strong> Leave this off and try Anland with SELinux enforcing first. If Anland cannot start or display anything on your device, you can temporarily enable this option to check for a compatibility issue.</li>
 <li><strong>Allow Sandboxing:</strong> Enable this for KDE Plasma and similar desktop environments. It allows user namespaces, which can improve Plasma Wayland responsiveness. This weakens container isolation, so enable it only for containers you trust. Anland does not require privileged mode, <code>noseccomp</code>, <code>nomask</code> or other privileged options.</li>
 </ul>

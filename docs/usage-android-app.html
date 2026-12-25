@@ -103,7 +103,7 @@
 </ul>
 <p>The menu. Migrate, Resize, Export and Uninstall stop a running container first.</p>
 <ul>
-<li><strong>Edit Container Configuration</strong>: the same form as at install time. Every setting on it is explained in <a href="features.html">container settings</a>. Changes apply at the next start. One row is only here: <strong>Container Type</strong>, under Security &amp; Boot, which converts the container between <a href="features.html#unprivileged-container">privileged and unprivileged</a>.</li>
+<li><strong>Edit Container Configuration</strong>: the same form as at install time. Every setting on it is explained in <a href="features.html">container settings</a>. Changes apply at the next start. <strong>Zygone Display</strong> and <strong>Anland Display</strong>, under Integration &amp; Hardware, are the two ways to <a href="graphics-and-audio.html">a desktop on the phone's screen</a>. One row is only here: <strong>Container Type</strong>, under Security &amp; Boot, which converts the container between <a href="features.html#unprivileged-container">privileged and unprivileged</a>.</li>
 <li><strong>Migrate to a sparse image</strong>: converts a directory container to an ext4 image file.</li>
 <li><strong>Resize the sparse image</strong>: changes the ceiling of an image container. It replaces Migrate on image containers.</li>
 <li><strong>Export container as tarball</strong>: packs the rootfs and its settings into a <code>.tar.gz</code> you can install on another phone. A container with environment variables gets a dialog first: leave <strong>Include environment variables</strong> off for archives you share, since they often hold secrets.</li>
@@ -127,7 +127,7 @@
   <img src="resources/gallery/24-wizard-type-unprivileged.png?v=d278c959d6" width="30%">
 </p>
 <p align="center">
-  <img src="resources/gallery/17-wizard-config.png?v=ea412d3277" width="30%">
+  <img src="resources/gallery/17-wizard-config.png?v=3e3e6f2359" width="30%">
   <img src="resources/gallery/18-wizard-network.png?v=7b36bba8ad" width="30%">
   <img src="resources/gallery/19-wizard-limits.png?v=e499ad4750" width="30%">
 </p>
@@ -144,7 +144,7 @@
 <p>Live stats for the containers that are running: distribution, uptime, IP address, CPU and RAM. With a memory or CPU limit set, usage is shown against the limit.</p>
 <ul>
 <li><strong>Terminal</strong>: opens a shell in the container. It reads <strong>Restore</strong> when sessions are already open.</li>
-<li><strong>Anland</strong> or <strong>Termux:X11</strong>: shows only for a container booted with that display. Tap it to open the container's desktop in the Anland app, or to open Termux:X11. If the app is not installed, a message says so.</li>
+<li><strong>Anland</strong>: shows only for a container booted with that display. Tap it to open the container's desktop in the Anland app. If the app is not installed, a message says so. A container with <strong>Zygone Display</strong> on has no button here: its desktop takes the phone's screen by itself, and <a href="https://github.com/ravindu644/zygone/blob/main/docs/INSTALL.md#the-app" rel="noopener noreferrer">Zygone's app</a> brings it back.</li>
 <li><strong>Tap anywhere else on the card</strong>: opens the container's details.</li>
 </ul>
 <h3 id="container-details">Container details <a class="header-anchor" href="#container-details">#</a></h3>
@@ -154,7 +154,7 @@
 <li><strong>Disk Usage</strong>: image containers only. Space used out of the image's size.</li>
 <li><strong>Available Users</strong>: the user accounts in the rootfs. Pick one and tap <strong>Copy login</strong> to get a <code>droidspaces enter</code> command for that user on the clipboard, for use in Termux or any other terminal app.</li>
 <li><strong>Terminal</strong>: <strong>Open</strong> for a shell. When sessions are already running, the card says so and <strong>Restore</strong> brings them back.</li>
-<li><strong>Anland</strong> and <strong>Termux:X11</strong>: show only for a container booted with that display. <strong>Launch</strong> opens it, the same as the Panel button.</li>
+<li><strong>Anland</strong>: shows only for a container booted with that display. <strong>Launch</strong> opens it, the same as the Panel button.</li>
 <li><strong>Systemd</strong>, <strong>OpenWrt</strong>, <strong>OpenRC</strong> or <strong>runit</strong>: the init system found in the container. Tap <strong>Manage</strong> to control its services. <strong>Not Available</strong> means none of the four was found.</li>
 </ul>
 <h3 id="managing-services">Managing services <a class="header-anchor" href="#managing-services">#</a></h3>
@@ -200,7 +200,7 @@
 <h2 id="settings">Settings <a class="header-anchor" href="#settings">#</a></h2>
 <p align="center">
   <img src="resources/gallery/13-settings.png?v=33558713c9" width="30%">
-  <img src="resources/gallery/14-requirements-check.png?v=3876b46632" width="30%">
+  <img src="resources/gallery/14-requirements-check.png?v=9a5b674d48" width="30%">
 </p>
 <p><strong>Backend</strong></p>
 <ul>

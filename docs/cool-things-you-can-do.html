@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, and a watchdog that keeps Wi-Fi awake.">
+  <meta name="description" content="Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, a watchdog that keeps Wi-Fi awake, and a desktop on the phone's screen with Zygone.">
   <title>Recipes - Droidspaces Docs</title>
   <meta property="og:title" content="Recipes - Droidspaces Docs">
-  <meta property="og:description" content="Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, and a watchdog that keeps Wi-Fi awake.">
+  <meta property="og:description" content="Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, a watchdog that keeps Wi-Fi awake, and a desktop on the phone's screen with Zygone.">
   <meta property="og:url" content="https://www.droidspaces.org/docs/cool-things-you-can-do.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Droidspaces">
@@ -16,14 +16,14 @@
   <meta property="og:image:alt" content="Real Linux on Android, systemd and all. The Droidspaces logo beside a phone running fastfetch and systemctl status in an Ubuntu container">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Recipes - Droidspaces Docs">
-  <meta name="twitter:description" content="Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, and a watchdog that keeps Wi-Fi awake.">
+  <meta name="twitter:description" content="Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, a watchdog that keeps Wi-Fi awake, and a desktop on the phone's screen with Zygone.">
   <meta name="twitter:image" content="https://www.droidspaces.org/assets/images/og-image.png">
   <link rel="canonical" href="https://www.droidspaces.org/docs/cool-things-you-can-do.html">
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Recipes", "description": "Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, and a watchdog that keeps Wi-Fi awake.", "url": "https://www.droidspaces.org/docs/cool-things-you-can-do.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Recipes", "item": "https://www.droidspaces.org/docs/cool-things-you-can-do.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Recipes", "description": "Things to build with Droidspaces on a phone: a home server reachable through Tailscale and locked down with UFW and Fail2Ban, Docker inside a container, a watchdog that keeps Wi-Fi awake, and a desktop on the phone's screen with Zygone.", "url": "https://www.droidspaces.org/docs/cool-things-you-can-do.html", "inLanguage": "en", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Recipes", "item": "https://www.droidspaces.org/docs/cool-things-you-can-do.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -76,7 +76,7 @@
   <main id="main" class="docs-content">
     <article>
 <h1 id="recipes">Recipes <a class="header-anchor" href="#recipes">#</a></h1>
-<p>Three things people build with Droidspaces on a phone. Each one assumes a container that already starts and has internet, which the <a href="installation-android.html">installation guide</a> gets you to. The commands are for Debian and Ubuntu; other distributions have the same packages under other names.</p>
+<p>Four things people build with Droidspaces on a phone. Each one assumes a container that already starts and has internet, which the <a href="installation-android.html">installation guide</a> gets you to. The commands are for Debian and Ubuntu; other distributions have the same packages under other names.</p>
 <h2 id="a-phone-as-a-home-server-reachable-from-anywhere">A phone as a home server, reachable from anywhere <a class="header-anchor" href="#a-phone-as-a-home-server-reachable-from-anywhere">#</a></h2>
 <p>A container with SSH, reachable from your laptop wherever you are through Tailscale, with nothing open to the internet. Tailscale gives every device on your account a private address and an encrypted tunnel between them, so you never forward a port on your router.</p>
 <p><strong>Before you start.</strong> The container must be in NAT mode, the default, or gateway mode. In host mode a firewall inside the container fights the phone's own networking. UFW and Fail2Ban need a few extra netfilter options in the kernel; the <a href="kernel-configuration.html#step-2-firewall-support-optional">kernel guide</a> lists them. Run everything below as root inside the container.</p>
@@ -193,6 +193,15 @@ rc-service<span class="w"> </span>wifi-watchdog<span class="w"> </span>start
 <div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>wifi-watchdog
 </code></pre></div>
 <p>Within a minute, <code>iw dev wlan0 get power_save</code> prints <code>Power save: off</code>. Turn on <strong>Run at Boot</strong> for this container too.</p>
+<h2 id="a-desktop-on-the-phones-screen">A desktop on the phone's screen <a class="header-anchor" href="#a-desktop-on-the-phones-screen">#</a></h2>
+<p><a href="https://github.com/ravindu644/zygone" rel="noopener noreferrer">Zygone</a> puts a container's desktop on the phone's own screen, with touch and sound. It is a separate root module and needs Android 10 or newer.</p>
+<p><strong>Before you start.</strong> You need a container that boots systemd. The XFCE and bspwm images from the repository have the desktop set up already: skip step 3 on those.</p>
+<p><strong>1. Install Zygone.</strong> Add its zip as a module in KernelSU, Magisk or APatch, and reboot. Its <a href="https://github.com/ravindu644/zygone/blob/main/docs/INSTALL.md" rel="noopener noreferrer">Getting started</a> page has the download and a test of the phone.</p>
+<p><strong>2. Turn on Zygone Display.</strong> Press and hold the container's card, tap <strong>Edit Container Configuration</strong>, turn on <strong>Zygone Display</strong> under Integration &amp; Hardware, and save. When it cannot be turned on, the line under it <a href="features.html#zygone-display">says why</a>.</p>
+<p><strong>3. Set up a desktop</strong> in the container: <a href="https://github.com/ravindu644/zygone/blob/main/docs/desktops/plasma/README.md" rel="noopener noreferrer">Plasma</a>, <a href="https://github.com/ravindu644/zygone/blob/main/docs/desktops/plasma-mobile/README.md" rel="noopener noreferrer">Plasma Mobile</a> or <a href="https://github.com/ravindu644/zygone/blob/main/docs/desktops/xfce/README.md" rel="noopener noreferrer">XFCE</a>. Each page has the packages, the service files that start the desktop with the container, and the sound.</p>
+<p><strong>4. Start the container,</strong> or restart it. The phone's screen switches to the desktop, now and at every later start.</p>
+<p>Hold Volume Down for 5 seconds to go back to Android. <a href="https://github.com/ravindu644/zygone/blob/main/docs/INSTALL.md#the-app" rel="noopener noreferrer">Zygone's app</a> brings the desktop back.</p>
+<p>For the phone's GPU, and a desktop that does not run as root, see <a href="graphics-and-audio.html">Display, audio and desktop</a>.</p>
 <hr />
 <p>Previous: <a href="anland.html">Anland</a> | Next: <a href="troubleshooting.html">Troubleshooting</a></p>
 
@@ -201,7 +210,7 @@ rc-service<span class="w"> </span>wifi-watchdog<span class="w"> </span>start
 <nav class="doc-nav" aria-label="Pages"><a href="anland.html" class="doc-nav-prev"><small>Previous</small>Anland (Wayland)</a><a href="troubleshooting.html" class="doc-nav-next"><small>Next</small>Troubleshooting</a></nav>
   </main>
   <aside class="toc-column">
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#a-phone-as-a-home-server-reachable-from-anywhere">A phone as a home server, reachable from anywhere</a></li><li class="toc-h2"><a href="#docker-inside-a-container">Docker inside a container</a></li><li class="toc-h2"><a href="#keeping-wi-fi-awake">Keeping Wi-Fi awake</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-h2"><a href="#a-phone-as-a-home-server-reachable-from-anywhere">A phone as a home server, reachable from anywhere</a></li><li class="toc-h2"><a href="#docker-inside-a-container">Docker inside a container</a></li><li class="toc-h2"><a href="#keeping-wi-fi-awake">Keeping Wi-Fi awake</a></li><li class="toc-h2"><a href="#a-desktop-on-the-phones-screen">A desktop on the phone&#x27;s screen</a></li></ul></nav>
   </aside>
 <footer class="footer">
   <div class="footer-inner">
