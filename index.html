@@ -52,8 +52,8 @@
       "Full namespace isolation (PID, MNT, NET, UTS, IPC, Cgroup)",
       "systemd and OpenRC init support as PID 1",
       "Single static binary of about 450 KB, no dependencies",
-      "GPU acceleration with Turnip or VirGL on Android",
-      "Wayland desktops through Anland, X11 through Termux:X11",
+      "GPU acceleration with Turnip on Adreno",
+      "A desktop on the phone's own screen through the Zygone module, or in the Anland app",
       "A monitor process per container, detached from the app",
       "NAT, gateway, macvlan, host or air-gapped networking",
       "Memory, CPU, CPU pinning and process limits",
@@ -180,7 +180,7 @@
     </div>
     <div class="stage">
       <div class="shape shape-secondary arrive" style="--shape: url(/assets/shapes/clover-4.svg)"></div>
-      <div class="phone arrive"><div class="phone-screen"><div class="phone-display" data-bar><img src="/assets/screenshots/hardware.webp" width="720" height="1428" alt="Container settings for Ubuntu 24.04 with its hostname, the gateway network mode, IPv6 and DNS servers, and switches for GPU access (on) and Termux:X11. Android storage and hardware access are greyed out because the container is unprivileged" loading="lazy" decoding="async"></div></div></div>
+      <div class="phone arrive"><div class="phone-screen"><div class="phone-display" data-bar><img src="/assets/screenshots/hardware.webp" width="720" height="1428" alt="Container settings for Ubuntu 24.04 with the NAT network mode, IPv6 and DNS servers, and the switches for GPU access (on) and Zygone Display (off). Android storage and hardware access are greyed out because the container is unprivileged" loading="lazy" decoding="async"></div></div></div>
     </div>
   </section>
 
@@ -194,9 +194,9 @@
     </div>
     <div>
       <h2>Run it from the app.</h2>
-      <p class="title-lg">Install, start, stop and edit containers, open a terminal inside one, and watch its CPU, memory and addresses. The phone's hardware is one switch each.</p>
+      <p class="title-lg">Install, start, stop and edit containers, open a terminal inside one, and watch its CPU, memory and addresses. The phone's hardware is one switch each. So is its screen, once the <a href="https://github.com/ravindu644/zygone" rel="noopener noreferrer">Zygone</a> module is installed: a container's desktop comes up on it.</p>
       <ul class="chip-set" aria-label="Hardware the app hands to a container">
-        <li class="chip">Turnip on Adreno</li><li class="chip">VirGL</li><li class="chip">Termux:X11</li><li class="chip">Anland</li><li class="chip">PulseAudio</li><li class="chip">USB</li><li class="chip">Sensors</li>
+        <li class="chip">Turnip on Adreno</li><li class="chip">Zygone</li><li class="chip">Anland</li><li class="chip">USB</li><li class="chip">Sensors</li>
       </ul>
     </div>
   </section>
@@ -219,7 +219,7 @@
           <tr><td>GPU access</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>Moderate</td></tr>
           <tr><td>Hardware access</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>None</td></tr>
           <tr><td>Anland (Wayland)</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td></tr>
-          <tr><td>Termux:X11</td><td class="hl">One switch</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>Moderate</td></tr>
+          <tr><td>Wayland desktop</td><td class="hl">One switch, once Zygone is installed</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td><td>Manual setup</td></tr>
           <tr><td>Portable rootfs.img</td><td class="hl">Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
           <tr><td>Binary size</td><td class="hl">450 KB</td><td>10 MB or more</td><td>50 MB or more</td><td>None needed</td><td>10 MB or more</td></tr>
           <tr><td>Privileged mode</td><td class="hl">Full, configurable (nomask, nocaps, noseccomp, shared)</td><td>Manual setup</td><td>Yes (--privileged)</td><td>Full</td><td>No</td></tr>
