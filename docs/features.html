@@ -172,12 +172,12 @@
 <li>The phone runs Android 10 or newer.</li>
 <li>The Zygone module is installed. Without it, <strong>How to install Zygone</strong> under the switch opens Zygone's install guide.</li>
 <li>Zygone's daemon is running.</li>
-<li>No other installed container has the switch on, or a bind mount of Zygone's folder at <code>/run/zygone</code>.</li>
 </ul>
 <p>A switch that is on can always be turned off. Turning it on turns <strong>Anland Display</strong> off, and the other way round.</p>
+<p>Any number of containers can have the switch on. Zygone shows one desktop at a time: the first one to connect keeps the screen until it is gone, and a desktop from another container is refused until then. <a href="https://github.com/ravindu644/zygone/blob/main/docs/USAGE.md#how-it-works" rel="noopener noreferrer">How Zygone works</a> has the rule, and its <a href="https://github.com/ravindu644/zygone/blob/main/docs/TROUBLESHOOTING.md#the-screen" rel="noopener noreferrer">troubleshooting</a> the line a refused desktop leaves in the log.</p>
 <p>The container boots even when it cannot have the screen, with a warning:</p>
 <ul>
-<li><strong>No mount for that boot</strong>: Zygone's folder is missing, another running container has the screen, or one of your own bind mounts puts something else at <code>/run/zygone</code>. The setting stays on.</li>
+<li><strong>No mount for that boot</strong>: Zygone's folder is missing, or one of your own bind mounts puts something else at <code>/run/zygone</code>. The setting stays on.</li>
 <li><strong>Zygone's daemon is not running</strong>: the folder is mounted, and the desktop shows once the daemon is up.</li>
 <li><strong>Anland Display is on too</strong>, from the flags or an imported config: neither display starts until one is turned off.</li>
 </ul>
