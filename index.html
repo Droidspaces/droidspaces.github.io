@@ -124,7 +124,8 @@
   <section class="section hero split">
     <div>
       <h1>A homelab that keeps running when the power cuts.</h1>
-      <p class="title-lg">Your old Android phone has a battery, mobile data and a Linux kernel. <strong>Droidspaces</strong> runs full Linux distributions on that kernel as containers, with systemd or OpenRC as PID 1. No emulation, no virtual machine.</p>
+      <p class="title-lg">Your old Android phone has a battery, mobile data and a Linux kernel.</p>
+      <p class="title-lg"><strong>Droidspaces</strong> runs full Linux distributions on that kernel as containers, with systemd or OpenRC as PID 1. No emulation, no virtual machine.</p>
       <div class="actions">
         <a href="/downloads.html" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download</a>
         <a href="/docs/" class="button button-neutral"><span class="icon" aria-hidden="true">menu_book</span>Documentation</a>
@@ -144,7 +145,8 @@
     </div>
     <div>
       <h2>Set it up once. Forget it.</h2>
-      <p class="title-lg">Droidspaces is an alternative to Docker and LXC, built for a phone. Your services run the way they would on a Linux server, and after the first setup nothing needs you.</p>
+      <p class="title-lg">Droidspaces is an alternative to Docker and LXC, built for a phone.</p>
+      <p class="title-lg">Your services run the way they would on a Linux server, and after the first setup nothing needs you.</p>
       <ol class="boot-chain">
         <li><span class="chain-fill" aria-hidden="true"></span><h3>Your phone boots.</h3><p class="body-md">After an update, a reboot or a flat battery.</p></li>
         <li><span class="chain-fill" aria-hidden="true"></span><h3>Droidspaces starts your containers.</h3><p class="body-md">From init.rc or a boot script, before you unlock the phone, while /data is still encrypted.</p></li>
@@ -173,7 +175,7 @@
   <section class="section split split-phone-left">
     <div>
       <h2>It sits on your network like a server.</h2>
-      <p class="title-lg">Each container has its own monitor daemon, detached from the app, so closing or uninstalling the app stops nothing. Inside a container you run services the way you would on a Linux server, including nested containers: Docker, Podman and LXC itself.</p>
+      <p class="title-lg">Each container has its own monitor daemon, so closing or uninstalling the app stops nothing. Inside, services run as on any Linux server, nested Docker, Podman and LXC included.</p>
       <ul class="chip-set" aria-label="Networking, and what runs inside a container">
         <li class="chip">NAT networking</li><li class="chip">Host networking</li><li class="chip">Port forwarding</li><li class="chip">OpenWrt as a gateway</li><li class="chip">Macvlan</li><li class="chip">Docker</li><li class="chip">Podman</li><li class="chip">Flatpak</li><li class="chip">bwrap</li>
       </ul>
@@ -194,7 +196,8 @@
     </div>
     <div>
       <h2>Run it from the app.</h2>
-      <p class="title-lg">Install, start, stop and edit containers, open a terminal inside one, and watch its CPU, memory and addresses. The phone's hardware is one switch each. So is its screen, once the <a href="https://github.com/ravindu644/zygone" rel="noopener noreferrer">Zygone</a> module is installed: a container's desktop comes up on it.</p>
+      <p class="title-lg">Install, start, stop and edit containers, open a terminal inside one, and watch its CPU, memory and addresses. The phone's hardware is one switch each.</p>
+      <p class="title-lg">So is its screen, once the <a href="https://github.com/ravindu644/zygone" rel="noopener noreferrer">Zygone</a> module is installed: a container's desktop comes up on it.</p>
       <ul class="chip-set" aria-label="Hardware the app hands to a container">
         <li class="chip">Turnip on Adreno</li><li class="chip">Zygone</li><li class="chip">Anland</li><li class="chip">USB</li><li class="chip">Sensors</li>
       </ul>
@@ -236,6 +239,7 @@
       <div>
         <h3>Android</h3>
         <ul>
+          <li>Android 8.0 or newer</li>
           <li>Kernel 3.10 or newer</li>
           <li>Root through KernelSU, Magisk or APatch</li>
           <li>A kernel built with the <a href="/docs/kernel-configuration.html">documented configuration</a></li>
