@@ -345,9 +345,6 @@ def docs_index(pages):
             out.append('</ul>')
     return '\n'.join(out)
 
-def fix_img_paths(html):
-    return re.sub(r'Documentation/resources/', r'assets/resources/', html)
-
 def fetch_stars():
     # None on any failure, so the last stamped value stays
     req = urllib.request.Request('https://api.github.com/repos/ravindu644/Droidspaces-OSS')
@@ -533,7 +530,6 @@ if __name__ == '__main__':
         if fname == 'community-supported-devices.md':
             md = device_tables(md)
         body = md_to_html(md)
-        body = fix_img_paths(body)
         slug = fname.replace('.md', '').lower()
         page = make_page(title, body, slug, nav_template, footer_template, pages, fname)
         search_index.append({'title': title, 'url': f'{slug}.html', 'section': section,
