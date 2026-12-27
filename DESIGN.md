@@ -509,9 +509,10 @@ squircle of the same radius reads as a smaller one.
 **The link preview** (`assets/images/og-image.png`, 1200 x 630) is the hero in one picture: the
 headline, three facts, the logo, and two overlapping phones, the Containers screen in front of the
 terminal. It has no decorative shape: green shapes were tried and turned to mud on the dark page. It
-is rendered from `scripts/og-image.html`, which uses the site's own stylesheet, so render it again
-when a token, the font or one of the two screenshots changes. The front phone is placed so that the
-bottom edge falls between two rows, so check that edge after a new capture.
+is the README hero of the main repository, cropped: `scripts/readme-hero/readme_hero.py` there
+renders both, with this site's colours and phone, and writes the preview to
+`output/readme-hero/og-image.png`. Copy that file here and never draw the image on this side. Render
+it again when the palette, the phone frame, the font or one of its two captures changes.
 
 ## Components
 
