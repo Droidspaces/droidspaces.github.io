@@ -29,7 +29,6 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
-  letter-spacing: 0.5px;
   list-style: none;
   cursor: pointer;
 }
@@ -51,7 +50,6 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
   color: var(--md-sys-color-on-surface-variant);
   font-size: 14px;
   line-height: 20px;
-  letter-spacing: 0.1px;
   text-decoration: none;
   transition: background-color var(--motion-effects-fast), color var(--motion-effects-fast);
 }
@@ -68,7 +66,7 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
   height: 48px;
   margin-bottom: 8px;
   padding: 0 12px 0 16px;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface-variant);
@@ -82,7 +80,7 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
 .search-open[hidden] { display: none; }
 .search-open:hover { background: var(--md-sys-color-surface-container-highest); }
 .search-open .icon { font-size: 20px; }
-.search-open kbd { margin-left: auto; padding: 0 8px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-sm); font: 500 12px/20px "IBM Plex Sans", sans-serif; letter-spacing: 0.5px; }
+.search-open kbd { margin-left: auto; padding: 0 8px; border-radius: var(--md-sys-shape-corner-sm); background: var(--md-sys-color-surface-container-highest); font: 500 12px/20px "Google Sans Flex", sans-serif; }
 
 @media (min-width: 840px) {
   .docs-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; }
@@ -120,13 +118,11 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
     min-height: 48px;
     padding: 0 16px;
     border: 0;
-    border-bottom: 1px solid var(--md-sys-color-outline-variant);
     background: var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface-variant);
     font: inherit;
     font-size: 14px;
     line-height: 20px;
-    letter-spacing: 0.25px;
     text-align: left;
     cursor: pointer;
   }
@@ -150,7 +146,7 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
 }
 
 /* on this page. The current section is primary where the browser can tell (scroll-target-group) */
-.toc-title { margin: 0 0 12px; color: var(--md-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+.toc-title { margin: 0 0 12px; color: var(--md-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 500; }
 .toc ul { margin: 0; padding: 0; list-style: none; }
 .toc a {
   display: block;
@@ -159,7 +155,6 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
   color: var(--md-sys-color-on-surface-variant);
   font-size: 14px;
   line-height: 20px;
-  letter-spacing: 0.25px;
   text-decoration: none;
   transition: color var(--motion-effects-fast), border-color var(--motion-effects-fast);
 }
@@ -172,60 +167,61 @@ html { scroll-padding-top: 80px; } /* an anchor lands below the 64px sticky nav,
 
 /* prose: the Markdown output. Sizes from the DESIGN.md type table */
 .docs-content h1 { margin: 0 0 24px; font-size: 32px; line-height: 40px; }
-.docs-content h2 { margin: 48px 0 16px; padding-top: 24px; border-top: 1px solid var(--md-sys-color-outline-variant); font-size: 22px; line-height: 28px; font-weight: 600; }
-.docs-content h3 { margin: 32px 0 12px; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.15px; }
-.docs-content h4 { margin: 24px 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
+.docs-content h2 { margin: 48px 0 16px; padding-top: 24px; font-size: 22px; line-height: 28px; font-weight: 600; }
+.docs-content h3 { margin: 32px 0 12px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.docs-content h4 { margin: 24px 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; }
 .header-anchor { margin-left: 8px; color: var(--md-sys-color-on-surface-variant); text-decoration: none; opacity: 0; transition: opacity var(--motion-effects-fast); }
 :is(h1, h2, h3, h4):hover > .header-anchor, .header-anchor:focus-visible { opacity: 1; }
 .docs-content p, .docs-content ul, .docs-content ol { margin: 0 0 16px; }
 .docs-content ul, .docs-content ol { padding-left: 24px; }
 .docs-content li { margin-bottom: 4px; }
 .docs-content li > p { margin-bottom: 8px; }
-.docs-content img { display: block; max-width: 100%; height: auto; margin: 16px 0; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-lg); }
+.docs-content img { display: block; max-width: 100%; height: auto; margin: 16px 0; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-lg); } /* the edge stays: a screenshot's background is the dark page's own colour */
 /* a row of phone screenshots: the pages mark it up as <p align="center"> with 30% wide images */
 .docs-content p[align="center"] img { display: inline-block; width: 30%; margin: 8px 1%; vertical-align: top; }
-.docs-content hr { margin: 32px 0; border: 0; border-top: 1px solid var(--md-sys-color-outline-variant); }
-.docs-content hr + h2 { padding-top: 0; border-top: 0; } /* the page already drew its own rule */
+.docs-content hr { margin: 32px 0; border: 0; }
+.docs-content hr + h2 { padding-top: 0; } /* the break already left the space */
 .docs-content :not(pre) > code { overflow-wrap: anywhere; } /* a long path wraps instead of widening a phone screen */
 .docs-content .table-wrap { margin: 16px 0; }
 .docs-content td { white-space: normal; }
 .docs-content blockquote, .docs-content details {
   margin: 16px 0;
   padding: 16px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-lg);
-  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-sys-shape-corner-lg-increased);
+  background: var(--md-sys-color-surface-container);
 }
 .docs-content blockquote p:last-child, .callout p:last-child { margin-bottom: 0; }
 .docs-content summary { min-height: 24px; font-weight: 600; cursor: pointer; }
 
-/* callouts: a nested card whose left rule carries the type. Border and tint carry state, fills stay quiet */
+/* callouts: the app's coloured box. The container colour is the meaning, with a sign and the word */
 .callout {
+  --callout-icon: url(/assets/icons/info.svg);
   margin: 16px 0;
   padding: 16px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-left: 4px solid var(--md-sys-color-primary);
-  border-radius: var(--md-sys-shape-corner-lg);
-  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-sys-shape-corner-lg-increased);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
 }
-.callout-title { display: block; margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
-.callout-tip { border-left-color: var(--md-sys-color-secondary); }
-.callout-warning, .callout-caution { border-left-color: var(--md-sys-color-tertiary); }
-.callout-important { border-left-color: var(--md-sys-color-error); }
+.callout-title { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; line-height: 24px; font-weight: 500; }
+.callout-title::before { content: ""; width: 24px; height: 24px; background: currentColor; mask: var(--callout-icon) center / contain no-repeat; }
+.callout-important, .callout-warning { --callout-icon: url(/assets/icons/warning.svg); background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); }
+.callout-caution { --callout-icon: url(/assets/icons/error.svg); background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+.callout :not(pre) > code { background: color-mix(in srgb, transparent, currentColor 12%); }
 
 /* code: a header row with the language and the copy button, so neither sits on top of the first line */
 .docs-content .code-block {
   display: grid;
   grid-template: "lang copy" 40px "code code" auto / 1fr auto;
   margin: 16px 0;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-lg);
-  background: var(--md-sys-color-surface-container-lowest);
+  border-radius: var(--md-sys-shape-corner-lg-increased);
+  background: var(--md-sys-color-surface-container);
   overflow: hidden;
 }
+/* inside another surface it steps up, or it would vanish into it */
+.docs-content :is(blockquote, details, .callout) .code-block { border-radius: var(--md-sys-shape-corner-lg); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
 .code-lang { grid-area: lang; align-self: center; padding-left: 20px; color: var(--md-sys-color-on-surface-variant); font: 500 12px/16px "JetBrains Mono", monospace; }
 .docs-content .copy-btn { grid-area: copy; position: static; width: 40px; height: 40px; }
-.docs-content .code-block pre { grid-area: code; padding: 0 20px 20px; border-radius: 0; }
+.docs-content .code-block pre { grid-area: code; padding: 0 20px 20px; border-radius: 0; background: none; }
 /* Pygments token classes on M3 roles only, so both themes work and no colour leaves tokens.css */
 pre :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf) { color: var(--md-sys-color-on-surface-variant); }
 pre :is(.k, .kd, .kn, .kr, .kt, .kc, .kp, .ow, .nt) { color: var(--md-sys-color-primary); }
@@ -248,19 +244,18 @@ pre .gi { color: var(--md-sys-color-primary); }
   min-width: 0;
   min-height: 72px;
   padding: 12px 24px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-lg);
+  border-radius: var(--md-sys-shape-corner-lg-increased);
+  background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  letter-spacing: 0.1px;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: background-color var(--motion-effects-default);
 }
-.doc-nav a:hover { background: var(--md-sys-color-surface-container); }
-.doc-nav small { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--md-sys-color-on-surface-variant); }
+.doc-nav a:hover { background: var(--md-sys-color-surface-container-highest); }
+.doc-nav small { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--md-sys-color-on-surface-variant); }
 .doc-nav-next { grid-column: 2; text-align: right; }
 @media (max-width: 599px) { .doc-nav { grid-template-columns: 1fr; } .doc-nav-next { grid-column: 1; } }
 
@@ -270,21 +265,21 @@ pre .gi { color: var(--md-sys-color-primary); }
   max-height: 70dvh;
   margin: 96px auto auto;
   padding: 0;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-xl);
-  background: var(--md-sys-color-surface-container);
+  background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);
 }
 .search-dialog::backdrop { background: color-mix(in srgb, transparent, var(--md-sys-color-surface-container-lowest) 38%); }
-.search-form { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.search-form { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; }
 .search-form > .icon { color: var(--md-sys-color-on-surface-variant); }
 .search-input { flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
-.search-results { max-height: calc(70dvh - 66px); margin: 0; padding: 8px; overflow-y: auto; list-style: none; }
+.search-results { max-height: calc(70dvh - 64px); margin: 0; padding: 8px; overflow-y: auto; list-style: none; }
 .search-results:empty { display: none; }
 .search-hit { display: grid; gap: 4px; padding: 12px 16px; border-radius: var(--md-sys-shape-corner-lg); color: var(--md-sys-color-on-surface); text-decoration: none; }
 .search-hit:hover, .search-hit:focus-visible { background: var(--md-sys-color-surface-container-highest); outline: none; }
-.search-hit-title { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
-.search-hit-sub, .search-hit-text, .search-empty { color: var(--md-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; letter-spacing: 0.25px; }
+.search-hit-title { font-size: 14px; line-height: 20px; font-weight: 600; }
+.search-hit-sub, .search-hit-text, .search-empty { color: var(--md-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; }
 .search-empty { padding: 12px 16px; }
 
 /* device filter on the community devices page */
@@ -301,13 +296,13 @@ pre .gi { color: var(--md-sys-color-primary); }
 }
 @media (max-width: 839px) { .device-filter { top: 112px; } } /* below the breadcrumb bar as well */
 .device-filter[hidden] { display: none; }
-.device-filter label { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
+.device-filter label { font-size: 14px; line-height: 20px; font-weight: 600; }
 .device-filter input {
   width: min(100%, 480px);
   height: 48px;
   padding: 0 16px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-lg);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   font: inherit;
@@ -339,13 +334,12 @@ pre .gi { color: var(--md-sys-color-primary); }
   left: 0;
   z-index: 1;
   padding: 12px;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 2px solid var(--md-sys-color-surface);
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
-  letter-spacing: 0.25px;
   white-space: normal;
 }
 .device-table tbody th:has(.device-toggle) { padding: 4px 12px 4px 4px; }
@@ -360,18 +354,17 @@ pre .gi { color: var(--md-sys-color-primary); }
 /* one field a line, the labels in a column as wide as the longest, values at the prose measure */
 .device-details { display: grid; grid-template-columns: max-content minmax(0, 68ch); gap: 8px 24px; margin: 0; }
 .device-details > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
-.device-details dt { color: var(--md-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+.device-details dt { color: var(--md-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 500; }
 .device-details dd { margin: 0; color: var(--md-sys-color-on-surface); overflow-wrap: anywhere; }
 /* the kernel-version headings the source groups its rows under */
 .device-group th {
   padding: 16px 12px 8px;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 2px solid var(--md-sys-color-surface);
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  letter-spacing: 0.1px;
 }
 .device-group th > span { position: sticky; left: 12px; display: inline-block; }
 /* Where the table fits its column, nothing scrolls sideways, and clip (not a scroll container) lets
@@ -391,14 +384,14 @@ pre .gi { color: var(--md-sys-color-primary); }
 }
 @container (max-width: 719px) {
   /* the table scrolls sideways, so the details hold still in the part of it on screen: the column
-     less 2 of border, 12 on the right, and 56 on the left (12 without the button) */
-  .device-details { position: sticky; left: 12px; width: calc(100cqi - 26px); }
-  .device:has(.device-toggle) .device-details { left: 56px; width: calc(100cqi - 70px); }
+     less 12 on the right, and 56 on the left (12 without the button) */
+  .device-details { position: sticky; left: 12px; width: calc(100cqi - 24px); }
+  .device:has(.device-toggle) .device-details { left: 56px; width: calc(100cqi - 68px); }
 }
 @media (max-width: 599px) {
   /* a phone has no room beside the labels: each label sits over its value, from the left edge */
   .device:has(.device-toggle) .device-more > td { padding-left: 12px; }
-  .device:has(.device-toggle) .device-details { left: 12px; width: calc(100cqi - 26px); }
+  .device:has(.device-toggle) .device-details { left: 12px; width: calc(100cqi - 24px); }
   .device-details { grid-template-columns: minmax(0, 1fr); }
   .device-details > div { display: block; }
   .device-details dd { margin-top: 4px; }

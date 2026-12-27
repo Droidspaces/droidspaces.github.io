@@ -1,10 +1,11 @@
 Fonts self-hosted for droidspaces.org. Each file is a subset of the upstream font; nothing else
 was changed. Regenerate from the sources below with fontTools (varLib.instancer, then subset).
 
-IBMPlexSans.woff2
-  Source: @fontsource-variable/ibm-plex-sans 5.3.0, ibm-plex-sans-latin-wght-normal.woff2
-  Kept axis: wght 400 to 700.
-  Licence: SIL Open Font License 1.1 (below, "IBM Plex Sans").
+GoogleSansFlex-Regular.woff2, GoogleSansFlex-Medium.woff2, GoogleSansFlex-SemiBold.woff2
+  Source: the static 400, 500 and 600 cuts the Droidspaces app ships,
+  Android/app/src/main/res/font/google_sans_flex_{regular,medium,semibold}.ttf, version 5.000.
+  Subset with pyftsubset to Latin and its punctuation, default features.
+  Licence: SIL Open Font License 1.1 (below, "Google Sans Flex").
 
 JetBrainsMono.woff2
   Source: @fontsource-variable/jetbrains-mono, jetbrains-mono-latin-wght-normal.woff2
@@ -21,8 +22,8 @@ MaterialSymbolsRounded.woff2
   instance, with layout_closure off, or the letters pull in every icon they can spell.
   Licence: Apache License 2.0 (below).
 
-==== IBM Plex Sans
-Copyright 2019 IBM Corp. All rights reserved. IBMPlexSans-Italic[wdth,wght].ttf: Copyright 2019 IBM Corp. All rights reserved.
+==== Google Sans Flex
+Copyright 2015 Google LLC. All Rights Reserved.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

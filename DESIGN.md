@@ -3,90 +3,92 @@ version: alpha
 name: Droidspaces
 description: The visual language of droidspaces.org. Material 3 Expressive, derived from the Droidspaces Android app, for a static site on GitHub Pages.
 colors:
-  primary: "#a2cde2"
-  on-primary: "#174557"
-  primary-container: "#2d586a"
-  on-primary-container: "#bfe9ff"
-  secondary: "#b4cad6"
-  secondary-container: "#2a3e48"
-  on-secondary-container: "#adc3ce"
-  tertiary: "#d1dcff"
-  tertiary-container: "#becefa"
-  on-tertiary-container: "#354569"
-  error: "#fa746f"
-  surface: "#0b0f11"
-  surface-container-lowest: "#000000"
-  surface-container-low: "#0f1417"
-  surface-container: "#141a1e"
-  surface-container-high: "#1a2124"
-  surface-container-highest: "#1f272b"
-  on-surface: "#dee7ec"
-  on-surface-variant: "#a4acb2"
-  outline: "#6e777c"
-  outline-variant: "#41494e"
-  primary-fixed: "#b5e0f6"
-  primary-fixed-dim: "#a7d2e8"
+  primary: "#92d78d"
+  on-primary: "#00390a"
+  primary-container: "#1a5c21"
+  on-primary-container: "#c8ffc0"
+  secondary: "#c1cc94"
+  secondary-container: "#424b20"
+  on-secondary-container: "#ebf7bc"
+  tertiary: "#9ccee3"
+  tertiary-container: "#1c5163"
+  on-tertiary-container: "#def4ff"
+  warning-container: "#5d4200"
+  on-warning-container: "#ffdf9e"
+  error: "#f2b8b5"
+  error-container: "#8c1d18"
+  on-error-container: "#f9dedc"
+  surface: "#10150d"
+  surface-container-lowest: "#0b1008"
+  surface-container-low: "#181d15"
+  surface-container: "#1c2119"
+  surface-container-high: "#262c23"
+  surface-container-highest: "#31362d"
+  on-surface: "#dfe4d7"
+  on-surface-variant: "#c0c9b7"
+  outline: "#8b9483"
+  outline-variant: "#41493b"
 typography:
   display-lg-emphasized:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 57px
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 64px
     letterSpacing: 0px
   display-md-emphasized:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 45px
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 52px
     letterSpacing: 0px
   headline-lg-emphasized:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 32px
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 40px
     letterSpacing: 0px
   headline-md:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 28px
     fontWeight: 400
     lineHeight: 36px
     letterSpacing: 0px
   title-lg:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 22px
     fontWeight: 400
     lineHeight: 28px
     letterSpacing: 0px
   title-md-emphasized:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 16px
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 24px
-    letterSpacing: 0.15px
+    letterSpacing: 0px
   body-lg:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
-    letterSpacing: 0.5px
+    letterSpacing: 0px
   body-md:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20px
-    letterSpacing: 0.25px
+    letterSpacing: 0px
   label-lg-emphasized:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 14px
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 20px
-    letterSpacing: 0.1px
+    letterSpacing: 0px
   label-md:
-    fontFamily: IBM Plex Sans
+    fontFamily: Google Sans Flex
     fontSize: 12px
     fontWeight: 500
     lineHeight: 16px
-    letterSpacing: 0.5px
+    letterSpacing: 0px
   code:
     fontFamily: JetBrains Mono
     fontSize: 14px
@@ -128,9 +130,9 @@ components:
     rounded: "{rounded.xl}"
     height: 56px
     padding: 0 24px
-  button-outlined:
-    backgroundColor: transparent
-    textColor: "{colors.on-surface-variant}"
+  button-neutral:
+    backgroundColor: "{colors.surface-container-highest}"
+    textColor: "{colors.on-surface}"
     typography: "{typography.label-lg-emphasized}"
     rounded: "{rounded.xl}"
     height: 56px
@@ -138,7 +140,7 @@ components:
   card:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.lg-increased}"
     padding: 24px
   card-nested:
     backgroundColor: "{colors.surface-container-high}"
@@ -146,20 +148,35 @@ components:
     rounded: "{rounded.lg}"
     padding: 16px
   chip:
-    backgroundColor: "{colors.surface-container-high}"
+    backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
     typography: "{typography.label-lg-emphasized}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: 40px
     padding: 0 20px
   code-block:
-    backgroundColor: "{colors.surface-container-lowest}"
+    backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
     typography: "{typography.code}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.lg-increased}"
     padding: 20px
+  callout-info:
+    backgroundColor: "{colors.tertiary-container}"
+    textColor: "{colors.on-tertiary-container}"
+    rounded: "{rounded.lg-increased}"
+    padding: 16px
+  callout-warning:
+    backgroundColor: "{colors.warning-container}"
+    textColor: "{colors.on-warning-container}"
+    rounded: "{rounded.lg-increased}"
+    padding: 16px
+  callout-error:
+    backgroundColor: "{colors.error-container}"
+    textColor: "{colors.on-error-container}"
+    rounded: "{rounded.lg-increased}"
+    padding: 16px
   phone-frame:
-    backgroundColor: "#363940"
+    backgroundColor: "#353b31"
     rounded: "{rounded.xxl}"
     padding: 1.75%
 ---
@@ -169,14 +186,14 @@ components:
 The visual language of droidspaces.org. It is derived from the Droidspaces Android app, whose own
 [DESIGN.md](https://github.com/ravindu644/Droidspaces-OSS/blob/main/DESIGN.md) was read out of
 `Android/app/src/main/java/com/droidspaces/app/`. The website is the app's design language taken
-outdoors: same palette family, same flat surfaces, same restraint, plus the shapes and springs of
+outdoors: same palette, same flat surfaces without outlines, same typeface, same restraint, plus the shapes and springs of
 Material 3 Expressive that a marketing page has room for and a container manager does not.
 
-Every number in this file has a source. Colour roles were generated from the app's dark primary
-(`#7DC4E4`, Catppuccin Sky, `ui/theme/Color.kt`) with Google's `material-color-utilities` 0.4.0
-on the 2025 colour spec. Radii, spacing, type sizes and the button press morph come from the token
-files Google ships in `@material/web` 2.5.0 (`labs/gb/styles/`). Spring values come from the
-Compose Material 3 `ExpressiveMotionTokens.kt`. Nothing here was picked by eye.
+Every number in this file has a source. Colour roles are the app's Forest palette, copied from
+`ThemePalette.FOREST` in `ui/theme/Color.kt`. Radii, spacing, type sizes and the button press morph
+come from the token files Google ships in `@material/web` 2.5.0 (`labs/gb/styles/`), and which
+radius goes where comes from the app. Spring values come from the Compose Material 3
+`ExpressiveMotionTokens.kt`. Nothing here was picked by eye.
 
 The front matter is the normative part. The prose says when each value applies.
 
@@ -201,9 +218,9 @@ Numbers on the page (release, stars, contributors) are stamped by the build from
 GitHub API, never typed.
 
 The site has to feel like the Android app. Someone who installs the app after reading the site
-should recognise it. That decides most of what follows: the same slate-blue palette, surfaces
-that step up in tone rather than float on shadows, borders that carry state, and a companion app
-that is flat by decision (55 sites set `tonalElevation = 0.dp`, zero card elevations in the tree).
+should recognise it. That decides most of what follows: the same Forest greens, surfaces that step
+up in tone rather than float on shadows, no outline around anything, the same typeface, and state
+said with an icon and a word.
 
 Where the site differs from the app is where Material 3 Expressive gives it permission to. A
 marketing page can afford one large shape, one spring, one moment of motion per section. The app
@@ -220,87 +237,97 @@ and it follows `prefers-color-scheme` unless the visitor overrides it with the t
 ## Colors
 
 Roles come from Material 3. The site uses the `--md-sys-color-*` custom property names exactly,
-so the token file can be regenerated from the source colour without touching a stylesheet. The
-only file that may contain a hex literal is `assets/css/tokens.css`.
+so the palette can be replaced without touching a stylesheet. The only file that may contain a hex
+literal is `assets/css/tokens.css`.
 
-The source colour is `#7DC4E4`, the app's dark primary. The scheme is `SchemeTonalSpot` on the
-2025 spec, contrast level 0. Regenerate with the script in `scripts/tokens.mjs`, never by hand.
+The palette is the app's **Forest**, light and dark: leaf green, with olive and the blue of a
+stream. The app carries the whole scheme, so `scripts/tokens.mjs` holds the same values and nothing
+is generated from a seed. The warning pair is the app's own amber, which Material has no role for,
+and the error roles are Material's baseline, which the app uses as they come. To change a colour,
+change it in the script and run it, never in `tokens.css`.
 
 ### Dark (default)
 
 | Role | Value | Where it goes |
 | --- | --- | --- |
-| `primary` | `#a2cde2` | Filled buttons, the one accent per section, focus rings, active nav item |
-| `on-primary` | `#174557` | Text and icons on `primary` |
-| `primary-container` | `#2d586a` | Tinted surfaces that mean "running" or "active" |
-| `on-primary-container` | `#bfe9ff` | Text on `primary-container` |
-| `secondary` | `#b4cad6` | Restart, secondary actions, quiet emphasis |
-| `secondary-container` | `#2a3e48` | Tonal buttons, selected chips |
-| `tertiary` | `#d1dcff` | In-progress, downloading, the second decorative shape on a page |
-| `tertiary-container` | `#becefa` | Decorative shapes only, never a button |
-| `error` | `#fa746f` | Stop, failed, destructive. Nothing else. |
-| `surface` | `#0b0f11` | Page background |
-| `surface-container-lowest` | `#000000` | Code blocks and terminal panes |
-| `surface-container-low` | `#0f1417` | Footer, the docs sidebar |
-| `surface-container` | `#141a1e` | Cards sitting on the page |
-| `surface-container-high` | `#1a2124` | Cards nested in cards, chips, table header row |
-| `surface-container-highest` | `#1f272b` | Hover state of a `surface-container` card |
-| `on-surface` | `#dee7ec` | Body text, headings |
-| `on-surface-variant` | `#a4acb2` | Supporting text, metadata, captions |
-| `outline` | `#6e777c` | Generated but unused. Outlined buttons take `outline-variant` so one border colour serves the site |
-| `outline-variant` | `#41494e` | Card borders, dividers, table rules |
-| `primary-fixed` | `#b5e0f6` | The phone mockups' accent. A fixed role barely moves between themes, so screenshots captured in dark mode still match in light mode |
+| `primary` | `#92d78d` | Filled buttons, the one accent per section, focus rings, active nav item |
+| `on-primary` | `#00390a` | Text and icons on `primary` |
+| `primary-container` | `#1a5c21` | The tint of the Droidspaces column in the comparison |
+| `on-primary-container` | `#c8ffc0` | Text on `primary-container`, numbers in code |
+| `secondary` | `#c1cc94` | Names in code, quiet emphasis |
+| `secondary-container` | `#424b20` | Tonal buttons, selected chips, the active page in a drawer, decorative shapes |
+| `tertiary` | `#9ccee3` | Strings in code |
+| `tertiary-container` | `#1c5163` | Callouts that are good to know. Never a button, never a shape |
+| `warning-container` | `#5d4200` | Callouts about a risk or a limit |
+| `error` | `#f2b8b5` | Failed, destructive. Nothing else. |
+| `error-container` | `#8c1d18` | Callouts about danger |
+| `surface` | `#10150d` | Page background |
+| `surface-container-lowest` | `#0b1008` | The scrim behind a drawer or a dialog |
+| `surface-container-low` | `#181d15` | Footer, drawers |
+| `surface-container` | `#1c2119` | Whatever sits on the page: cards, chips, tables, code blocks, quotes, the search bars |
+| `surface-container-high` | `#262c23` | Table header row, the search dialog, a card nested in a card |
+| `surface-container-highest` | `#31362d` | Neutral buttons, inline code, a code block inside a quote or a callout, hover |
+| `on-surface` | `#dfe4d7` | Body text, headings |
+| `on-surface-variant` | `#c0c9b7` | Supporting text, metadata, captions |
+| `outline` | `#8b9483` | The scrollbar under the pointer |
+| `outline-variant` | `#41493b` | The boot chain, the "On this page" line, the edge of a docs screenshot, scrollbars. Not cards, not chips, not tables |
 
 ### Light
 
 | Role | Value |
 | --- | --- |
-| `primary` | `#28667e` |
-| `on-primary` | `#f3faff` |
-| `primary-container` | `#a8e2fe` |
-| `on-primary-container` | `#0c536a` |
-| `surface` | `#f7fafc` |
+| `primary` | `#2b6b2e` |
+| `on-primary` | `#ffffff` |
+| `primary-container` | `#97dd92` |
+| `on-primary-container` | `#002204` |
+| `surface` | `#ecefe5` |
 | `surface-container-lowest` | `#ffffff` |
-| `surface-container-low` | `#eff4f8` |
-| `surface-container` | `#e9eff3` |
-| `surface-container-high` | `#e2e9ee` |
-| `surface-container-highest` | `#dbe4e9` |
-| `on-surface` | `#2b3438` |
-| `on-surface-variant` | `#586065` |
-| `outline-variant` | `#abb3b9` |
+| `surface-container-low` | `#f2f5ea` |
+| `surface-container` | `#ffffff` |
+| `surface-container-high` | `#e7e9df` |
+| `surface-container-highest` | `#e1e4da` |
+| `on-surface` | `#191d17` |
+| `on-surface-variant` | `#42493e` |
+| `outline-variant` | `#c2c9ba` |
 
-The full light set, including secondary, tertiary and error, lives in `tokens.css` and is
-generated by the same script. It is not repeated here because nobody should be copying it by hand.
+Light has white rows on a tinted page, as the app and Android's own Settings do. Material has it the
+other way round, so the script moves two roles exactly as the app's `withLightRows()` does:
+`surface` takes the scheme's `surfaceContainer`, and `surface-container` takes its
+`surfaceContainerLowest`.
+
+The full light set, including secondary, tertiary, warning and error, lives in `tokens.css` and
+comes out of the same script.
 
 ### How colour is used
 
-**Borders and tint carry state. Fills stay quiet.** This is the app's rule and it is the site's.
-A "running" container in a screenshot caption is not a green box. It is a normal card with an
-accent border. The site never fills a card with `primary`.
+**Tone separates, and nothing has an outline.** This is the app's rule and it is the site's. A card
+is a step in tone from the page. The site never fills a card with `primary`.
+
+**State is an icon and a word.** Never a dot, a pill or a coloured edge. A callout says "Warning"
+beside its sign and takes the container colour of its meaning.
 
 **One accent per section.** Each section of a page gets one thing in `primary`: a button, or an
 active tab, or a highlighted table cell. If a section has two things in `primary`, one of them is
-wrong. Decorative shapes use `tertiary-container` or `secondary-container`, never `primary`, so
+wrong. Decorative shapes use `secondary-container`, never `primary`, so
 the eye still finds the button first.
 
-**Terminals are black.** Code blocks and terminal panes sit on `surface-container-lowest`, which
-is `#000000` in dark mode. This is the one place the site goes fully black, and it matches the
-app's terminal, which does not follow the app theme either.
+**Code sits on a row.** Code blocks take `surface-container`, the step every row and log of the app
+takes, so they follow the theme as the app's terminal does. Inside a quote, a details block or a
+callout they step to `surface-container-highest`.
 
 **Text alpha.** Secondary text is `on-surface-variant` at full opacity, not `on-surface` at 70%.
 The M3 role already encodes the reduced contrast, and stacking alpha on it fails WCAG on
-`surface-container-high`. Disabled text is `on-surface` at 38%, disabled fills at 12%, both from
+`surface-container-highest`. Disabled text is `on-surface` at 38%, disabled fills at 12%, both from
 the M3 state spec.
 
 ## Typography
 
 One family for interface text, one for machine output. Nothing else.
 
-**IBM Plex Sans** for everything a person wrote. It is the face of the project's own artwork,
-it is released under the SIL Open Font License, and its plain, even strokes read as a technical
-document rather than a consumer app. Self-host it from Fontsource as a single latin-subset
-variable WOFF2 carrying the weight axis. Never load it from Google Fonts at runtime, because the
-site should render with no third-party request.
+**Google Sans Flex** for everything a person wrote. It is the app's typeface, and it is released
+under the SIL Open Font License. The site ships the app's own three static weights, 400, 500 and
+600, as Latin-subset WOFF2 files. There is no 700, and nothing asks for one. Never load it from
+Google Fonts at runtime, because the site should render with no third-party request.
 
 **JetBrains Mono** for everything the machine wrote: commands, output, paths, unit names, kernel
 version strings. This matches the app, where machine output is JetBrains Mono from
@@ -308,27 +335,29 @@ version strings. This matches the app, where machine output is JetBrains Mono fr
 
 The scale is the Material 3 type scale. The 2021 sizes are unchanged in Expressive; what changed
 is the addition of *emphasized* styles, which take the same size and line height and bump the
-weight. Here that step is 400 to 700 for display and headline styles and 400 to 600 for titles
-and labels. Body copy stays at 400. The contrast between heavy headings and light body text is
-the whole expressive signature, so nothing else is bold. The one exception is the product name
-in the hero's sentence, set in `<strong>` so the eye finds what the sentence is about.
+weight. Here that step is 400 to 600 for display and headline styles and 400 to 500 for titles and
+labels, the weights the app gives them. Body copy stays at 400. The headings inside a docs article
+are 600, because its h3 is the size of the body copy around it. The one other exception is the
+product name in the hero's sentence, set in `<strong>` so the eye finds what the sentence is about.
+
+Tracking is 0 everywhere, as in the app. Material's positive tracking is tuned for Roboto.
 
 | Element | Style | Notes |
 | --- | --- | --- |
-| Hero headline | `display-lg-emphasized` | 57/64, weight 700. Drops to `display-md-emphasized` under 600px |
+| Hero headline | `display-lg-emphasized` | 57/64, weight 600. Drops to `display-md-emphasized` under 600px |
 | Hero headline, 840 to 1199 | `display-md-emphasized` | The 5/12 column is too narrow for 57px there |
-| Section headline | `headline-lg-emphasized` | 32/40, weight 700. A claim of three to six words |
-| Card title | `title-md-emphasized` | 16/24, weight 600 |
+| Section headline | `headline-lg-emphasized` | 32/40, weight 600. A claim of three to six words |
+| Card title | `title-md-emphasized` | 16/24, weight 500 |
 | Section intro paragraph | `title-lg` | 22/28, weight 400, `on-surface-variant` |
 | Body copy | `body-lg` | 16/24 |
 | Supporting text, captions | `body-md` | 14/20, `on-surface-variant` |
-| Button and chip label | `label-lg-emphasized` | 14/20, weight 600 |
+| Button and chip label | `label-lg-emphasized` | 14/20, weight 500 |
 | Table header, metadata | `label-md` | 12/16, weight 500 |
 | Code, terminal, commands | `code` | JetBrains Mono 14/22 |
 
 Line length is capped at 68 characters for body
 copy (`max-width: 68ch`), which is where a 16px sans stays comfortable. Headlines do not track
-tighter than 0; letter-spacing of −2px on a display headline is a web-template habit, not a
+tighter than 0 either; letter-spacing of −2px on a display headline is a web-template habit, not a
 Material one.
 
 Every section opens the same way: a short claim as the headline, one `title-lg` sentence under it,
@@ -393,21 +422,21 @@ scroll-spy script. Code is highlighted at build time by Pygments, and its token 
 roles only (keyword `primary`, string `tertiary`, name `secondary`, comment and punctuation
 `on-surface-variant`, number `on-primary-container`, deletion `error`), so both themes work. A code
 block has a 40px header row holding the language and the copy button, so neither covers the first
-line. Search is a native `<dialog>` on `surface-container` at radius 28, opened from the sidebar,
+line. Search is a native `<dialog>` on `surface-container-high` at radius 28, opened from the sidebar,
 Ctrl K or `/`.
 
 ## Elevation & Depth
 
 There are no shadows on this site, with one exception.
 
-Depth is tonal. A card on the page is `surface-container`. A card inside it is
-`surface-container-high`. Hovering a card steps it to `surface-container-highest`. That is the
-whole elevation system, and it is the app's: depth is expressed by stepping the surface colour up
-one level and drawing a 1px border.
+Depth is tonal. Whatever sits on the page is `surface-container`. What is inside that is
+`surface-container-high` or `surface-container-highest`. Hovering a card steps it to
+`surface-container-highest`. That is the whole elevation system, and it is the app's.
 
-Every card and every nested surface has a 1px border in `outline-variant`. On the app the alpha
-of that border drifted across 40 sites; on the site it is one value, full opacity, because
-`outline-variant` in M3 is already the low-contrast outline.
+Nothing has an outline: no card, no chip, no button, no table, no code block, no field. Three 1px
+`outline-variant` lines stay. The boot chain and the "On this page" list are drawn with one, because
+the line is the thing itself, and a screenshot in the docs keeps an edge, because its background is
+the same colour as the page.
 
 The exception is the phone mockup. It carries `0 40px 90px rgba(0,0,0,.55)` (`--shadow-phone`), because it is a
 photograph of an object, not a surface of the page, and an object sitting on a page has a shadow.
@@ -426,13 +455,14 @@ ones Expressive added: **4, 8, 12, 16, 20, 28, 32, 48, full.**
 
 | Element | Radius |
 | --- | --- |
-| Card on the page | 28 (`xl`) |
-| Card nested in a card, code block | 16 (`lg`) |
-| Chip, badge | full |
+| Card, table, code block, callout, quote | 20 (`lg-increased`), the app's group |
+| Card nested in a card, code inside a quote or a callout, docs screenshot | 16 (`lg`) |
+| Search dialog | 28 (`xl`) |
+| Chip | 8 (`sm`) |
 | Button at rest | 28 (`xl`), which is a pill at 56px tall |
 | Button pressed | 12 (`md`) |
 | Button, selected or toggled | 16 (`lg`) |
-| Text input | 16 |
+| Search bar, device filter | full |
 | Phone frame outer | 7.8% of the frame width |
 | Phone screen | 6.2% of the frame width |
 | Decorative shapes | see below |
@@ -446,28 +476,42 @@ overshoot in the bezier is the point. Do not replace it with `ease-out`.
 
 **Decorative shapes are the one expressive flourish per page.** Material 3 Expressive ships 35
 named shapes. The site uses five: `cookie-12`, `cookie-9`, `clover-4`, `sunny` and `pill`. Each appears at
-most twice on a page, as a `mask-image` over a flat `tertiary-container` or `secondary-container`
-fill, sitting behind a phone mockup. Every single-phone stage on the home page has one, each shape
+most twice on a page, as a `mask-image` over a flat `secondary-container`
+fill, the olive green, sitting behind a phone mockup. Every single-phone stage on the home page has
+one, each shape
 used once; the carousel has none, because three overlapping phones leave only slivers of it,
-which read as a rendering fault, `tertiary-container` and `secondary-container` alternating. They are large (400 to 1000px), slow to move (see
+which read as a rendering fault. They are large (400 to 1000px), slow to move (see
 Motion), and never carry text or icons. They are never `primary`. The SVG masks live in
 `assets/shapes/` and come from Beer CSS 5 (MIT), which traced them from Google's Figma kit.
 
 The phone frame is its own shape and it is fixed: bezel at 1.75% of the frame width, outer radius
 7.8%, screen radius 6.2%, a centred punch-hole camera at 5.2% of the screen width, near
-black (`#0a0f12`, `--phone-camera`), with nothing drawn inside it. Frame colour `#363940` (`--phone-frame`), the app's Fedora
-dark `surfaceBright`, so the bezel stands apart from both the dark screenshots and the dark page. The screenshots stop at
-the app's title bar, so the mockup draws a status bar (time, camera, signal icons) and a gesture
-bar around them in the app's own surface colours (`--phone-app-surface`, `--phone-app-bar`,
-`--phone-app-on-surface`; the terminal's phone takes `--phone-term-surface` and `--phone-term-bar`, because its
-title bar and extra keys row are lighter). This is a Galaxy S25 Ultra
+black (`#0b1008`, `--phone-camera`), with nothing drawn inside it. Frame colour `#353b31`
+(`--phone-frame`), the app's Forest dark `surfaceBright`, so the bezel stands apart from both the
+dark screenshots and the dark page. The screenshots stop at the app's title bar, so the mockup draws
+a status bar (time, camera, signal icons) and a gesture bar around them in the app's own Forest dark
+colours: `--phone-app-surface` is the screen, `--phone-app-on-surface` its text, and
+`--phone-app-bar` the navigation bar, for the three screens that end in one (`data-bar`). They are
+the same in light mode, because the screenshots are.
+
+A screenshot is a capture with the phone's own status bar and gesture bar cropped off, scaled to 720
+wide. A Galaxy A16 capture is 1080 x 2340, its bars are 96px and 34px, and it comes out at 720 x 1473.
+The Containers screen is from a Galaxy S10, 1080 x 2280 with bars of 104px and 34px, so it is
+720 x 1428 and its phone is a little shorter. The mockup takes its height from the `width` and
+`height` of the `img`, so those say the file's real size. This is a Galaxy S25 Ultra
 silhouette, thin and square, and it is the same on every page at every size. Screenshots inside
 it are `object-fit: cover; object-position: top`.
 
-Where Chromium supports it, cards, chips and code blocks take `corner-shape: squircle` inside an `@supports`
-block, which is the true Material shape. Browsers without it get the round corner. Nothing
-depends on the difference. Buttons stay round: their radius animates on press, and an animating
-squircle renders with rough edges.
+The phone takes `corner-shape: squircle` inside an `@supports` block where Chromium has it. Browsers
+without it get the round corner. Nothing else does: the app's corners are plain round ones, and a
+squircle of the same radius reads as a smaller one.
+
+**The link preview** (`assets/images/og-image.png`, 1200 x 630) is the hero in one picture: the
+headline, three facts, the logo, and two overlapping phones, the Containers screen in front of the
+terminal. It has no decorative shape: green shapes were tried and turned to mud on the dark page. It
+is rendered from `scripts/og-image.html`, which uses the site's own stylesheet, so render it again
+when a token, the font or one of the two screenshots changes. The front phone is placed so that the
+bottom edge falls between two rows, so check that edge after a new capture.
 
 ## Components
 
@@ -483,9 +527,9 @@ Height 56px (M3 `md` size). Three variants and no more:
 | --- | --- | --- | --- |
 | Filled | `primary` | `on-primary` | none |
 | Tonal | `secondary-container` | `on-secondary-container` | none |
-| Outlined | transparent | `on-surface-variant` | 1px `outline-variant` |
+| Neutral | `surface-container-highest` | `on-surface` | none |
 
-A section has one filled button. "Download" is filled. "Read the docs" beside it is outlined.
+A section has one filled button. "Download" is filled. "Documentation" beside it is neutral.
 Two filled buttons next to each other is the tell of a template.
 
 Labels are `label-lg-emphasized`, one line, sentence case. "Download the APK", not "DOWNLOAD
@@ -502,8 +546,7 @@ the label.
 
 ### Chips
 
-Height 40px, full radius, `surface-container-high` fill, 1px `outline-variant` border,
-`label-lg-emphasized`. Used for lists of facts: init systems, supported architectures, what a
+Height 40px, radius 8, `surface-container` fill, no border, `label-lg-emphasized`. Used for lists of facts: init systems, supported architectures, what a
 container can run, the hardware the app hands over. Every chip names something documented in the
 main repository's README or `Documentation/Features.md`; a chip that could describe any product
 ("Docker inside", "Fast") is not a fact. A selected chip, and any chip under the pointer, takes `secondary-container` with
@@ -512,18 +555,26 @@ scroll horizontally.
 
 ### Cards
 
-`surface-container`, radius 28, 1px `outline-variant`, padding 24. Title in `title-md-emphasized`,
+`surface-container`, radius 20, no border, padding 24. Title in `title-md-emphasized`,
 body in `body-md`. A card never contains a button unless the card is the download card. Hover
 steps the surface to `surface-container-highest` over the effects spring, with no transform, no
 lift, no shadow.
 
 ### Code blocks and terminal panes
 
-`surface-container-lowest`, radius 16, padding 20, JetBrains Mono. A copy button sits top-right
+`surface-container`, radius 20, padding 20, JetBrains Mono. A copy button sits top-right
 as an icon button. Where a terminal transcript appears it is a real `<pre>`, not an image, with
 prompt in `primary`, output in `on-surface`, and the cursor block static. It does not type itself
 out. The hero has no terminal pane: the phone screenshot already shows the runtime working, and a
 boot transcript beside it repeated the next section.
+
+### Callouts
+
+The app's coloured box, for what a docs reader must not miss: radius 20, padding 16, no border, a
+24px icon and the word on the first line, the text under both from edge to edge. The colour is the
+meaning, as in the app. A note or a tip is `tertiary-container` with `info`. Important and warning
+are `warning-container` with `warning`. Caution is `error-container` with `error`. Text and icon take
+the container's `on` role. The icons are Material's, in `assets/icons/`, used as masks.
 
 ### Navigation
 
@@ -572,8 +623,8 @@ numbered feature list. It fills with scroll (see Motion).
 
 ### Tables
 
-The comparison table is `surface-container` with a `surface-container-high` header row, 1px
-`outline-variant` rules, `label-md` headers, `body-md` cells. The Droidspaces column is tinted
+The comparison table is `surface-container` with a `surface-container-high` header row, `label-md` headers, `body-md` cells. Rows are separated the way the app separates them, by a 2px gap that
+shows the page through. The Droidspaces column is tinted
 `primary-container` at 20%, which is the only fill of `primary` on the page and is why the
 comparison section has no filled button.
 
@@ -629,8 +680,8 @@ button does.
    group arrives, the side phones fan out from behind the front one, on the same timed trigger as
    arrival.
 4. **Shape turn.** Decorative shapes turn once every 120 seconds, linear, forever, the way the
-   M3 Expressive loading indicator they come from turns. `secondary-container` shapes turn the
-   other way, so neighbours never look like one pattern. The turn runs on a timer, not on scroll,
+   M3 Expressive loading indicator they come from turns. Every second shape (`shape-reverse`)
+   turns the other way, so neighbours never look like one pattern. The turn runs on a timer, not on scroll,
    so the page keeps moving while the visitor reads. A shape arrives by fading in from 90% scale
    rather than by translating, because its translate is what centres it.
 5. **Boot chain fill.** As the boot chain moves up the screen, each ring turns `primary` in order
@@ -658,7 +709,8 @@ seen on a hundred landing pages this year.
 ## Do's and Don'ts
 
 Do use `primary` on exactly one element per section.
-Do give every card a 1px `outline-variant` border and no shadow.
+Do separate a card from the page by its tone, with no border and no shadow.
+Do give a state its icon and its word.
 Do let the phone mockups carry the page. They are real screenshots of a real app.
 Do write headlines as one plain sentence in one colour.
 Do keep body copy at `body-lg` and under 68 characters a line.
@@ -687,12 +739,11 @@ Looked at, deliberately left alone. Do not re-open these without a reason the or
 - **The phone mockup has a shadow.** It is the only shadow on the site. It is an object, not a
   surface, and the same silhouette is used in the LinkedIn and README artwork, so the two must
   match.
-- **Terminal panes go to `#000000` in dark mode** rather than a tonal surface. The app's terminal
-  does the same, and a slate terminal reads as a disabled one.
-- **`primary-fixed` is used for accents inside the phone screenshots' frames**, so the mockups look
-  the same in light mode. A screenshot captured in dark mode cannot change with the theme, and a
-  fixed role is what M3 provides for that case.
+- **The phones stay dark in light mode.** Every capture was taken in the dark theme, and a phone
+  whose frame changed around a picture that cannot would come apart.
+- **Buttons morph when pressed.** The app's do not. The site keeps it, because it is one of the few
+  motions a visitor causes, and the site is the app with the volume up one notch.
 - **The docs pages keep their generated structure** from `.github/scripts/build-docs.py` and only
   restyle it. The Markdown source is in the main repository, and the site must not fork it.
-- **Light mode was generated, not designed.** It is the same source colour through the same
-  scheme. If a light-mode surface looks wrong, fix the generator input, not the CSS.
+- **Light mode is the app's light Forest, not a second design.** If a light surface looks wrong, look
+  at the app first, then at the script, not at the CSS.

@@ -1,0 +1,9 @@
+Callout icons, from Google's Material Icons (google/material-design-icons, outlined style), the set
+the Droidspaces app uses, as SVG paths with no other change. Used as CSS masks, so the fill colour
+comes from tokens.css.
+
+  info.svg     info
+  warning.svg  warning_amber
+  error.svg    error_outline
+
+Licensed under the Apache License, Version 2.0. The full text is in assets/fonts/LICENSE.

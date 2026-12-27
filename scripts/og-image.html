@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- The link preview, assets/images/og-image.png. Render from the repository root: python3 -m http.server 8000 --bind 127.0.0.1 & chromium-browser --headless --hide-scrollbars --virtual-time-budget=3000 --window-size=1200,630 --screenshot=assets/images/og-image.png http://127.0.0.1:8000/scripts/og-image.html; kill $! -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Link preview</title>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+/* Colours, type, chips and the phones come from site.css. Only positions and sizes are set here:
+   the picture is shown at a third of its size in a chat, so the text is larger than on the site */
+body { position: relative; isolation: isolate; width: 1200px; height: 630px; overflow: hidden; }
+.copy { position: absolute; left: 75px; top: 72px; width: 560px; }
+h1 { font-size: 70px; line-height: 73px; text-wrap: nowrap; }
+.sub { margin: 28px 0 0; width: 500px; font-size: 25px; line-height: 31px; color: var(--md-sys-color-on-surface-variant); text-wrap: wrap; }
+.chip-set { width: 420px; margin-top: 32px; gap: 10px; }
+.chip { height: 46px; font-size: 19px; }
+.chip:first-child { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.brand { position: absolute; left: 75px; bottom: 22px; display: flex; align-items: center; gap: 13px; font-size: 27px; line-height: 32px; font-weight: 600; }
+.brand svg { width: 35px; color: var(--md-sys-color-primary); }
+.brand span { margin-left: 7px; font-size: 21px; font-weight: 400; color: var(--md-sys-color-on-surface-variant); }
+.phone { position: absolute; }
+.phone-behind { left: 652px; top: 92px; width: 304px; }
+/* z-index, or the camera of the phone behind is painted on this one's frame. top puts the image's
+   bottom edge between two rows of the screenshot */
+.phone-front { left: 810px; top: 56px; width: 350px; z-index: 1; }
+</style>
+</head>
+<body>
+<div class="copy">
+  <h1>Real Linux<br>on Android,<br>systemd and all.</h1>
+  <p class="sub">Droidspaces runs full Linux distributions directly on your phone's own kernel. No emulation, no virtual machine.</p>
+  <ul class="chip-set"><li class="chip">systemd and OpenRC</li><li class="chip">Runs Docker</li><li class="chip">One binary, about 450 KB</li></ul>
+</div>
+<div class="brand"><svg viewBox="8.25 10.35 31.5 27.3" fill="currentColor" aria-hidden="true"><path d="M36.85 30.16H11.15c-0.82 0-1.48 0.68-1.48 1.52v3.05c0 0.84 0.66 1.52 1.48 1.52h25.69c0.82 0 1.48-0.68 1.48-1.52v-3.05c0-0.84-0.66-1.52-1.48-1.52ZM12.58 34.97c-0.95 0-1.73-0.79-1.73-1.77s0.77-1.77 1.73-1.77 1.73 0.79 1.73 1.77-0.77 1.77-1.73 1.77Z"/><path d="M36.85 21.00H11.15c-0.82 0-1.48 0.68-1.48 1.52v3.05c0 0.84 0.66 1.52 1.48 1.52h25.69c0.82 0 1.48-0.68 1.48-1.52v-3.05c0-0.84-0.66-1.52-1.48-1.52ZM12.58 25.82c-0.95 0-1.73-0.79-1.73-1.77s0.77-1.77 1.73-1.77 1.73 0.79 1.73 1.77-0.77 1.77-1.73 1.77Z"/><path d="M36.84 11.74H11.15c-0.82 0-1.48 0.68-1.48 1.52v3.05c0 0.84 0.66 1.52 1.48 1.52h25.69c0.82 0 1.48-0.68 1.48-1.52v-3.05c0-0.84-0.66-1.52-1.48-1.52ZM12.58 16.57c-0.95 0-1.73-0.79-1.73-1.77s0.77-1.77 1.73-1.77 1.73 0.79 1.73 1.77-0.77 1.77-1.73 1.77Z"/></svg>Droidspaces<span>droidspaces.org</span></div>
+<div class="phone phone-behind"><div class="phone-screen"><div class="phone-display"><img src="/assets/screenshots/terminal.webp" width="720" height="1473" alt=""></div></div></div>
+<div class="phone phone-front"><div class="phone-screen"><div class="phone-display" data-bar><img src="/assets/screenshots/containers.webp" width="720" height="1428" alt=""></div></div></div>
+</body>
+</html>

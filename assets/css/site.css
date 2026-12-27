@@ -2,9 +2,21 @@
 @import url("tokens.css?v=3f8e449ab1");
 
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("../fonts/IBMPlexSans.woff2?v=ad7968b62a") format("woff2");
-  font-weight: 400 700;
+  font-family: "Google Sans Flex";
+  src: url("../fonts/GoogleSansFlex-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("../fonts/GoogleSansFlex-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("../fonts/GoogleSansFlex-SemiBold.woff2") format("woff2");
+  font-weight: 600;
   font-display: swap;
 }
 @font-face {
@@ -29,8 +41,7 @@ body {
   margin: 0;
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
-  font: 400 16px/24px "IBM Plex Sans", sans-serif;
-  letter-spacing: 0.5px;
+  font: 400 16px/24px "Google Sans Flex", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--md-sys-color-primary); }
@@ -52,16 +63,16 @@ p { max-width: 68ch; }
   * { scrollbar-width: thin; scrollbar-color: var(--md-sys-color-outline-variant) transparent; }
 }
 
-/* type scale: M3 sizes; emphasis is one weight step up, body stays at 400 (DESIGN.md Typography) */
-h1, h2, h3, h4 { margin: 0; letter-spacing: 0; }
-h1, .display-lg { font-size: 57px; line-height: 64px; font-weight: 700; }
-h2, .headline-lg { font-size: 32px; line-height: 40px; font-weight: 700; }
-h3, .title-md { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.15px; }
+/* type scale: M3 sizes, the app's weights: headlines 600, titles and labels 500, body 400, no tracking (DESIGN.md Typography) */
+h1, h2, h3, h4 { margin: 0; }
+h1, .display-lg { font-size: 57px; line-height: 64px; font-weight: 600; }
+h2, .headline-lg { font-size: 32px; line-height: 40px; font-weight: 600; }
+h3, .title-md { font-size: 16px; line-height: 24px; font-weight: 500; }
 .title-lg { font-size: 22px; line-height: 28px; font-weight: 400; color: var(--md-sys-color-on-surface-variant); }
-.body-md, small { font-size: 14px; line-height: 20px; letter-spacing: 0.25px; color: var(--md-sys-color-on-surface-variant); }
-.label-lg { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
-.label-md { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
-code, pre, kbd, .code { font: 400 14px/22px "JetBrains Mono", monospace; letter-spacing: 0; }
+.body-md, small { font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
+.label-lg { font-size: 14px; line-height: 20px; font-weight: 500; }
+.label-md { font-size: 12px; line-height: 16px; font-weight: 500; }
+code, pre, kbd, .code { font: 400 14px/22px "JetBrains Mono", monospace; }
 /* no one-word last line under a headline, no orphan at the end of a paragraph */
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -95,8 +106,7 @@ p { text-wrap: pretty; }
   font: inherit;
   font-size: 14px;
   line-height: 20px;
-  font-weight: 600;
-  letter-spacing: 0.1px;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -108,8 +118,8 @@ p { text-wrap: pretty; }
 .button-filled:hover { background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) 8%); }
 .button-tonal { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 .button-tonal:hover { background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) 8%); }
-.button-outlined { background: transparent; color: var(--md-sys-color-on-surface-variant); border: 1px solid var(--md-sys-color-outline-variant); }
-.button-outlined:hover { background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) 8%); }
+.button-neutral { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
+.button-neutral:hover { background: color-mix(in srgb, var(--md-sys-color-surface-container-highest), var(--md-sys-color-on-surface) 8%); }
 .button:disabled, .button[aria-disabled="true"] {
   background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) 12%);
   color: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) 38%);
@@ -150,18 +160,16 @@ p { text-wrap: pretty; }
   gap: 8px;
   height: 40px;
   padding: 0 20px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-full);
-  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-sys-shape-corner-sm);
+  background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   font-size: 14px;
   line-height: 20px;
-  font-weight: 600;
-  letter-spacing: 0.1px;
+  font-weight: 500;
   white-space: nowrap;
-  transition: background-color var(--motion-effects-default), color var(--motion-effects-default), border-color var(--motion-effects-default);
+  transition: background-color var(--motion-effects-default), color var(--motion-effects-default);
 }
-.chip:hover { background: var(--md-sys-color-secondary-container); border-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.chip:hover { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 .chip[aria-pressed="true"], .chip-selected { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 
 /* boot chain: the one sequence on the home page besides install steps. Ring markers on a rule, no
@@ -218,11 +226,10 @@ p { text-wrap: pretty; }
   .boot-chain li:nth-child(3)::before { animation-range: contain 60% contain 65%; }
 }
 
-/* card: tonal depth only, one border, no shadow. Hover steps one surface tier */
+/* card: tonal depth only, no border, no shadow. Hover steps the surface up */
 .card {
   padding: 24px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-xl);
+  border-radius: var(--md-sys-shape-corner-lg-increased);
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   transition: background-color var(--motion-effects-default);
@@ -230,20 +237,19 @@ p { text-wrap: pretty; }
 .card:hover { background: var(--md-sys-color-surface-container-highest); }
 .card-nested {
   padding: 16px;
-  border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-lg);
   background: var(--md-sys-color-surface-container-high);
 }
 .card > :first-child { margin-top: 0; }
 .card > :last-child { margin-bottom: 0; }
 
-/* code block: the one place the site goes fully black in dark mode, like the app's terminal */
+/* code block: the row step, like every log in the app. main.css steps it up inside a quote or a callout */
 .code-block { position: relative; margin: 0 0 16px; }
 .code-block pre, pre {
   margin: 0;
   padding: 20px;
-  border-radius: var(--md-sys-shape-corner-lg);
-  background: var(--md-sys-color-surface-container-lowest);
+  border-radius: var(--md-sys-shape-corner-lg-increased);
+  background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   overflow-x: auto;
   tab-size: 4;
@@ -252,11 +258,11 @@ p { text-wrap: pretty; }
 :not(pre) > code {
   padding: 0 4px;
   border-radius: var(--md-sys-shape-corner-xs);
-  background: var(--md-sys-color-surface-container-high);
+  background: var(--md-sys-color-surface-container-highest);
 }
 
 /* nav: the M3 top app bar. Opaque, no shade and no rule: a surface of the page that steps one tier
-   when content scrolls under it, the way the app's own bar does */
+   when content scrolls under it */
 .nav {
   position: sticky;
   top: 0;
@@ -283,7 +289,7 @@ p { text-wrap: pretty; }
   margin: 0 auto;
   padding: 0 24px;
 }
-.nav-logo { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; color: var(--md-sys-color-on-surface); text-decoration: none; font-weight: 600; }
+.nav-logo { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; color: var(--md-sys-color-on-surface); text-decoration: none; font-weight: 500; }
 .nav-logo svg { width: 24px; height: 24px; color: var(--md-sys-color-primary); }
 .nav-links { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .nav-links a {
@@ -296,8 +302,7 @@ p { text-wrap: pretty; }
   text-decoration: none;
   font-size: 14px;
   line-height: 20px;
-  font-weight: 600;
-  letter-spacing: 0.1px;
+  font-weight: 500;
   transition: background-color var(--motion-effects-fast), color var(--motion-effects-fast);
 }
 .nav-links a:hover { background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) 8%); color: var(--md-sys-color-on-surface); }
@@ -365,10 +370,9 @@ p { text-wrap: pretty; }
   overflow: hidden;
 }
 .phone-display[data-bar] { padding-bottom: 0; border-bottom: 5cqw solid var(--phone-app-bar); } /* the screenshot ends in the app's bottom bar */
-.phone-display[data-term] { --phone-app-surface: var(--phone-term-surface); --phone-app-bar: var(--phone-term-bar); } /* the terminal's title bar and extra keys row are a step lighter than the app surface */
-.phone-display img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 2142; }
+.phone-display img { display: block; width: 100%; height: auto; }
 .phone-display::before, .phone-display::after { position: absolute; top: 0; height: 7cqw; display: flex; align-items: center; }
-.phone-display::before { content: "12:00"; left: 4.5cqw; font-size: 3.4cqw; font-weight: 500; letter-spacing: 0; }
+.phone-display::before { content: "12:00"; left: 4.5cqw; font-size: 3.4cqw; font-weight: 500; }
 .phone-display::after {
   /* wifi, signal and battery are the AOSP status bar drawables (assets/phone/), masked so the colour is a token */
   content: "";
@@ -464,25 +468,24 @@ p { text-wrap: pretty; }
   width: min(640px, 100%); /* never wider than its own column, so it cannot reach under the copy */
   aspect-ratio: 1;
   translate: -50% -50%;
-  background: var(--md-sys-color-tertiary-container);
+  background: var(--md-sys-color-secondary-container);
   mask: var(--shape) center / contain no-repeat;
   z-index: -1; /* positioned and 640px wide, it would otherwise paint over the copy column beside it */
 }
-.shape-secondary { background: var(--md-sys-color-secondary-container); }
 /* stacked, the shape stays inside the screen (a clipped shape reads as a rendering fault) and the
    phone gives up a quarter of the column, so the shape still frames it on both sides */
 @media (max-width: 839px) { .stage > .phone { width: min(72%, 380px); } .shape { width: min(100%, 520px); } }
 
-/* table: the comparison. Header a tier up, rules in outline-variant, the Droidspaces column tinted */
-.table-wrap { overflow-x: auto; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-xl); background: var(--md-sys-color-surface-container); }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; line-height: 20px; letter-spacing: 0.25px; }
-th { padding: 12px 16px; text-align: left; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; white-space: nowrap; }
-td { padding: 12px 16px; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); vertical-align: top; }
+/* table: the comparison. Header a tier up, the Droidspaces column tinted. Rows are parted as in the app, by a 2px gap in the page's colour */
+.table-wrap { overflow-x: auto; border-radius: var(--md-sys-shape-corner-lg-increased); background: var(--md-sys-color-surface-container); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+th { padding: 12px 16px; text-align: left; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+td { padding: 12px 16px; border-top: 2px solid var(--md-sys-color-surface); color: var(--md-sys-color-on-surface-variant); vertical-align: top; }
 td:first-child { color: var(--md-sys-color-on-surface); }
 .hl { background: color-mix(in srgb, transparent, var(--md-sys-color-primary-container) 20%); color: var(--md-sys-color-on-surface); }
 
 /* footer */
-.footer { background: var(--md-sys-color-surface-container-low); border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; letter-spacing: 0.25px; }
+.footer { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; }
 .footer-inner { display: grid; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
 .footer a { color: inherit; }
 .footer ul { margin: 0; padding: 0; list-style: none; }
@@ -505,8 +508,8 @@ td:first-child { color: var(--md-sys-color-on-surface); }
 .arrive.arrived { animation: arrive var(--motion-spatial-slow) both; }
 .shape.arrive { animation: spin 120s linear infinite; }
 .shape.arrive.arrived { animation: shape-arrive var(--motion-spatial-slow) both, spin 120s linear infinite; }
-.shape-secondary.arrive { animation-direction: reverse; } /* neighbouring shapes turn opposite ways */
-.shape-secondary.arrive.arrived { animation-direction: normal, reverse; }
+.shape-reverse.arrive { animation-direction: reverse; } /* neighbouring shapes turn opposite ways */
+.shape-reverse.arrive.arrived { animation-direction: normal, reverse; }
 
 main { overflow-x: clip; } /* a shape wider than its column must not scroll the page sideways */
 
@@ -540,20 +543,19 @@ main { overflow-x: clip; } /* a shape wider than its column must not scroll the 
 .card .button { margin-top: 16px; }
 /* downloads: one short page, not a sequence of features, so sections share one 96px gap instead of stacking two */
 .compact .section + .section { padding-top: 0; }
-.changelog { padding: 0 24px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-lg); background: var(--md-sys-color-surface-container); }
-.changelog summary { display: flex; align-items: center; min-height: 56px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; cursor: pointer; }
-.changelog h2 { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.15px; }
-.changelog li { font-size: 14px; line-height: 20px; letter-spacing: 0.25px; color: var(--md-sys-color-on-surface-variant); }
-.changelog hr { border: 0; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.changelog { padding: 0 24px; border-radius: var(--md-sys-shape-corner-lg-increased); background: var(--md-sys-color-surface-container); }
+.changelog summary { display: flex; align-items: center; min-height: 56px; font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
+.changelog h2 { font-size: 16px; line-height: 24px; font-weight: 500; }
+.changelog li { font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
+.changelog hr { margin: 16px 0; border: 0; }
 .notfound { min-height: calc(100dvh - 64px); }
 
 /* gutters and breakpoints: 16 under 600, 24 above; only 600, 840, 1200, 1600 exist */
 @media (max-width: 599px) { .nav-inner, .footer-inner { padding-left: 16px; padding-right: 16px; } .section { --gutter: 16px; } }
 
-/* shape: Material squircle where the browser has it, plain rounding elsewhere. Not on buttons: an
-   animating squircle radius renders with rough edges in Chromium */
+/* shape: Material squircle where the browser has it, for the phone only. The app's own corners are plain round */
 @supports (corner-shape: squircle) {
-  .card, .card-nested, .chip, pre, .table-wrap, .phone-screen, .phone-display { corner-shape: squircle; }
+  .phone-screen, .phone-display { corner-shape: squircle; }
 }
 
 /* reduced motion is not optional: shapes stop turning, arrival is an instant fade, the press morph is off,
@@ -561,7 +563,7 @@ main { overflow-x: clip; } /* a shape wider than its column must not scroll the 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   @keyframes arrive { from { opacity: 0; } }
-  .arrive.arrived, .shape.arrive, .shape.arrive.arrived, .shape-secondary.arrive.arrived { animation: arrive var(--motion-effects-fast) both; }
+  .arrive.arrived, .shape.arrive, .shape.arrive.arrived, .shape-reverse.arrive.arrived { animation: arrive var(--motion-effects-fast) both; }
   .boot-chain .chain-fill, .boot-chain li::before { animation: none; } /* the chain stays drawn, unfilled */
   .button:active { border-radius: var(--md-sys-shape-corner-xl); }
   .nav-drawer, .icon, .button, .card, .chip, .phone-group .phone, .phone-group figcaption { transition: none; }
