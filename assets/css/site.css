@@ -363,7 +363,7 @@ p { text-wrap: pretty; }
 /* the screenshots stop at the app's title bar, so the status bar and the gesture bar are drawn in the app's own colours */
 .phone-display {
   position: relative;
-  padding: 7cqw 0 5cqw;
+  padding: 8.6cqw 0 5cqw;
   border-radius: 6.2cqw;
   background: var(--phone-app-surface);
   color: var(--phone-app-on-surface);
@@ -371,15 +371,16 @@ p { text-wrap: pretty; }
 }
 .phone-display[data-bar] { padding-bottom: 0; border-bottom: 5cqw solid var(--phone-app-bar); } /* the screenshot ends in the app's bottom bar */
 .phone-display img { display: block; width: 100%; height: auto; }
-.phone-display::before, .phone-display::after { position: absolute; top: 0; height: 7cqw; display: flex; align-items: center; }
-.phone-display::before { content: "12:00"; left: 4.5cqw; font-size: 3.4cqw; font-weight: 500; }
+/* taller than the bar, so its middle is the camera's */
+.phone-display::before, .phone-display::after { position: absolute; top: 0; height: 11.6cqw; display: flex; align-items: center; }
+.phone-display::before { content: "12:00"; left: 6.6cqw; font-size: 3.4cqw; font-weight: 500; }
 .phone-display::after {
-  /* wifi, signal and battery are the AOSP status bar drawables (assets/phone/), masked so the colour is a token */
+  /* wifi, signal and battery are Android 16's status bar icons, from AOSP (assets/phone/), masked so the colour is a token */
   content: "";
-  right: 3cqw;
-  width: 15cqw;
+  right: 6.6cqw;
+  width: 15.6cqw; /* the release poster's size */
   background: var(--phone-app-on-surface);
-  mask: url(/assets/phone/wifi.svg) left center / 4.2cqw no-repeat, url(/assets/phone/signal.svg) center / 4.2cqw no-repeat, url(/assets/phone/battery.svg) right center / 4.2cqw no-repeat;
+  mask: url(/assets/phone/wifi.svg) left center / 3.79cqw no-repeat, url(/assets/phone/signal.svg) 4.73cqw center / 3.74cqw no-repeat, url(/assets/phone/battery.svg) right center / 6.2cqw no-repeat;
 }
 .phone-screen::before {
   /* gesture pill, centred in the bottom bar, above the display */
@@ -399,7 +400,7 @@ p { text-wrap: pretty; }
   content: "";
   position: absolute;
   z-index: 1;
-  top: 2.74cqw;
+  top: 5.04cqw;
   left: 50%;
   width: 5.02cqw;
   aspect-ratio: 1;
