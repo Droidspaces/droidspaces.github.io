@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://www.droidspaces.org/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Real Linux on Android, systemd and all. The Droidspaces logo beside a phone running fastfetch and systemctl status in an Ubuntu container">
+  <meta property="og:image:alt" content="Real Linux on Android, systemd and all. The Droidspaces logo beside two phones: the app listing four running containers, and a terminal running fastfetch and systemctl status in an Ubuntu container">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kernel configuration - Droidspaces Docs">
   <meta name="twitter:description" content="How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.">
@@ -21,8 +21,8 @@
   <link rel="canonical" href="https://www.droidspaces.org/docs/kernel-configuration.html">
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/css/site.css?v=f987c0e2f6">
-  <link rel="stylesheet" href="/assets/css/main.css?v=f55293065d">
+  <link rel="stylesheet" href="/assets/css/site.css?v=44a68cabc6">
+  <link rel="stylesheet" href="/assets/css/main.css?v=f06e3769c0">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kernel configuration", "description": "How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.", "url": "https://www.droidspaces.org/docs/kernel-configuration.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Kernel configuration", "item": "https://www.droidspaces.org/docs/kernel-configuration.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -208,7 +208,7 @@
 <span class="nv">CONFIG_NETFILTER_XT_TARGET_NFLOG</span><span class="o">=</span>y
 </code></pre></div>
 <h3 id="step-3-patches">Step 3: Patches <a class="header-anchor" href="#step-3-patches">#</a></h3>
-<p>Apply every patch under <a href="https://github.com/ravindu644/Droidspaces-OSS/tree/main/assets/resources/kernel-patches/non-GKI/">assets/resources/kernel-patches/non-GKI</a>:</p>
+<p>Apply every patch under <a href="https://github.com/ravindu644/Droidspaces-OSS/tree/main/Documentation/resources/kernel-patches/non-GKI/">Documentation/resources/kernel-patches/non-GKI</a>:</p>
 <div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>patch<span class="w"> </span>-p1<span class="w"> </span>&lt;<span class="w"> </span>/path/to/patchfile.patch
 </code></pre></div>
 <h3 id="step-4-build-flash-check">Step 4: Build, flash, check <a class="header-anchor" href="#step-4-build-flash-check">#</a></h3>
@@ -218,9 +218,9 @@
 <h3 id="step-1-the-kabi-patches">Step 1: The kABI patches <a class="header-anchor" href="#step-1-the-kabi-patches">#</a></h3>
 <div class="callout callout-important"><strong class="callout-title">Important</strong><p>These are not optional. Without the patch for your kernel version, enabling the IPC options bootloops the device.</p></div>
 <ul>
-<li><strong>5.4 to 6.6:</strong> apply the SYSVIPC patch from <a href="https://github.com/ravindu644/Droidspaces-OSS/tree/main/assets/resources/kernel-patches/GKI/below-kernel-6.12/">kernel-patches/GKI/below-kernel-6.12</a>. Start with <code>001.GKI-below-6.12-fix_sysvipc_kabi_6_7_8.patch</code>; if the device bootloops, try the alternatives in the same folder, which use different padding slots.</li>
+<li><strong>5.4 to 6.6:</strong> apply the SYSVIPC patch from <a href="https://github.com/ravindu644/Droidspaces-OSS/tree/main/Documentation/resources/kernel-patches/GKI/below-kernel-6.12/">kernel-patches/GKI/below-kernel-6.12</a>. Start with <code>001.GKI-below-6.12-fix_sysvipc_kabi_6_7_8.patch</code>; if the device bootloops, try the alternatives in the same folder, which use different padding slots.</li>
 <li><strong>5.10 and older:</strong> also apply <code>002.5.10_or_lower_use_android_abi_padding_for_posix_mqueue.patch</code> from the same folder.</li>
-<li><strong>6.12 and newer:</strong> apply the patch in <a href="https://github.com/ravindu644/Droidspaces-OSS/tree/main/assets/resources/kernel-patches/GKI/kernel-6.12/">kernel-patches/GKI/kernel-6.12</a>.</li>
+<li><strong>6.12 and newer:</strong> apply the patch in <a href="https://github.com/ravindu644/Droidspaces-OSS/tree/main/Documentation/resources/kernel-patches/GKI/kernel-6.12/">kernel-patches/GKI/kernel-6.12</a>.</li>
 </ul>
 <div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>patch<span class="w"> </span>-p1<span class="w"> </span>&lt;<span class="w"> </span>/path/to/patchfile.patch
 </code></pre></div>
