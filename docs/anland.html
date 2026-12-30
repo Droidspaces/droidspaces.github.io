@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=44a68cabc6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f06e3769c0">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anland (Wayland)", "description": "Set up Anland Wayland display in a Droidspaces Android container, from installing a patched compositor to configuring the container.", "url": "https://www.droidspaces.org/docs/anland.html", "inLanguage": "en", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Anland (Wayland)", "item": "https://www.droidspaces.org/docs/anland.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anland (Wayland)", "description": "Set up Anland Wayland display in a Droidspaces Android container, from installing a patched compositor to configuring the container.", "url": "https://www.droidspaces.org/docs/anland.html", "inLanguage": "en", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Anland (Wayland)", "item": "https://www.droidspaces.org/docs/anland.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -82,7 +82,7 @@
 <h2 id="requirements">Requirements <a class="header-anchor" href="#requirements">#</a></h2>
 <p>Before setting up Anland, make sure you have:</p>
 <ol>
-<li><strong>An Android device supported by Droidspaces, on Android 11 or newer.</strong> The Anland 5.x app does not install below that. Anland works with Droidspaces when <strong>Anland Display</strong> is enabled in the container configuration.</li>
+<li><strong>An Android device supported by Droidspaces, on Android 11 or newer.</strong> The Anland 5.x app does not install below that. Anland works with Droidspaces when <strong>Anland display</strong> is enabled in the container configuration.</li>
 <li><strong>A compositor backend patched for Anland.</strong> KWin is the main supported backend. See the <a href="https://github.com/SuperTurtleDev/anland/tree/legacy/producers" rel="noopener noreferrer">Anland producers directory</a> for available builds.</li>
 <li><strong>A compatible GPU, and its driver in the container.</strong> Anland relies on the device sharing GPU buffers, and Qualcomm Snapdragon devices with Adreno GPUs are the recommended ones. Anland brings no GPU driver: on an Adreno, install <a href="https://github.com/lfdevs/mesa-for-android-container" rel="noopener noreferrer">Mesa for Android Container</a> in the container.</li>
 </ol>
@@ -117,13 +117,13 @@
 </ol>
 <h3 id="build-a-rootfs-automatically">Build a rootfs automatically <a class="header-anchor" href="#build-a-rootfs-automatically">#</a></h3>
 <p>For a ready-to-import rootfs, use <a href="https://github.com/Goldzxcbug/Droidspaces-rootfs-Desktop-builder" rel="noopener noreferrer">Droidspaces-rootfs-Desktop-builder</a>.</p>
-<div class="callout callout-important"><strong class="callout-title">Important</strong><p>The builder currently supports KDE Plasma, GNOME and niri desktops.</p></div>
+<div class="callout callout-important"><strong class="callout-title">Important</strong><p>The builder currently supports KDE Plasma, KDE Plasma Mobile, GNOME, Niri, Hyprland, Mango and Denial.</p></div>
 <ol>
 <li>
 <p>Fork the project.</p>
 </li>
 <li>
-<p>Open its GitHub <strong>Actions</strong> page and find the <code>编译并发布Droidspaces Rootfs</code> workflow.</p>
+<p>Open its GitHub <strong>Actions</strong> page and find the <code>Build and Release Droidspaces RootFS</code> workflow.</p>
 </li>
 <li>
 <p>Run the workflow manually and select <code>anland-wayland</code> for the display backend.</p>
@@ -135,11 +135,14 @@
 <p>Open the project's <strong>Releases</strong> page, download the generated rootfs package and import it into Droidspaces.</p>
 </li>
 <li>
-<p>If the KDE desktop is not configured to start automatically, enter the container as a regular user and run the command for your desktop:</p>
+<p>If the desktop is not configured to start automatically, enter the container as a regular user and run the command for your desktop:</p>
 <div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>startplasma-wayland<span class="w">       </span><span class="c1"># KDE Plasma</span>
 startplasmamobile<span class="w">         </span><span class="c1"># KDE Plasma Mobile</span>
 gnome-session<span class="w"> </span>--session<span class="o">=</span>gnome
 niri-anland
+hyprland-anland
+mango-anland
+denial-anland
 </code></pre></div>
 </li>
 </ol>
@@ -153,15 +156,15 @@ niri-anland
 <p>Edit the target container's configuration in Droidspaces.</p>
 <h3 id="required-settings">Required settings <a class="header-anchor" href="#required-settings">#</a></h3>
 <ol>
-<li>Turn on <strong>GPU Access</strong>. <strong>Hardware Access</strong> also satisfies this requirement, but GPU Access is sufficient, and it is the one an <a href="features.html#unprivileged-container">unprivileged container</a> can use.</li>
-<li>Turn on <strong>Anland Display</strong>. This turns <strong>Zygone Display</strong> off, because a container uses one display path.</li>
+<li>Turn on <strong>GPU access</strong>. <strong>Hardware access</strong> also satisfies this requirement, but GPU access is sufficient, and it is the one an <a href="features.html#unprivileged-container">unprivileged container</a> can use.</li>
+<li>Turn on <strong>Anland display</strong>. This turns <strong>Zygone display</strong> off, because a container uses one display path.</li>
 </ol>
 <h3 id="recommended-settings">Recommended settings <a class="header-anchor" href="#recommended-settings">#</a></h3>
 <ul>
-<li><strong>SELinux Permissive:</strong> Leave this off and try Anland with SELinux enforcing first. If Anland cannot start or display anything on your device, you can temporarily enable this option to check for a compatibility issue.</li>
-<li><strong>Allow Sandboxing:</strong> Enable this for KDE Plasma and similar desktop environments. It allows user namespaces, which can improve Plasma Wayland responsiveness. This weakens container isolation, so enable it only for containers you trust. Anland does not require privileged mode, <code>noseccomp</code>, <code>nomask</code> or other privileged options.</li>
+<li><strong>SELinux permissive:</strong> Leave this off and try Anland with SELinux enforcing first. If Anland cannot start or display anything on your device, you can temporarily enable this option to check for a compatibility issue.</li>
+<li><strong>Allow sandboxing:</strong> Enable this for KDE Plasma and similar desktop environments. It allows user namespaces, which can improve Plasma Wayland responsiveness. This weakens container isolation, so enable it only for containers you trust. Anland does not require privileged mode, <code>noseccomp</code>, <code>nomask</code> or other privileged options.</li>
 </ul>
-<p>Start the container. Once its Anland broker is up, its card on the <strong>Panel</strong> tab shows an <strong>Anland</strong> button, and the container details screen shows an <strong>Anland</strong> card below <strong>Terminal</strong> with a <strong>Launch</strong> button. Either one opens the desktop in the Anland app. The desktop appears after the compositor inside the container starts.</p>
+<p>Start the container. Once its Anland broker is up, its card on the <strong>Panel</strong> tab and the container's page both show <strong>Anland desktop</strong>. Either one opens the desktop in the Anland app. The desktop appears after the compositor inside the container starts.</p>
 <h2 id="more-about-anland">More about Anland <a class="header-anchor" href="#more-about-anland">#</a></h2>
 <ul>
 <li><a href="https://github.com/SuperTurtleDev/anland/blob/legacy/doc/UserManual/anland_guide.md" rel="noopener noreferrer">Anland user guide</a>: install Anland and connect to an Anland-capable Wayland desktop through chroot or Droidspaces.</li>

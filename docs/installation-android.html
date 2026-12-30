@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=44a68cabc6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f06e3769c0">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android installation", "description": "Install Droidspaces on a rooted Android device: install the APK, let the app set up the backend, and create a Linux container without typing a terminal command.", "url": "https://www.droidspaces.org/docs/installation-android.html", "inLanguage": "en", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android installation", "item": "https://www.droidspaces.org/docs/installation-android.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android installation", "description": "Install Droidspaces on a rooted Android device: install the APK, let the app set up the backend, and create a Linux container without typing a terminal command.", "url": "https://www.droidspaces.org/docs/installation-android.html", "inLanguage": "en", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android installation", "item": "https://www.droidspaces.org/docs/installation-android.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -79,7 +79,7 @@
 <p>Everything on Android happens in the app, from installing the backend to opening a shell in a running container. This page takes you from a rooted phone to that shell.</p>
 <h2 id="before-you-start">Before you start <a class="header-anchor" href="#before-you-start">#</a></h2>
 <p>You need two things.</p>
-<p><strong>Root.</strong> KernelSU is the recommended root method. Magisk and APatch work as well. The backend runs as a daemon started at boot, which is the default; <strong>Daemon Mode</strong> in the <a href="usage-android-app.html#settings">app guide</a> explains why.</p>
+<p><strong>Root.</strong> KernelSU is the recommended root method. Magisk and APatch work as well. The backend runs as a daemon started at boot, which is the default; <strong>Daemon mode</strong> in the <a href="usage-android-app.html#settings">app guide</a> explains why.</p>
 <p><strong>A kernel with container support.</strong> Most stock kernels are missing options that Droidspaces needs, especially PID and IPC namespaces. The <a href="kernel-configuration.html">kernel configuration guide</a> lists them and explains how to build a kernel with them. If you would rather not build one, the <a href="community-supported-devices.html">community-supported devices</a> page links to kernels other users have built. If you cannot flash a kernel at all, read <a href="kernel-configuration.html#if-you-cannot-flash-a-kernel">this section</a> first. The app tells you on first launch whether your kernel is supported.</p>
 <div class="callout callout-caution"><strong class="callout-title">Caution</strong><p>GrapheneOS is not supported. It blocks system calls that container isolation depends on, root or not.</p>
 <p>SuSFS is not supported. If you use it anyway, turn off &quot;Hide sus mounts for all processes&quot; in its settings or containers will not boot, and do not report bugs seen with it enabled.</p></div>
@@ -87,46 +87,46 @@
 <ol>
 <li>Download the APK from the <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/latest" rel="noopener noreferrer">latest release</a> and install it.</li>
 <li>On KernelSU and APatch, allow root for the Droidspaces app in your root manager first. Magisk asks when the app requests it.</li>
-<li>Open the app, tap <strong>Get Started</strong>, then <strong>Next</strong>.</li>
-<li>Tap <strong>Check Root Access</strong> and, on Magisk, allow the request.</li>
+<li>Open the app, tap <strong>Get started</strong>, then <strong>Next</strong>.</li>
+<li>Tap <strong>Check root access</strong> and, on Magisk, allow the request.</li>
 <li>The app installs the backend on its own: the <code>droidspaces</code> binary and a static BusyBox go to <code>/data/local/Droidspaces/bin</code>, and a small boot module goes to <code>/data/adb/modules/droidspaces</code>, where your root manager runs it at boot to start the daemon and your containers. This takes a few seconds.</li>
 <li>Read the result. &quot;Droidspaces backend installed successfully&quot; means your kernel passed the probe. If it says the kernel has no Droidspaces support, go to the <a href="kernel-configuration.html">kernel configuration guide</a> before continuing.</li>
 <li>Reboot when the app asks. The reboot applies the SELinux rules the backend needs and starts the daemon.</li>
 </ol>
-<p>After the reboot, on a supported kernel, the <strong>Home</strong> tab shows &quot;Backend: Installed&quot; with a &quot;DAEMON&quot; chip, and your kernel version, SELinux status and architecture underneath.</p>
+<p>After the reboot, on a supported kernel, the <strong>Home</strong> tab shows &quot;Backend is ready&quot; with its version and &quot;daemon mode&quot;, and your kernel version, SELinux status and architecture underneath.</p>
 <h2 id="step-2-install-a-container">Step 2: Install a container <a class="header-anchor" href="#step-2-install-a-container">#</a></h2>
 <p>Open the <strong>Containers</strong> tab and tap <strong>+</strong>. You get two choices.</p>
 <h3 id="from-the-repository">From the repository <a class="header-anchor" href="#from-the-repository">#</a></h3>
-<p><strong>Repository</strong> opens a list of distributions built for Droidspaces, filtered to your device's architecture. Ubuntu, Debian, Fedora, Arch, Alpine, OpenWrt and others are there, and the XFCE and bspwm images come with a desktop that is set up for <a href="#optional-a-desktop-on-the-phones-screen">Zygone</a>.</p>
+<p><strong>Repository</strong> opens a list of distributions built for Droidspaces, filtered to your device's architecture. Ubuntu, Debian, Kali, Arch, Alpine, OpenWrt and others are there, and the XFCE and bspwm images come with a desktop that is set up for <a href="#optional-a-desktop-on-the-phones-screen">Zygone</a>.</p>
 <ol>
 <li>Pick a distribution and tap <strong>Download</strong>. The file goes to your Downloads folder, and a notification tells you when it is done.</li>
 <li>Tap <strong>Install</strong> on the same card.</li>
 </ol>
 <p>More distributions: see <a href="usage-android-app.html#repository">Repository</a> in the app guide.</p>
 <h3 id="from-a-file">From a file <a class="header-anchor" href="#from-a-file">#</a></h3>
-<p><strong>Install from file</strong> takes a rootfs archive you already have on the phone. It must be a <code>.tar.xz</code> or <code>.tar.gz</code>. A container exported from another phone with <strong>Export container as tarball</strong> works here too, and its settings are filled in for you.</p>
+<p><strong>Install from file</strong> takes a rootfs archive you already have on the phone. It must be a <code>.tar.xz</code> or <code>.tar.gz</code>. A container exported from another phone with <strong>Export as tarball</strong> works here too, and its settings are filled in for you.</p>
 <h3 id="the-setup-wizard">The setup wizard <a class="header-anchor" href="#the-setup-wizard">#</a></h3>
 <p>Both paths end in the same wizard.</p>
 <ol>
-<li><strong>Container Setup</strong>: give the container a name. The hostname defaults to the name.</li>
-<li><strong>Container Type</strong>: leave <strong>Privileged</strong> selected for a first container. <strong>Unprivileged</strong> makes root inside an ordinary user on the phone, and turns a few settings off in exchange. <a href="features.html#unprivileged-container">Container settings</a> has the details, and a container can be converted later.</li>
+<li><strong>Container setup</strong>: give the container a name. The hostname defaults to the name.</li>
+<li><strong>Container type</strong>: leave <strong>Privileged</strong> selected for a first container. <strong>Unprivileged</strong> makes root inside an ordinary user on the phone, and turns a few settings off in exchange. <a href="features.html#unprivileged-container">Container settings</a> has the details, and a container can be converted later.</li>
 <li><strong>Configuration</strong>: the defaults are right for a first container. NAT networking gives it internet with no setup. Every toggle on this page is explained in <a href="features.html">container settings</a>, and you can change any of them later from the container's menu.</li>
-<li><strong>Storage</strong>: leave <strong>Use Sparse Image</strong> on. The rootfs then lives in a single ext4 image file, which is more reliable on Android's storage than a directory. The size you pick is the maximum; the file only grows as the container uses space. <strong>Choose a folder</strong> puts the image on an SD card or USB drive instead of internal storage.</li>
-<li><strong>Installation Summary</strong>: check it and tap <strong>Install Container</strong>.</li>
+<li><strong>Storage</strong>: leave <strong>Use sparse image</strong> on. The rootfs then lives in a single ext4 image file, which is more reliable on Android's storage than a directory. The size you pick is the maximum; the file only grows as the container uses space. <strong>Choose a folder</strong> puts the image on an SD card or USB drive instead of internal storage.</li>
+<li><strong>Installation summary</strong>: check it and tap <strong>Install container</strong>.</li>
 </ol>
-<p>The app validates the archive, extracts it and applies a set of fixes that every container needs on Android, such as the network groups Android requires for socket access and a journald configuration that does not fill the phone with kernel logs. A rootfs that is still on UTC gets the phone's timezone. Installing takes one to a few minutes depending on the distribution.</p>
+<p>The app validates the archive, extracts it and applies a set of fixes that every container needs on Android, such as the network groups Android requires for socket access and a journald configuration that does not fill the phone with kernel logs. A rootfs that is still on UTC gets the phone's timezone. Installing takes one to a few minutes depending on the distribution, and you cannot leave the page until it ends.</p>
 <h2 id="step-3-start-it-and-get-a-shell">Step 3: Start it and get a shell <a class="header-anchor" href="#step-3-start-it-and-get-a-shell">#</a></h2>
 <ol>
-<li>On the <strong>Containers</strong> tab, tap <strong>Start</strong> on the new container. A log window opens and shows the boot as it happens. Close it once the boot is done, and the card shows &quot;RUNNING&quot; and the container's PID.</li>
-<li>Open the <strong>Panel</strong> tab. Running containers appear here with their uptime, IP address, CPU and RAM.</li>
+<li>On the <strong>Containers</strong> tab, tap <strong>Start</strong> on the new container. The card says &quot;Starting&quot;, then &quot;Running&quot;. The page icon on the card blinks meanwhile: tap it to watch the boot as it happens.</li>
+<li>Open the <strong>Panel</strong> tab. Running containers appear here with their uptime, IP address, CPU and memory.</li>
 <li>Tap <strong>Terminal</strong> on the card, pick a user, and you are in.</li>
 </ol>
 <p>The terminal keeps running in the background when you leave the screen, so you can come back to the same session later.</p>
-<p>If you prefer Termux or another terminal app, tap the container's card on the <strong>Panel</strong> tab to open its details, pick a user under <strong>Available Users</strong> and tap <strong>Copy login</strong>. Paste the command into a root shell.</p>
+<p>If you prefer Termux or another terminal app, tap the container's name on the <strong>Panel</strong> tab to open its page, pick a user under <strong>Login user</strong> and tap the copy button beside it. Paste the command into the other app.</p>
 <h2 id="optional-a-desktop-on-the-phones-screen">Optional: a desktop on the phone's screen <a class="header-anchor" href="#optional-a-desktop-on-the-phones-screen">#</a></h2>
 <p><a href="https://github.com/ravindu644/zygone" rel="noopener noreferrer">Zygone</a>, a separate root module for Android 10 and newer, puts a container's desktop on the phone's screen. <a href="cool-things-you-can-do.html#a-desktop-on-the-phones-screen">A desktop on the phone's screen</a> has the steps.</p>
 <h2 id="checking-requirements-later">Checking requirements later <a class="header-anchor" href="#checking-requirements-later">#</a></h2>
-<p><strong>Settings</strong> has a <strong>Requirements</strong> page. <strong>Check Requirements</strong> runs every probe the backend has and tells you which kernel options are missing, which is the first thing to look at when a feature is greyed out in a container's settings.</p>
+<p><strong>Settings</strong> has a <strong>Requirements</strong> page. <strong>Check requirements</strong> runs every probe the backend has and tells you which kernel options are missing, which is the first thing to look at when a feature is greyed out in a container's settings.</p>
 <p>On Android, read next: <a href="usage-android-app.html">Android app guide</a>, <a href="features.html">Container settings</a> and <a href="graphics-and-audio.html">Display, audio and desktop</a>.</p>
 <hr />
 <p>Next: <a href="installation-linux.html">Linux installation</a></p>

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=44a68cabc6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f06e3769c0">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kernel configuration", "description": "How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.", "url": "https://www.droidspaces.org/docs/kernel-configuration.html", "inLanguage": "en", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Kernel configuration", "item": "https://www.droidspaces.org/docs/kernel-configuration.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kernel configuration", "description": "How to build an Android kernel with Droidspaces support: the config options and patches for non-GKI and GKI kernels, and how to check the result.", "url": "https://www.droidspaces.org/docs/kernel-configuration.html", "inLanguage": "en", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Kernel configuration", "item": "https://www.droidspaces.org/docs/kernel-configuration.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -177,7 +177,7 @@
 <span class="c"># Must be off, or containers have no internet</span>
 <span class="nv">CONFIG_ANDROID_PARANOID_NETWORK</span><span class="o">=</span>n
 
-<span class="c"># Unprivileged containers, Allow Sandboxing and Docker</span>
+<span class="c"># Unprivileged containers, Allow sandboxing and Docker</span>
 <span class="nv">CONFIG_USER_NS</span><span class="o">=</span>y
 </code></pre></div>
 <h3 id="step-2-firewall-support-optional">Step 2: Firewall support, optional <a class="header-anchor" href="#step-2-firewall-support-optional">#</a></h3>
@@ -212,7 +212,7 @@
 <div class="code-block"><span class="code-lang">bash</span><button class="icon-button copy-btn" onclick="copyCode(this)" aria-label="Copy"><span class="icon" aria-hidden="true">content_copy</span></button><pre><code>patch<span class="w"> </span>-p1<span class="w"> </span>&lt;<span class="w"> </span>/path/to/patchfile.patch
 </code></pre></div>
 <h3 id="step-4-build-flash-check">Step 4: Build, flash, check <a class="header-anchor" href="#step-4-build-flash-check">#</a></h3>
-<p>Build and flash as usual for your device, then open the Droidspaces app and run <strong>Settings</strong>, <strong>Requirements</strong>, <strong>Check Requirements</strong>. Everything under <code>[MUST HAVE]</code> and <code>[RECOMMENDED]</code> should pass.</p>
+<p>Build and flash as usual for your device, then open the Droidspaces app and run <strong>Settings</strong>, <strong>Requirements</strong>, <strong>Check requirements</strong>. Everything under <code>[MUST HAVE]</code> should pass, and everything under <code>[RECOMMENDED]</code> that your kernel is new enough for: <strong>Cgroup v2 support</strong> needs 4.5, <strong>Cgroup namespace</strong> 4.6, <strong>New mount API</strong> 5.2 and <strong>Owner-mapped bind mounts</strong> 5.12.</p>
 <h2 id="gki-kernels-54-and-newer">GKI kernels (5.4 and newer) <a class="header-anchor" href="#gki-kernels-54-and-newer">#</a></h2>
 <p>Google's Generic Kernel Image keeps a fixed kernel ABI so that vendor modules built against the stock kernel keep loading. Several options Droidspaces needs, <code>CONFIG_SYSVIPC</code>, <code>CONFIG_IPC_NS</code> and <code>CONFIG_POSIX_MQUEUE</code>, add fields to core structures and shift the ABI. Turned on as they are, the phone bootloops when the vendor's modules refuse to load. The patches below move those fields into padding the ABI already reserves, so the options can go on without changing any offset.</p>
 <h3 id="step-1-the-kabi-patches">Step 1: The kABI patches <a class="header-anchor" href="#step-1-the-kabi-patches">#</a></h3>
@@ -248,7 +248,7 @@
 
 <span class="c"># Everything below is optional</span>
 
-<span class="c"># Unprivileged containers, Allow Sandboxing and Docker</span>
+<span class="c"># Unprivileged containers, Allow sandboxing and Docker</span>
 <span class="nv">CONFIG_USER_NS</span><span class="o">=</span>y
 
 <span class="c"># IPv6 in NAT mode</span>
@@ -280,7 +280,7 @@
 <span class="c"># CONFIG_CGROUP_PIDS=y</span>
 </code></pre></div>
 <h3 id="step-3-build-flash-check">Step 3: Build, flash, check <a class="header-anchor" href="#step-3-build-flash-check">#</a></h3>
-<p>Build with Bazel, the AOSP build scripts or plain <code>make</code>, whichever your tree uses, and flash the result. Your stock vendor modules keep working because the ABI did not move. Then open the Droidspaces app and run <strong>Settings</strong>, <strong>Requirements</strong>, <strong>Check Requirements</strong>.</p>
+<p>Build with Bazel, the AOSP build scripts or plain <code>make</code>, whichever your tree uses, and flash the result. Your stock vendor modules keep working because the ABI did not move. Then open the Droidspaces app and run <strong>Settings</strong>, <strong>Requirements</strong>, <strong>Check requirements</strong>.</p>
 <h3 id="cpu-and-process-limits-on-gki">CPU and process limits on GKI <a class="header-anchor" href="#cpu-and-process-limits-on-gki">#</a></h3>
 <p><code>CONFIG_CFS_BANDWIDTH</code>, which <code>--cpus</code> needs, and <code>CONFIG_CGROUP_PIDS</code>, which <code>--pids-limit</code> needs, change the size of scheduler and cgroup structures that almost every exported kernel function refers to. On a 5.15 GKI tree they changed the checksum of about four thousand exported symbols, and no padding trick covers that. Stock vendor modules then refuse to load and the device bootloops.</p>
 <p>Turn them on only if you can rebuild every kernel module on the device from the same source tree and configuration, and flash them in <code>vendor_boot</code>, <code>vendor_dlkm</code> and <code>system_dlkm</code> together with the new <code>boot.img</code>, all at once. If any module is a prebuilt with no source, you cannot. Do not disable <code>CONFIG_MODVERSIONS</code> or force-load modules to get past the check; the structures really did change.</p>
@@ -368,6 +368,11 @@
 <td>systemd 259 and newer keep service credentials in a plain directory and <code>ProtectProc=</code> does nothing. On such a container Droidspaces answers EPERM for these calls so systemd takes those fallbacks instead of failing, and gives every unit and login shell <code>LIBMOUNT_FORCE_MOUNT2=always</code> so <code>mount</code> keeps using the classic call. A <code>mount</code> run behind an environment reset, <code>sudo</code> for one, needs that variable passed along. Older systemd is left alone.</td>
 </tr>
 <tr>
+<td>Owner-mapped bind mounts</td>
+<td>kernel 5.12 or newer</td>
+<td>A bind with <code>:owner</code>, <strong>Give a container user access</strong> in the app, is made without it, with a warning. See <a href="features.html#bind-mounts">Bind mounts</a>.</td>
+</tr>
+<tr>
 <td>Loop device, ext4</td>
 <td><code>CONFIG_BLK_DEV_LOOP</code>, <code>CONFIG_EXT4_FS</code></td>
 <td>Sparse image containers cannot mount.</td>
@@ -405,7 +410,7 @@
 <tr>
 <td>User namespaces</td>
 <td><code>CONFIG_USER_NS</code></td>
-<td><a href="features.html#unprivileged-container">Unprivileged containers</a> and <strong>Allow Sandboxing</strong> are unavailable.</td>
+<td><a href="features.html#unprivileged-container">Unprivileged containers</a> and <strong>Allow sandboxing</strong> are unavailable.</td>
 </tr>
 <tr>
 <td>Memory, CPU and process limits, pinning to cores</td>
