@@ -49,126 +49,41 @@
 <main id="main" class="compact">
   <section class="section">
     <h1>Downloads.</h1>
-    <p class="title-lg">Version v8.0.0, released 2026-12-30. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
+    <p class="title-lg">Version v8.1.0, released 2027-01-01. The APK carries the runtime and the app. Linux gets a static tarball with no dependencies.</p>
     <div class="columns download-cards">
       <div class="card">
         <h3><span class="icon" aria-hidden="true">android</span>Android</h3>
         <p class="body-md">For devices on Android 8.0 or newer, rooted through KernelSU, Magisk or APatch, on a kernel built with the documented configuration.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v8.0.0/Droidspaces-universal-v8.0.0.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v8.1.0/Droidspaces-universal-v8.1.0.apk" class="button button-filled"><span class="icon" aria-hidden="true">download</span>Download the APK</a>
       </div>
       <div class="card">
         <h3><span class="icon" aria-hidden="true">terminal</span>Linux</h3>
         <p class="body-md">A static binary for any distribution on kernel 3.10 or newer. Root, or a running droidspaces daemon.</p>
-        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v8.0.0/droidspaces-v8.0.0-22c7099d.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
+        <a href="https://github.com/ravindu644/Droidspaces-OSS/releases/download/v8.1.0/droidspaces-v8.1.0-b14d759e.tar.gz" class="button button-tonal"><span class="icon" aria-hidden="true">download</span>Download the tarball</a>
       </div>
     </div>
     <p class="body-md">Every release, with checksums, is on <a href="https://github.com/ravindu644/Droidspaces-OSS/releases" rel="noopener noreferrer">GitHub</a>.</p>
   </section>
 
   <section class="section">
-    <h2>What changed in v8.0.0.</h2>
+    <h2>What changed in v8.1.0.</h2>
     <details class="changelog">
       <summary>Show the changelog</summary>
 <h2 id="whats-changed">What's Changed <a class="header-anchor" href="#whats-changed">#</a></h2>
 <ul>
-<li>droidspaces: bump v8.0.0 (22c7099d)</li>
-<li>app: say which target @StringRes has on a constructor property (5f5e9ad3)</li>
-<li>app: the services page opens with the list its container's page has read (422b291a)</li>
-<li>docs: shorten the same notes in the zh-CN device list (14e91af3)</li>
-<li>docs: shorten the long notes in the device list (cfdf3636)</li>
-<li>docs: add the short notes rule to the zh-CN device list (a588c00d)</li>
-<li>docs: ask for short notes in the device list (fe64a391)</li>
-<li>docs: add Galaxy S20 Ultra 5G (z3q) to community devices (#456) (7fe5ea1c)</li>
-<li>docs: Android 16's status bar on the heroes and the poster (3da54fe7)</li>
-<li>docs: bring the zh-CN device list up to date (711849fa)</li>
-<li>docs: link the haydn kernel's own source (eb492866)</li>
-<li>docs: update Realme GT Master Edition kernel (#455) (9a2cb1ea)</li>
-<li>docs: add Redmi K40 Pro / Mi 11i (haydn) to community devices (#454) (27850a7f)</li>
-<li>docs: say v8 in the file headers (71f89500)</li>
-<li>fix(security): keep 32-bit containers from setting the host's clock (ea1f257d)</li>
-<li>fix: remove leftover port forwards when their state file is missing (e8314005)</li>
-<li>fix: end the session when its command and its client go together (daccf2b0)</li>
-<li>docs: correct the comments in src/ that no longer match the code (62101fbb)</li>
-<li>feat: mount /dev/shm in every container (5416cf31)</li>
-<li>docs: add Lenovo Legion Y900 13 (TB522FU) to community devices (#449) (2e522628)</li>
-<li>docs: add Infinix Smart 8 (X6525) to community-supported devices (#453) (2eeaaa6a)</li>
-<li>docs: add Xiaomi Mi 9 (cepheus) to the Non-GKI device list (#451) (0e5de5ae)</li>
-<li>app: no terminal and no console without the notification permission (02f7aab5)</li>
-<li>fix: do not type the terminal's answers into the console on attach (bdf67020)</li>
-<li>fix: let an empty --upstream, --port or --bind clear its saved list (798130ff)</li>
-<li>docs: correct the Chinese pages (b67a2c61)</li>
-<li>docs: fix what does not match the code any more (06e947c5)</li>
-<li>net: give a container pinned with --upstream rules of its own (4f41636f)</li>
-<li>app: fix: do not crash when the language picker is scrolled (5cefe51d)</li>
-<li>docs: correct the device list (21f4f38e)</li>
-<li>app: fix: reword English strings that misled the translators (e47f58c9)</li>
-<li>app: fix: correct translations that said something else (8ed1b5ce)</li>
-<li>app: say in About what Droidspaces is (608286d2)</li>
-<li>app: fix: do not build the other tabs while the state card turns (1d372bdf)</li>
-<li>docs: draw the heroes in the app's own green, with two phones (5c2cb21a)</li>
-<li>app: fix: do not crash when a selection in the journal is dragged (3cd43405)</li>
-<li>app: translate the missing strings into 18 more languages (6f9ec8b7)</li>
-<li>docs: quote the app's labels in Chinese in the Chinese pages (55bcd1a2)</li>
-<li>app: translate the rest of the app into Chinese (b4a843df)</li>
-<li>app: fix: let the phrase be confirmed in Tamil (fbc8ba31)</li>
-<li>app: fix: add no full stop to a reason that was not cut (780b793a)</li>
-<li>app: fix: give a whole number of cores its own plural form (3309f03d)</li>
-<li>Translated using Weblate (Chinese (Simplified Han script)) (cf11b71a)</li>
-<li>docs: bring the Chinese pages in line with the English ones (30ca848c)</li>
-<li>docs: show the configuration, the console and the services in the README (b5bcfd82)</li>
-<li>docs: retake the app screenshots for the new look (48c39337)</li>
-<li>app: keep the old values of a container dimmed for somebody who comes back (80f1517d)</li>
-<li>app: fix: leave the scratch file of a job on another container alone (9375c934)</li>
-<li>app: fix: keep the note of a half done conversion when its config cannot be saved (31c730f0)</li>
-<li>fix: forget our SELinux switch once somebody else undid it (e8594720)</li>
-<li>docs: redraw both heroes around the new terminal (c743dcb1)</li>
-<li>docs: set the README hero in the app's font (8e6e5133)</li>
-<li>docs: draw the release poster in the app's new look (cd69cee0)</li>
-<li>app: read the containers ahead, so that the Panel opens with data (ec0ce7c4)</li>
-<li>app: fade a loading page over into its content (1380c774)</li>
-<li>app: let live values fade in where they were waited for (8110d110)</li>
-<li>app: fix: read the uptime as a number (980b79b1)</li>
-<li>app: fix: never show what was true of an earlier run or visit (65733474)</li>
-<li>app: fix: keep an older archive when an export fails before it writes (58739797)</li>
-<li>app: fix: remove the empty file a failed export leaves behind (59af32df)</li>
-<li>fix: say so when a foreground start loses its console (251152b5)</li>
-<li>app: ask for the notification permission before a long operation (3128195e)</li>
-<li>app: fix: show the size of an exported archive, not 0 (870bddde)</li>
-<li>fix(security): allow-list the user names a container reports (5e7a57ff)</li>
-<li>app: fix: keep a container's environment variables when they were not read (a97286ce)</li>
-<li>app: add &quot;Use system font&quot; (d2a80996)</li>
-<li>docs: bring DESIGN.md, the inventory and the guides in line with the new look (92335986)</li>
-<li>app: new look: first setup, requirements and settings (ef6892c3)</li>
-<li>app: new look: Home, Containers and Panel, with progress for each container (f59a863f)</li>
-<li>app: new look: container info, terminal, console and services (3f9d5dd2)</li>
-<li>app: new look: install wizard, repository and configuration (aef41235)</li>
-<li>app: run every long operation in one script, on a page nobody leaves (efdde064)</li>
-<li>app: new look: theme, fonts and shared parts (1d0d43a9)</li>
-<li>fix: containers that start and stop at the same moment (3f694e2c)</li>
-<li>feat: add console, to attach to a running container's console and leave it (22cf0a3e)</li>
-<li>app: fix: empty and damaged exports, a lost override and a wrong repository error (b570162e)</li>
-<li>fix: exit 1 from check when a required feature is missing (357381ca)</li>
-<li>fix: put the host's Doze and phantom process settings back as they were (cbf05986)</li>
-<li>app: let Zygone Display be on in more than one container (c071f8ad)</li>
-<li>feat: let any number of containers have Zygone's folder (a84d22c2)</li>
-<li>app: fix: say why a conversion to privileged updates the config first (d69b2ae5)</li>
-<li>app: fix: fade the mode pill when a backend update ends (ba3bd639)</li>
-<li>docs: say who Allow Sandboxing trusts on Android (cbab8168)</li>
-<li>docs: send desktops, GPU drivers and sound to Zygone (44edec59)</li>
-<li>app: feat: add a Zygone Display switch (471adf1d)</li>
-<li>feat: add --zygone, the phone's screen from the Zygone module (6fa1c49e)</li>
-<li>refactor: drop X11, VirGL and PulseAudio (ccd90a94)</li>
-<li>Translated using Weblate (Chinese (Simplified Han script)) (#441) (9a06ba91)</li>
-<li>fix: read the whole file in grep_file() instead of the first 16KB (#443) (ce60248e)</li>
-<li>app: fix: say why a static template has no buttons (1f866f71)</li>
-<li>app: fix: make the service filters follow the search (f5611445)</li>
-<li>app: fix: installs fail on phones with long /proc/mounts lines (e7ccc295)</li>
-<li>feat: give a new container the phone's timezone (2869274b)</li>
-<li>fix: mask systemd-networkd.socket, which fails in host mode (f69e1a6f)</li>
-<li>fix: turn forwarding back on when ip_forward says 1 but is not (df4eefeb)</li>
-<li>app: use a Nerd Font Mono as the default terminal font (#439) (7f497ac6)</li>
-<li>build: compile for a plain static binary, not for PIE (23627113)</li>
-<li>docs: retake the app screenshots for v7.6.0 (0595f961)</li>
+<li>droidspaces: bump v8.1.0 (b14d759e)</li>
+<li>fix: list a host-mode container's outgoing address first (f1d8ce9e)</li>
+<li>ci: build the APK while the tests run (dfb385e9)</li>
+<li>app: fix: install the boot module as root:root (997befb1)</li>
+<li>Translated using Weblate (Czech) (#460) (2bd45369)</li>
+<li>app: fix: the same baseline profile from every release build (9b68d37c)</li>
+<li>docs: which filesystems an image can hold, and what uninstall leaves (f0c2a995)</li>
+<li>app: fix: convert and export every rootfs the backend can start (9479a597)</li>
+<li>build: bump BusyBox: idshift moves btrfs subvolumes (78e8ecd8)</li>
+<li>app: fold a container's addresses, and copy one by holding it (1c8066e6)</li>
+<li>fix: list a container's own address first (e5146ee7)</li>
+<li>app: fix: show a container's icon as soon as its distro is known (0fd9cc57)</li>
+<li>Update translation files (#445) (a169bc87)</li>
 </ul>
 <hr />
 <p><strong>Automated Release by Droidspaces CI</strong></p>
@@ -178,10 +93,10 @@
 
   <section class="section">
     <h2>Previous releases.</h2>
-<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>Droidspaces v7.6.0</td><td>2026-12-16</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.6.0" rel="noopener noreferrer">Release page</a></td></tr>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Date</th><th></th></tr></thead><tbody><tr><td>Droidspaces v8.0.0</td><td>2026-12-30</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v8.0.0" rel="noopener noreferrer">Release page</a></td></tr>
+<tr><td>Droidspaces v7.6.0</td><td>2026-12-16</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.6.0" rel="noopener noreferrer">Release page</a></td></tr>
 <tr><td>Droidspaces v7.5.0</td><td>2026-12-13</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.5.0" rel="noopener noreferrer">Release page</a></td></tr>
-<tr><td>Droidspaces v7.4.0</td><td>2026-12-12</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.4.0" rel="noopener noreferrer">Release page</a></td></tr>
-<tr><td>Droidspaces v7.3.0</td><td>2026-12-05</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.3.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
+<tr><td>Droidspaces v7.4.0</td><td>2026-12-12</td><td><a href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.4.0" rel="noopener noreferrer">Release page</a></td></tr></tbody></table></div>
   </section>
 </main>
 <footer class="footer">
