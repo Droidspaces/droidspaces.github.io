@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css?v=44a68cabc6">
   <link rel="stylesheet" href="/assets/css/main.css?v=f06e3769c0">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android app guide", "description": "Every screen in the Droidspaces Android app: the Home, Containers and Panel tabs, the container menu, the rootfs repository, the terminal, service management and Settings.", "url": "https://www.droidspaces.org/docs/usage-android-app.html", "inLanguage": "en", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android app guide", "item": "https://www.droidspaces.org/docs/usage-android-app.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Android app guide", "description": "Every screen in the Droidspaces Android app: the Home, Containers and Panel tabs, the container menu, the rootfs repository, the terminal, service management and Settings.", "url": "https://www.droidspaces.org/docs/usage-android-app.html", "inLanguage": "en", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "publisher": {"@type": "Organization", "name": "Droidspaces", "url": "https://www.droidspaces.org/", "sameAs": ["https://github.com/ravindu644/Droidspaces-OSS", "https://t.me/Droidspaces"]}, "isPartOf": {"@type": "WebSite", "name": "Droidspaces", "url": "https://www.droidspaces.org/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.droidspaces.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://www.droidspaces.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Android app guide", "item": "https://www.droidspaces.org/docs/usage-android-app.html"}]}]</script>
   <script>(function(){const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
 <li><strong>Migrate to sparse image</strong>: converts a directory container to an ext4 image file.</li>
 <li><strong>Resize sparse image</strong>: changes the ceiling of an image container. It replaces Migrate on image containers.</li>
 <li><strong>Export as tarball</strong>: packs the rootfs and its settings into a <code>.tar.gz</code> you can install on another phone. A container with environment variables gets a dialog first: leave <strong>Include environment variables</strong> off for archives you share, since they often hold secrets.</li>
-<li><strong>Uninstall container</strong>: deletes the container and all its data. You type the name to confirm. See <a href="uninstallation.html">uninstallation</a> for what stays behind.</li>
+<li><strong>Uninstall container</strong>: deletes the container and all its data. A rootfs on a partition stays as it is. You type the name to confirm. See <a href="uninstallation.html">uninstallation</a> for what stays behind.</li>
 </ul>
 <h3 id="long-operations">Long operations <a class="header-anchor" href="#long-operations">#</a></h3>
 <p align="center">
@@ -150,6 +150,7 @@
 <p>Live stats for the containers that are running: uptime, IP address, CPU and memory. With a memory or CPU limit set, usage is shown against the limit.</p>
 <ul>
 <li><strong>The container's name</strong>: opens its details.</li>
+<li><strong>IP address</strong>: the container's own address. When it has others too, such as the bridges Docker makes, an arrow stands beside it: tap the row to see them all, and again to fold them. Hold an address to copy it.</li>
 <li><strong>Anland desktop</strong>: shows only for a container booted with that display. Tap it to open the container's desktop in the Anland app. If the app is not installed, a message says so. A container with <strong>Zygone display</strong> on has no button here: its desktop takes the phone's screen by itself, and <a href="https://github.com/ravindu644/zygone/blob/main/docs/INSTALL.md#the-app" rel="noopener noreferrer">Zygone's app</a> brings it back.</li>
 <li><strong>Terminal</strong>: opens a shell in the container, or brings back the sessions that are already open. It says how many there are.</li>
 </ul>
@@ -161,7 +162,7 @@
 <li><strong>Console</strong>: the container's boot messages and its login prompt. See <a href="#console">console</a>.</li>
 <li><strong>Terminal</strong>: a shell, or the sessions that are already open.</li>
 <li><strong>Usage</strong>: CPU and memory, and for image containers <strong>Disk</strong>, the space used out of the image's size.</li>
-<li><strong>Details</strong>: the hostname and the IP address.</li>
+<li><strong>Details</strong>: the hostname and the IP address, which works as on the Panel.</li>
 <li><strong>Login user</strong>: the user accounts in the rootfs. Pick one, then tap the copy button to get a <code>droidspaces enter</code> command for that user on the clipboard, for use in Termux or any other terminal app.</li>
 <li><strong>Systemd services</strong>, <strong>OpenWrt services</strong>, <strong>OpenRC services</strong> or <strong>Runit services</strong>: how many services run. Tap it to control them. The row is missing when the container has none of the four init systems.</li>
 </ul>
